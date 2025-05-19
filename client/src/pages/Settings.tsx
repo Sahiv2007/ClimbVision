@@ -19,14 +19,44 @@ import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
 
+// Helper function to save settings to localStorage
+const saveSettings = (key: string, value: boolean) => {
+  try {
+    localStorage.setItem(key, value.toString());
+  } catch (error) {
+    console.error("Error saving to localStorage:", error);
+  }
+};
+
+// Helper function to load settings from localStorage
+const loadSetting = (key: string, defaultValue: boolean): boolean => {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? saved === "true" : defaultValue;
+  } catch (error) {
+    console.error("Error loading from localStorage:", error);
+    return defaultValue;
+  }
+};
+
 const Settings = () => {
-  const [notifications, setNotifications] = useState(true);
-  const [darkMode, setDarkMode] = useState(false);
-  const [offlineMode, setOfflineMode] = useState(false);
+  // Load initial values from localStorage
+  const [notifications, setNotifications] = useState(() => loadSetting("notifications", true));
+  const [darkMode, setDarkMode] = useState(() => loadSetting("darkMode", false));
+  const [offlineMode, setOfflineMode] = useState(() => loadSetting("offlineMode", false));
   const { toast } = useToast();
+  
+  // Apply dark mode to the document if enabled
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [darkMode]);
 
   const handleEditProfile = () => {
     toast({
@@ -56,13 +86,32 @@ const Settings = () => {
     });
   };
 
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
+  // Update handlers to save settings
+  const handleNotificationsChange = (checked: boolean) => {
+    setNotifications(checked);
+    saveSettings("notifications", checked);
     toast({
-      title: darkMode ? "Light Mode Activated" : "Dark Mode Activated",
-      description: darkMode ? "Switched to light theme" : "Switched to dark theme",
+      title: checked ? "Notifications Enabled" : "Notifications Disabled",
+      description: checked ? "You will receive app notifications" : "You won't receive app notifications",
     });
-    // In a real app, we would apply the theme change here
+  };
+
+  const toggleDarkMode = (checked: boolean) => {
+    setDarkMode(checked);
+    saveSettings("darkMode", checked);
+    toast({
+      title: checked ? "Dark Mode Activated" : "Light Mode Activated",
+      description: checked ? "Switched to dark theme" : "Switched to light theme",
+    });
+  };
+  
+  const handleOfflineModeChange = (checked: boolean) => {
+    setOfflineMode(checked);
+    saveSettings("offlineMode", checked);
+    toast({
+      title: checked ? "Offline Mode Enabled" : "Offline Mode Disabled",
+      description: checked ? "Routes will be saved for offline use" : "Offline storage disabled",
+    });
   };
 
   return (
@@ -115,7 +164,7 @@ const Settings = () => {
             <Switch 
               id="notifications" 
               checked={notifications}
-              onCheckedChange={setNotifications}
+              onCheckedChange={handleNotificationsChange}
             />
           </div>
           
@@ -153,7 +202,7 @@ const Settings = () => {
             <Switch 
               id="offline" 
               checked={offlineMode}
-              onCheckedChange={setOfflineMode}
+              onCheckedChange={handleOfflineModeChange}
             />
           </div>
         </CardContent>
