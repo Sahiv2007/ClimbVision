@@ -1,0 +1,33 @@
+import { Switch, Route, useLocation } from "wouter";
+import CameraView from "@/pages/CameraView";
+import Library from "@/pages/Library";
+import Routes from "@/pages/Routes";
+import Settings from "@/pages/Settings";
+import NotFound from "@/pages/not-found";
+import Header from "@/components/Header";
+import BottomNavBar from "@/components/BottomNavBar";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+function App() {
+  const [location] = useLocation();
+
+  return (
+    <TooltipProvider>
+      <div className="h-screen flex flex-col">
+        <Header />
+        <main className="flex-1 relative overflow-hidden">
+          <Switch>
+            <Route path="/" component={CameraView} />
+            <Route path="/library" component={Library} />
+            <Route path="/routes" component={Routes} />
+            <Route path="/settings" component={Settings} />
+            <Route component={NotFound} />
+          </Switch>
+        </main>
+        <BottomNavBar currentPath={location} />
+      </div>
+    </TooltipProvider>
+  );
+}
+
+export default App;

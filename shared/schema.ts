@@ -1,0 +1,69 @@
+import { pgTable, text, serial, integer, boolean, jsonb } from "drizzle-orm/pg-core";
+import { createInsertSchema } from "drizzle-zod";
+import { z } from "zod";
+
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  username: text("username").notNull().unique(),
+  password: text("password").notNull(),
+});
+
+export const insertUserSchema = createInsertSchema(users).pick({
+  username: true,
+  password: true,
+});
+
+export type InsertUser = z.infer<typeof insertUserSchema>;
+export type User = typeof users.$inferSelect;
+
+// Define ClimbingHold type
+export const holdTypeEnum = z.enum(["start", "regular", "crux", "finish"]);
+export type HoldType = z.infer<typeof holdTypeEnum>;
+
+export const climbingHoldSchema = z.object({
+  id: z.number(),
+  type: holdTypeEnum,
+  x: z.number(), // percentage position X
+  y: z.number(), // percentage position Y
+});
+export type ClimbingHold = z.infer<typeof climbingHoldSchema>;
+
+// Define ClimbingRoute type
+export const difficultyGradeTypeEnum = z.enum(["V", "YDS", "French"]);
+export type DifficultyGradeType = z.infer<typeof difficultyGradeTypeEnum>;
+
+export const climbingRoutes = pgTable("climbing_routes", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").references(() => users.id),
+  name: text("name").notNull(),
+  image: text("image").notNull(), // Base64 encoded image
+  difficulty: text("difficulty").notNull(),
+  gradeType: text("grade_type").notNull(),
+  routeType: text("route_type").notNull(),
+  cruxDescription: text("crux_description"),
+  techniques: jsonb("techniques").$type<string[]>(),
+  holds: jsonb("holds").$type<ClimbingHold[]>(),
+  createdAt: text("created_at").notNull(), // ISO string
+});
+
+export const insertRouteSchema = createInsertSchema(climbingRoutes)
+  .omit({ id: true })
+  .extend({
+    techniques: z.array(z.string()),
+    holds: z.array(climbingHoldSchema),
+  });
+
+export type InsertRoute = z.infer<typeof insertRouteSchema>;
+export type ClimbingRoute = typeof climbingRoutes.$inferSelect;
+
+// AI Analysis response schema
+export const analysisResponseSchema = z.object({
+  difficulty: z.string(),
+  gradeType: difficultyGradeTypeEnum,
+  routeType: z.string(),
+  cruxDescription: z.string(),
+  techniques: z.array(z.string()),
+  holds: z.array(climbingHoldSchema),
+});
+
+export type AnalysisResponse = z.infer<typeof analysisResponseSchema>;

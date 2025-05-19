@@ -1,0 +1,102 @@
+import { useCallback, useRef, useState, useEffect } from "react";
+import Webcam from "react-webcam";
+import { Camera, FlashlightOff, Zap, Image } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+interface CameraComponentProps {
+  onCapture: (imageSrc: string) => void;
+  onOpenGallery: () => void;
+}
+
+const CameraComponent = ({ onCapture, onOpenGallery }: CameraComponentProps) => {
+  const webcamRef = useRef<Webcam>(null);
+  const [flash, setFlash] = useState(false);
+  const [hasFlash, setHasFlash] = useState(false);
+  const [isFrontCamera, setIsFrontCamera] = useState(false);
+  const [facingMode, setFacingMode] = useState<"user" | "environment">("environment");
+
+  useEffect(() => {
+    // Check if device has flash
+    if (navigator.mediaDevices && "getDisplayMedia" in navigator.mediaDevices) {
+      try {
+        if ("torch" in (window as any)) {
+          setHasFlash(true);
+        }
+      } catch (e) {
+        console.log("Flash not available", e);
+      }
+    }
+  }, []);
+
+  const toggleFlash = useCallback(() => {
+    if (hasFlash) {
+      setFlash(!flash);
+      try {
+        const track = webcamRef.current?.video?.srcObject?.getVideoTracks()[0];
+        if (track?.getCapabilities().torch) {
+          track.applyConstraints({
+            advanced: [{ torch: !flash }],
+          });
+        }
+      } catch (e) {
+        console.log("Flash toggle error", e);
+      }
+    }
+  }, [flash, hasFlash]);
+
+  const toggleCamera = useCallback(() => {
+    setIsFrontCamera(!isFrontCamera);
+    setFacingMode(isFrontCamera ? "environment" : "user");
+  }, [isFrontCamera]);
+
+  const capture = useCallback(() => {
+    const imageSrc = webcamRef.current?.getScreenshot();
+    if (imageSrc) {
+      onCapture(imageSrc);
+    }
+  }, [onCapture]);
+
+  return (
+    <div className="relative h-full">
+      <Webcam
+        audio={false}
+        ref={webcamRef}
+        screenshotFormat="image/jpeg"
+        videoConstraints={{
+          facingMode,
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+        }}
+        className="h-full w-full object-cover"
+      />
+
+      <div className="absolute bottom-28 inset-x-0 flex justify-center items-center space-x-6 z-30 px-4">
+        <Button 
+          onClick={onOpenGallery}
+          className="flex items-center justify-center w-14 h-14 rounded-full bg-white/80 backdrop-blur shadow-lg"
+        >
+          <Image className="h-6 w-6 text-dark" />
+        </Button>
+        <Button
+          onClick={capture}
+          className="flex items-center justify-center w-20 h-20 rounded-full bg-white shadow-lg p-0"
+        >
+          <div className="w-16 h-16 rounded-full border-4 border-[#10B981]"></div>
+        </Button>
+        <Button
+          onClick={toggleFlash}
+          className="flex items-center justify-center w-14 h-14 rounded-full bg-white/80 backdrop-blur shadow-lg"
+          disabled={!hasFlash}
+        >
+          {flash ? (
+            <Zap className={`h-6 w-6 ${flash ? "text-[#F59E0B]" : "text-dark"}`} />
+          ) : (
+            <FlashlightOff className="h-6 w-6 text-dark" />
+          )}
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+export default CameraComponent;

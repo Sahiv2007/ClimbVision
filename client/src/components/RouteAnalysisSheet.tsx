@@ -1,0 +1,152 @@
+import { Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useCallback, useState } from "react";
+import { RouteAnalysis } from "@/types/types";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+
+interface RouteAnalysisSheetProps {
+  analysis: RouteAnalysis | null;
+  image: string | null;
+  onClose: () => void;
+  visible: boolean;
+}
+
+const RouteAnalysisSheet = ({ 
+  analysis, 
+  image, 
+  onClose,
+  visible 
+}: RouteAnalysisSheetProps) => {
+  const [routeName, setRouteName] = useState("Analyzed Route");
+  const [isSaved, setIsSaved] = useState(false);
+  const { toast } = useToast();
+  
+  const saveMutation = useMutation({
+    mutationFn: async () => {
+      if (!analysis || !image) return null;
+      
+      return apiRequest("POST", "/api/routes", {
+        name: routeName,
+        image,
+        ...analysis,
+        createdAt: new Date().toISOString(),
+      });
+    },
+    onSuccess: () => {
+      setIsSaved(true);
+      toast({
+        title: "Route saved!",
+        description: "You can find it in your library",
+      });
+      
+      // Close the sheet after a short delay
+      setTimeout(() => {
+        onClose();
+        setIsSaved(false);
+      }, 1500);
+    },
+    onError: (error) => {
+      toast({
+        title: "Failed to save route",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  });
+
+  const saveRoute = useCallback(() => {
+    saveMutation.mutate();
+  }, [saveMutation]);
+
+  if (!analysis) return null;
+
+  const holdCount = analysis.holds.length;
+  
+  return (
+    <div 
+      className={`absolute bottom-0 left-0 right-0 bg-white bottom-sheet transition-transform duration-300 transform ${
+        visible ? 'translate-y-0' : 'translate-y-full'
+      } z-40 max-h-[75%] overflow-y-auto`}
+    >
+      <div className="w-12 h-1 bg-gray-300 rounded-full mx-auto mt-3 mb-2"></div>
+      
+      <div className="p-5 space-y-4">
+        <div className="flex justify-between items-center">
+          <h2 className="text-xl font-bold">Route Analysis</h2>
+          <Button 
+            onClick={saveRoute} 
+            variant="ghost"
+            disabled={saveMutation.isPending || isSaved}
+            className={`font-medium ${isSaved ? 'text-[#10B981]' : 'text-[#3B82F6]'}`}
+          >
+            {isSaved ? "Saved" : "Save Route"}
+          </Button>
+        </div>
+        
+        <div className="flex space-x-3 pb-3 border-b border-gray-200">
+          <div className="bg-[#F3F4F6] rounded-lg p-3 flex-1">
+            <p className="text-sm text-gray-500">Difficulty</p>
+            <p className="text-xl font-bold">{analysis.difficulty}</p>
+          </div>
+          <div className="bg-[#F3F4F6] rounded-lg p-3 flex-1">
+            <p className="text-sm text-gray-500">Type</p>
+            <p className="text-xl font-bold">{analysis.routeType}</p>
+          </div>
+          <div className="bg-[#F3F4F6] rounded-lg p-3 flex-1">
+            <p className="text-sm text-gray-500">Holds</p>
+            <p className="text-xl font-bold">{holdCount}</p>
+          </div>
+        </div>
+        
+        {/* Crux Section */}
+        <div className="border-b border-gray-200 pb-4">
+          <h3 className="font-semibold text-lg mb-2">Crux Section</h3>
+          <p className="text-gray-600 mb-3">{analysis.cruxDescription}</p>
+          <div className="pill bg-[#EF4444]/10 text-[#EF4444]">High Difficulty</div>
+        </div>
+        
+        {/* Technique Suggestions */}
+        <div className="border-b border-gray-200 pb-4">
+          <h3 className="font-semibold text-lg mb-2">Suggested Techniques</h3>
+          <ul className="space-y-2">
+            {analysis.techniques.map((technique, index) => (
+              <li key={index} className="flex items-start space-x-2">
+                <Check className="text-[#10B981] h-5 w-5 mt-0.5" />
+                <span>{technique}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        
+        {/* Hold Breakdown */}
+        <div>
+          <h3 className="font-semibold text-lg mb-2">Hold Breakdown</h3>
+          <div className="flex items-center space-x-2 mb-2">
+            <div className="w-3 h-3 rounded-full bg-[#10B981]"></div>
+            <span className="text-sm">Start</span>
+          </div>
+          <div className="flex items-center space-x-2 mb-2">
+            <div className="w-3 h-3 rounded-full bg-[#3B82F6]"></div>
+            <span className="text-sm">
+              Regular Holds ({analysis.holds.filter(h => h.type === 'regular').length})
+            </span>
+          </div>
+          <div className="flex items-center space-x-2 mb-2">
+            <div className="w-3 h-3 rounded-full bg-[#EF4444]"></div>
+            <span className="text-sm">
+              Crux Section ({analysis.holds.filter(h => h.type === 'crux').length})
+            </span>
+          </div>
+          <div className="flex items-center space-x-2">
+            <div className="w-3 h-3 rounded-full bg-[#F59E0B]"></div>
+            <span className="text-sm">Finish</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RouteAnalysisSheet;
