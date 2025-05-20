@@ -16,7 +16,6 @@ import {
   LogOut
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
-import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
@@ -50,7 +49,7 @@ const Settings = () => {
   const [mounted, setMounted] = useState(false);
   const { toast } = useToast();
   
-  // Ensure we get correct theme from localStorage
+  // Ensure theme is only accessed client-side to prevent hydration mismatch
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -93,9 +92,8 @@ const Settings = () => {
     });
   };
 
-  const toggleDarkMode = (checked: boolean) => {
-    setDarkMode(checked);
-    saveSettings("darkMode", checked);
+  const handleThemeChange = (checked: boolean) => {
+    setTheme(checked ? "dark" : "light");
     toast({
       title: checked ? "Dark Mode Activated" : "Light Mode Activated",
       description: checked ? "Switched to dark theme" : "Switched to light theme",
@@ -170,7 +168,7 @@ const Settings = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <div className="bg-gray-200 rounded-full p-2">
-                {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                {mounted && theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
               </div>
               <div>
                 <p className="font-medium">Dark Mode</p>
@@ -179,8 +177,8 @@ const Settings = () => {
             </div>
             <Switch 
               id="darkmode" 
-              checked={darkMode}
-              onCheckedChange={toggleDarkMode}
+              checked={mounted && theme === 'dark'}
+              onCheckedChange={handleThemeChange}
             />
           </div>
           
