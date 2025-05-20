@@ -167,12 +167,12 @@ const Settings = () => {
           
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
-              <div className="bg-gray-200 rounded-full p-2">
+              <div className="bg-gray-200 dark:bg-gray-700 rounded-full p-2">
                 {mounted && theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
               </div>
               <div>
                 <p className="font-medium">Dark Mode</p>
-                <p className="text-sm text-gray-500">Switch between light and dark themes</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">Switch between light and dark themes</p>
               </div>
             </div>
             <Switch 
