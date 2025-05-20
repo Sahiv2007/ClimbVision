@@ -21,6 +21,7 @@ import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useTheme } from "next-themes";
 
 // Helper function to save settings to localStorage
 const saveSettings = (key: string, value: boolean) => {
@@ -43,20 +44,16 @@ const loadSetting = (key: string, defaultValue: boolean): boolean => {
 };
 
 const Settings = () => {
-  // Load initial values from localStorage
+  const { theme, setTheme } = useTheme();
   const [notifications, setNotifications] = useState(() => loadSetting("notifications", true));
-  const [darkMode, setDarkMode] = useState(() => loadSetting("darkMode", false));
   const [offlineMode, setOfflineMode] = useState(() => loadSetting("offlineMode", false));
+  const [mounted, setMounted] = useState(false);
   const { toast } = useToast();
   
-  // Apply dark mode to the document if enabled
+  // Ensure we get correct theme from localStorage
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  }, [darkMode]);
+    setMounted(true);
+  }, []);
 
   const handleEditProfile = () => {
     toast({
