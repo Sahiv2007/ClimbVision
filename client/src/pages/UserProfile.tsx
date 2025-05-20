@@ -44,7 +44,7 @@ const UserProfile = () => {
   
   const [isEditing, setIsEditing] = useState(false);
   const { toast } = useToast();
-  const [, navigate] = useNavigate();
+  const [, setLocation] = useLocation();
   
   const saveProfile = () => {
     try {

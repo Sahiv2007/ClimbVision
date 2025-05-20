@@ -22,6 +22,7 @@ function App() {
             <Route path="/library" component={Library} />
             <Route path="/routes" component={Routes} />
             <Route path="/settings" component={Settings} />
+            <Route path="/profile" component={UserProfile} />
             <Route component={NotFound} />
           </Switch>
         </main>
