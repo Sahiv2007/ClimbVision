@@ -35,26 +35,29 @@ const Routes = () => {
           <Input
             type="text"
             placeholder="Search routes"
-            className="w-full pl-10 pr-4 py-2 rounded-lg bg-[#F3F4F6] border border-gray-200"
+            className="w-full pl-10 pr-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 border-gray-200 dark:border-gray-600"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
-          <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400" />
+          <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400 dark:text-gray-300" />
         </div>
-        <Button className="bg-[#F3F4F6] text-gray-700 hover:bg-gray-200 p-2 rounded-lg">
+        <Button className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 p-2 rounded-lg">
           <Filter className="h-5 w-5" />
         </Button>
       </div>
       
       {/* Map preview */}
-      <div className="rounded-lg overflow-hidden h-40 bg-gray-200 relative shadow">
+      <div className="rounded-lg overflow-hidden h-40 bg-gray-200 dark:bg-gray-700 relative shadow-md">
         <img 
           src="https://pixabay.com/get/gf158d882dd6b424121e9711124d1a12231c455018619b696d9a8ad15cfd675fe88397faaf55d0d74d3a7de7fcdc9be7bfb08d2f1b2829dee67c2934a71648c70_1280.jpg" 
           alt="Climbing areas map" 
           className="w-full h-full object-cover" 
         />
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-white font-bold text-lg drop-shadow-lg">Nearby Climbing Areas</span>
+        <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center">
+          <span className="text-white font-bold text-lg drop-shadow-lg mb-2">Nearby Climbing Areas</span>
+          <Button size="sm" className="bg-primary/90 hover:bg-primary text-white">
+            Set My Location
+          </Button>
         </div>
       </div>
       
@@ -64,7 +67,7 @@ const Routes = () => {
       {isLoading ? (
         <div className="space-y-3">
           {[...Array(2)].map((_, i) => (
-            <Card key={i} className="flex bg-white rounded-lg overflow-hidden shadow">
+            <Card key={i} className="flex bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow">
               <Skeleton className="w-24 h-24" />
               <CardContent className="p-3 flex-1">
                 <div className="flex justify-between items-start">
@@ -86,7 +89,7 @@ const Routes = () => {
           {popularRoutes.map((route) => (
             <div 
               key={route.id}
-              className="flex bg-white rounded-lg overflow-hidden shadow cursor-pointer"
+              className="flex bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow cursor-pointer"
               onClick={() => handleRouteClick(route)}
             >
               <img 
@@ -98,18 +101,18 @@ const Routes = () => {
                 <div className="flex justify-between items-start">
                   <div>
                     <h4 className="font-medium">{route.name}</h4>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-gray-500 dark:text-gray-400">
                       {route.distance ? `${route.distance} miles away` : 'Distance unknown'}
                     </p>
                   </div>
-                  <div className="pill bg-[#F3F4F6] text-dark text-xs">{route.difficulty}</div>
+                  <div className="pill bg-gray-100 dark:bg-gray-700 text-primary text-xs">{route.difficulty}</div>
                 </div>
                 <div className="flex items-center mt-2 text-sm">
-                  <svg className="h-4 w-4 text-[#F59E0B] fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                  <svg className="h-4 w-4 text-warning fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
                     <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
                   </svg>
                   <span className="ml-1">4.8</span>
-                  <span className="mx-2 text-gray-300">|</span>
+                  <span className="mx-2 text-gray-300 dark:text-gray-600">|</span>
                   <span>{route.holds.length} holds</span>
                 </div>
               </div>

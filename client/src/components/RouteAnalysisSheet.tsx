@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCallback, useState } from "react";
 import { RouteAnalysis } from "@/types/types";
@@ -66,55 +66,65 @@ const RouteAnalysisSheet = ({
   
   return (
     <div 
-      className={`absolute bottom-0 left-0 right-0 bg-white bottom-sheet transition-transform duration-300 transform ${
+      className={`fixed inset-x-0 bottom-0 bg-white dark:bg-gray-800 bottom-sheet transition-transform duration-300 transform ${
         visible ? 'translate-y-0' : 'translate-y-full'
-      } z-40 max-h-[75%] overflow-y-auto`}
+      } z-40 max-h-[75%] overflow-y-auto rounded-t-xl shadow-lg`}
     >
-      <div className="w-12 h-1 bg-gray-300 rounded-full mx-auto mt-3 mb-2"></div>
+      <div className="w-12 h-1 bg-gray-300 dark:bg-gray-600 rounded-full mx-auto mt-3 mb-2"></div>
       
       <div className="p-5 space-y-4">
         <div className="flex justify-between items-center">
           <h2 className="text-xl font-bold">Route Analysis</h2>
-          <Button 
-            onClick={saveRoute} 
-            variant="ghost"
-            disabled={saveMutation.isPending || isSaved}
-            className={`font-medium ${isSaved ? 'text-[#10B981]' : 'text-[#3B82F6]'}`}
-          >
-            {isSaved ? "Saved" : "Save Route"}
-          </Button>
+          <div className="flex items-center space-x-2">
+            <Button 
+              onClick={saveRoute} 
+              variant="ghost"
+              disabled={saveMutation.isPending || isSaved}
+              className={`font-medium ${isSaved ? 'text-success' : 'text-primary'}`}
+            >
+              {isSaved ? "Saved" : "Save Route"}
+            </Button>
+            <Button 
+              size="icon" 
+              variant="ghost" 
+              className="rounded-full h-8 w-8" 
+              onClick={onClose}
+            >
+              <X className="h-5 w-5" />
+            </Button>
+          </div>
         </div>
         
-        <div className="flex space-x-3 pb-3 border-b border-gray-200">
-          <div className="bg-[#F3F4F6] rounded-lg p-3 flex-1">
-            <p className="text-sm text-gray-500">Difficulty</p>
+        <div className="flex space-x-3 pb-3 border-b border-gray-200 dark:border-gray-700">
+          <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-3 flex-1">
+            <p className="text-sm text-gray-500 dark:text-gray-400">Difficulty</p>
             <p className="text-xl font-bold">{analysis.difficulty}</p>
           </div>
-          <div className="bg-[#F3F4F6] rounded-lg p-3 flex-1">
-            <p className="text-sm text-gray-500">Type</p>
+          <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-3 flex-1">
+            <p className="text-sm text-gray-500 dark:text-gray-400">Type</p>
             <p className="text-xl font-bold">{analysis.routeType}</p>
           </div>
-          <div className="bg-[#F3F4F6] rounded-lg p-3 flex-1">
-            <p className="text-sm text-gray-500">Holds</p>
+          <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-3 flex-1">
+            <p className="text-sm text-gray-500 dark:text-gray-400">Holds</p>
             <p className="text-xl font-bold">{holdCount}</p>
           </div>
         </div>
         
         {/* Crux Section */}
-        <div className="border-b border-gray-200 pb-4">
+        <div className="border-b border-gray-200 dark:border-gray-700 pb-4">
           <h3 className="font-semibold text-lg mb-2">Crux Section</h3>
-          <p className="text-gray-600 mb-3">{analysis.cruxDescription}</p>
-          <div className="pill bg-[#EF4444]/10 text-[#EF4444]">High Difficulty</div>
+          <p className="text-gray-600 dark:text-gray-300 mb-3">{analysis.cruxDescription}</p>
+          <div className="pill bg-error/10 text-error dark:bg-error/20">High Difficulty</div>
         </div>
         
         {/* Technique Suggestions */}
-        <div className="border-b border-gray-200 pb-4">
+        <div className="border-b border-gray-200 dark:border-gray-700 pb-4">
           <h3 className="font-semibold text-lg mb-2">Suggested Techniques</h3>
           <ul className="space-y-2">
             {analysis.techniques.map((technique, index) => (
               <li key={index} className="flex items-start space-x-2">
-                <Check className="text-[#10B981] h-5 w-5 mt-0.5" />
-                <span>{technique}</span>
+                <Check className="text-success h-5 w-5 mt-0.5" />
+                <span className="dark:text-gray-200">{technique}</span>
               </li>
             ))}
           </ul>
@@ -124,24 +134,24 @@ const RouteAnalysisSheet = ({
         <div>
           <h3 className="font-semibold text-lg mb-2">Hold Breakdown</h3>
           <div className="flex items-center space-x-2 mb-2">
-            <div className="w-3 h-3 rounded-full bg-[#10B981]"></div>
-            <span className="text-sm">Start</span>
+            <div className="w-3 h-3 rounded-full bg-success"></div>
+            <span className="text-sm dark:text-gray-300">Start</span>
           </div>
           <div className="flex items-center space-x-2 mb-2">
-            <div className="w-3 h-3 rounded-full bg-[#3B82F6]"></div>
-            <span className="text-sm">
+            <div className="w-3 h-3 rounded-full bg-primary"></div>
+            <span className="text-sm dark:text-gray-300">
               Regular Holds ({analysis.holds.filter(h => h.type === 'regular').length})
             </span>
           </div>
           <div className="flex items-center space-x-2 mb-2">
-            <div className="w-3 h-3 rounded-full bg-[#EF4444]"></div>
-            <span className="text-sm">
+            <div className="w-3 h-3 rounded-full bg-error"></div>
+            <span className="text-sm dark:text-gray-300">
               Crux Section ({analysis.holds.filter(h => h.type === 'crux').length})
             </span>
           </div>
           <div className="flex items-center space-x-2">
-            <div className="w-3 h-3 rounded-full bg-[#F59E0B]"></div>
-            <span className="text-sm">Finish</span>
+            <div className="w-3 h-3 rounded-full bg-warning"></div>
+            <span className="text-sm dark:text-gray-300">Finish</span>
           </div>
         </div>
       </div>

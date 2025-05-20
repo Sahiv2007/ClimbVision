@@ -3,6 +3,7 @@ import CameraView from "@/pages/CameraView";
 import Library from "@/pages/Library";
 import Routes from "@/pages/Routes";
 import Settings from "@/pages/Settings";
+import UserProfile from "@/pages/UserProfile";
 import NotFound from "@/pages/not-found";
 import Header from "@/components/Header";
 import BottomNavBar from "@/components/BottomNavBar";

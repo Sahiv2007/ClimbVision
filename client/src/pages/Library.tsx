@@ -29,23 +29,23 @@ const Library = () => {
       <h2 className="text-2xl font-bold mb-4">Your Routes</h2>
       
       {isLoading ? (
-        <div className="grid grid-cols-2 gap-4">
-          {[...Array(4)].map((_, i) => (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+          {[...Array(8)].map((_, i) => (
             <Card key={i} className="overflow-hidden">
-              <Skeleton className="h-40 w-full" />
-              <CardContent className="p-3">
-                <Skeleton className="h-4 w-20 mb-2" />
+              <Skeleton className="h-32 w-full" />
+              <CardContent className="p-2">
+                <Skeleton className="h-4 w-20 mb-1" />
                 <Skeleton className="h-3 w-16" />
               </CardContent>
             </Card>
           ))}
         </div>
       ) : routes && routes.length > 0 ? (
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
           {routes.map((route) => (
             <div 
               key={route.id} 
-              className="relative rounded-lg overflow-hidden aspect-square shadow-md cursor-pointer"
+              className="relative rounded-lg overflow-hidden shadow-md cursor-pointer h-44"
               onClick={() => handleRouteClick(route)}
             >
               <img 
@@ -53,8 +53,8 @@ const Library = () => {
                 alt={route.name} 
                 className="w-full h-full object-cover" 
               />
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-3">
-                <div className="pill bg-white text-dark text-xs mb-1">{route.difficulty}</div>
+              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2">
+                <div className="pill bg-white dark:bg-gray-800 text-primary dark:text-primary text-xs mb-1">{route.difficulty}</div>
                 <p className="text-white text-sm font-medium">{route.name}</p>
               </div>
             </div>
