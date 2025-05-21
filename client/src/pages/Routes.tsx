@@ -210,7 +210,7 @@ const Routes = () => {
           </h2>
           <p className="text-sm text-gray-500 dark:text-gray-400">
             {userCity || userLocation 
-              ? "Click on markers to explore climbing spots" 
+              ? "Pan and zoom the map to explore climbing spots near you" 
               : "Set your location to find nearby climbing areas"}
           </p>
         </div>
@@ -230,7 +230,14 @@ const Routes = () => {
       
       {/* Interactive Map */}
       <div className="mb-6">
-        <ClimbingMap userLocation={userLocation || undefined} userCity={userCity || undefined} />
+        <InteractiveMap 
+          userLocation={userLocation || undefined} 
+          userCity={userCity || undefined}
+          userCoordinates={userCoordinates || undefined}
+          difficultyFilter={difficultyFilter}
+          routeTypeFilter={routeTypeFilter}
+          searchQuery={searchQuery}
+        />
       </div>
       
       {/* Nearby routes */}
