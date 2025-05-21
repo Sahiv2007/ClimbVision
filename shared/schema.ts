@@ -6,11 +6,23 @@ export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
+  name: text("name"),
+  location: text("location"), // Zip/postal code
+  city: text("city"),
+  preferredGym: text("preferred_gym"),
+  experience: text("experience").default("Beginner"),
+  favoriteClimbingType: text("favorite_climbing_type").default("Bouldering"),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
+  name: true,
+  location: true,
+  city: true,
+  preferredGym: true,
+  experience: true,
+  favoriteClimbingType: true,
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
