@@ -62,7 +62,25 @@ const Routes = () => {
           const lat = parseFloat(profileData.latitude);
           const lng = parseFloat(profileData.longitude);
           if (!isNaN(lat) && !isNaN(lng)) {
+            console.log("Setting user coordinates:", [lat, lng]);
             setUserCoordinates([lat, lng]);
+          }
+        } else {
+          console.log("No coordinates found in profile data");
+          // Default coordinates based on city
+          if (profileData.city) {
+            const cityCoords = {
+              "Los Angeles": [34.0522, -118.2437],
+              "New York": [40.7128, -74.0060],
+              "Boulder": [40.0150, -105.2705],
+              "Yosemite": [37.8651, -119.5383],
+            };
+            
+            const coords = cityCoords[profileData.city as keyof typeof cityCoords];
+            if (coords) {
+              console.log("Using default city coordinates:", coords);
+              setUserCoordinates([coords[0], coords[1]]);
+            }
           }
         }
       }

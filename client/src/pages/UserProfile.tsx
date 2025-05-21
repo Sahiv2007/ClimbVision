@@ -192,8 +192,11 @@ const UserProfile = () => {
               if (navigator.geolocation) {
                 navigator.geolocation.getCurrentPosition(
                   (position) => {
-                    updateField("latitude", position.coords.latitude.toString());
-                    updateField("longitude", position.coords.longitude.toString());
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    updateField("latitude", lat.toString());
+                    updateField("longitude", lng.toString());
+                    console.log("Got coordinates from browser:", lat, lng);
                     toast({
                       title: "Location Updated",
                       description: "Your current coordinates have been set!"

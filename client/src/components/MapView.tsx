@@ -1,8 +1,19 @@
-import { useState, useEffect } from "react";
-import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
+import { useState, useEffect, useRef } from "react";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import { Icon, LatLngExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Button } from "@/components/ui/button";
+
+// Component to handle map center changes
+const ChangeMapView = ({ center }: { center: LatLngExpression }) => {
+  const map = useMap();
+  
+  useEffect(() => {
+    map.setView(center, 12);
+  }, [center, map]);
+  
+  return null;
+};
 
 interface ClimbingLocation {
   id: number;
@@ -219,8 +230,18 @@ const MapView = ({
     }
   }, [userCoordinates]);
   
+  // Create debug message to see coords
+  const debugMessage = userCoordinates 
+    ? `Map centered at: ${userCoordinates[0].toFixed(4)}, ${userCoordinates[1].toFixed(4)}` 
+    : "No coordinates set";
+
   return (
     <div className="w-full h-[400px] rounded-lg overflow-hidden shadow-md">
+      {/* Debug message */}
+      <div className="absolute top-0 left-0 z-10 bg-black/50 text-white text-xs p-1">
+        {debugMessage}
+      </div>
+      
       <MapContainer 
         center={mapCenter} 
         zoom={12} 
@@ -231,6 +252,9 @@ const MapView = ({
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+        
+        {/* This component updates map view when coordinates change */}
+        <ChangeMapView center={mapCenter} />
         
         {/* User's location marker */}
         {userCoordinates && (
