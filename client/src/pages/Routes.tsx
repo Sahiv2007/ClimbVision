@@ -7,6 +7,7 @@ import { SavedRoute } from "@/types/types";
 import { Search, Filter, MapPin, LocateFixed } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import RouteAnalysisSheet from "@/components/RouteAnalysisSheet";
+import ClimbingMap from "@/components/ClimbingMap";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 
@@ -131,37 +132,42 @@ const Routes = () => {
         </Button>
       </div>
       
-      {/* Map preview */}
-      <div className="rounded-lg overflow-hidden h-40 bg-gray-200 dark:bg-gray-700 relative shadow-md">
-        <img 
-          src={mapUrl}
-          alt="Climbing areas map" 
-          className="w-full h-full object-cover" 
-        />
-        <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center">
-          {userLocation || userCity ? (
-            <>
-              <div className="text-white font-bold text-lg drop-shadow-lg mb-2 flex items-center">
-                <MapPin className="h-5 w-5 mr-1" />
+      {/* Location Header */}
+      <div className="flex justify-between items-center mb-4">
+        <div>
+          <h2 className="text-xl font-bold mb-1">
+            {userCity || userLocation ? (
+              <div className="flex items-center">
+                <MapPin className="h-5 w-5 mr-1 text-primary" />
                 {userCity || userLocation}
               </div>
-              <Link href="/profile">
-                <Button size="sm" className="bg-primary/90 hover:bg-primary text-white flex items-center gap-1">
-                  <LocateFixed className="h-4 w-4" /> Update Location
-                </Button>
-              </Link>
-            </>
-          ) : (
-            <>
-              <span className="text-white font-bold text-lg drop-shadow-lg mb-2">Nearby Climbing Areas</span>
-              <Link href="/profile">
-                <Button size="sm" className="bg-primary/90 hover:bg-primary text-white">
-                  Set My Location
-                </Button>
-              </Link>
-            </>
-          )}
+            ) : (
+              "Climbing Areas"
+            )}
+          </h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            {userCity || userLocation 
+              ? "Click on markers to explore climbing spots" 
+              : "Set your location to find nearby climbing areas"}
+          </p>
         </div>
+        
+        <Link href="/profile">
+          <Button size="sm" className="bg-primary/90 hover:bg-primary text-white flex items-center gap-1">
+            {userCity || userLocation ? (
+              <>
+                <LocateFixed className="h-4 w-4" /> Update Location
+              </>
+            ) : (
+              "Set My Location"
+            )}
+          </Button>
+        </Link>
+      </div>
+      
+      {/* Interactive Map */}
+      <div className="mb-6">
+        <ClimbingMap userLocation={userLocation || undefined} userCity={userCity || undefined} />
       </div>
       
       {/* Nearby routes */}
