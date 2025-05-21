@@ -10,10 +10,14 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Camera, ArrowRight, User, MapPin } from "lucide-react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
+import RouteAnalysisSheet from "@/components/RouteAnalysisSheet";
 
 const Home = () => {
   const [userName, setUserName] = useState<string | null>(null);
+  const [selectedRoute, setSelectedRoute] = useState<SavedRoute | null>(null);
+  const [analysisVisible, setAnalysisVisible] = useState(false);
+  const [, setLocation] = useLocation();
   
   // Load user profile if available
   useEffect(() => {
@@ -32,6 +36,17 @@ const Home = () => {
   const { data: recentRoutes } = useQuery<SavedRoute[]>({
     queryKey: ['/api/routes'],
   });
+  
+  const handleRouteClick = (route: SavedRoute, e: React.MouseEvent) => {
+    e.preventDefault();
+    setSelectedRoute(route);
+    setAnalysisVisible(true);
+  };
+  
+  const closeAnalysis = () => {
+    setAnalysisVisible(false);
+    setSelectedRoute(null);
+  };
 
   return (
     <div className="main-content p-4 overflow-y-auto">
@@ -85,27 +100,29 @@ const Home = () => {
         {recentRoutes && recentRoutes.length > 0 ? (
           <div className="space-y-3">
             {recentRoutes.slice(0, 3).map((route) => (
-              <Link key={route.id} href="/library">
-                <Card className="cursor-pointer hover:bg-secondary/5 transition-colors">
-                  <CardContent className="p-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 rounded-md overflow-hidden flex-shrink-0">
-                        <img 
-                          src={route.image} 
-                          alt={route.name}
-                          className="w-full h-full object-cover" 
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <h4 className="font-medium truncate">{route.name}</h4>
-                        <p className="text-xs text-gray-500 dark:text-gray-400">
-                          {route.difficulty} • {route.routeType}
-                        </p>
-                      </div>
+              <Card 
+                key={route.id} 
+                className="cursor-pointer hover:bg-secondary/5 transition-colors"
+                onClick={(e) => handleRouteClick(route, e)}
+              >
+                <CardContent className="p-3">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-md overflow-hidden flex-shrink-0">
+                      <img 
+                        src={route.image} 
+                        alt={route.name}
+                        className="w-full h-full object-cover" 
+                      />
                     </div>
-                  </CardContent>
-                </Card>
-              </Link>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-medium truncate">{route.name}</h4>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        {route.difficulty} • {route.routeType}
+                      </p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             ))}
           </div>
         ) : (
@@ -143,7 +160,7 @@ const Home = () => {
             />
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30">
               <h3 className="text-white font-bold text-lg drop-shadow-lg mb-2">Find Climbing Spots</h3>
-              <Link href="/routes">
+              <Link href="/profile">
                 <Button size="sm" className="bg-primary/90 hover:bg-primary text-white">
                   Set My Location
                 </Button>
@@ -157,6 +174,16 @@ const Home = () => {
           </CardContent>
         </Card>
       </div>
+      
+      {/* Route Analysis details sheet */}
+      {selectedRoute && (
+        <RouteAnalysisSheet
+          analysis={selectedRoute}
+          image={selectedRoute.image}
+          onClose={closeAnalysis}
+          visible={analysisVisible}
+        />
+      )}
     </div>
   );
 };
