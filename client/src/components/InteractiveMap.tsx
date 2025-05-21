@@ -80,13 +80,17 @@ const InteractiveMap = ({
   
   // Generate climbing locations based on the user's location
   useEffect(() => {
-    // In a real app, these would come from an API based on the user's location
-    const mockLocations: ClimbingLocation[] = [
+    // Calculate actual coordinates based on the user's exact location
+    const userLat = userCoordinates ? userCoordinates[0] : mapCenter[0];
+    const userLng = userCoordinates ? userCoordinates[1] : mapCenter[1];
+    
+    // Create base locations around the user's exact coordinates
+    const baseLocations: ClimbingLocation[] = [
       {
         id: 1,
         name: "Granite Wall",
-        lat: mapCenter[0] + 0.01,
-        lng: mapCenter[1] + 0.02,
+        lat: userLat + 0.01, // approximately 1km north
+        lng: userLng + 0.02, // approximately 2km east
         type: "Bouldering",
         difficulty: "V3-V6",
         description: "A popular granite face with a variety of challenging routes. Great for intermediate climbers looking to improve technique on natural rock.",
@@ -95,8 +99,8 @@ const InteractiveMap = ({
       {
         id: 2,
         name: "Sunset Cliffs",
-        lat: mapCenter[0] - 0.015,
-        lng: mapCenter[1] + 0.012,
+        lat: userLat - 0.015, // approximately 1.5km south
+        lng: userLng + 0.012, // approximately 1.2km east
         type: "Sport Climbing",
         difficulty: "5.10a-5.12d",
         description: "Beautiful limestone cliffs with spectacular ocean views. Routes range from beginner to advanced with mostly vertical climbing on positive holds.",
@@ -105,8 +109,8 @@ const InteractiveMap = ({
       {
         id: 3,
         name: "Red Rock Canyon",
-        lat: mapCenter[0] + 0.02,
-        lng: mapCenter[1] - 0.025,
+        lat: userLat + 0.02, // approximately 2km north
+        lng: userLng - 0.025, // approximately 2.5km west
         type: "Trad Climbing",
         difficulty: "5.7-5.11b",
         description: "Classic sandstone cracks and faces with excellent protection options. Varied climbing on colorful rock formations with routes for all ability levels.",
@@ -115,8 +119,8 @@ const InteractiveMap = ({
       {
         id: 4,
         name: "Boulder Peak",
-        lat: mapCenter[0] - 0.008,
-        lng: mapCenter[1] - 0.018,
+        lat: userLat - 0.008, // approximately 0.8km south
+        lng: userLng - 0.018, // approximately 1.8km west
         type: "Bouldering",
         difficulty: "V0-V8",
         description: "An urban bouldering spot with a wide range of problems from easy slabs to challenging overhangs. Great for sessions after work.",
@@ -125,8 +129,8 @@ const InteractiveMap = ({
       {
         id: 5,
         name: "Eagle Spire",
-        lat: mapCenter[0] + 0.03,
-        lng: mapCenter[1] + 0.04,
+        lat: userLat + 0.03, // approximately 3km north
+        lng: userLng + 0.04, // approximately 4km east
         type: "Multi-pitch",
         difficulty: "5.9-5.11c",
         description: "Impressive granite spires with long multi-pitch routes that offer spectacular views of the valley. Requires a full day commitment.",
@@ -134,15 +138,15 @@ const InteractiveMap = ({
       }
     ];
     
-    // Add some location-based variation if user has set location
+    // Add city-specific locations if available
     if (userCity) {
       const citySpecificLocations: {[key: string]: ClimbingLocation[]} = {
         "Los Angeles": [
           {
             id: 6,
             name: "Stoney Point",
-            lat: 34.27,
-            lng: -118.6,
+            lat: userCoordinates ? userCoordinates[0] + 0.05 : 34.27,
+            lng: userCoordinates ? userCoordinates[1] - 0.06 : -118.6,
             type: "Bouldering",
             difficulty: "V0-V10",
             description: "Historic bouldering area in the San Fernando Valley with sandstone formations. Popular for after-work sessions and weekend climbing.",
@@ -151,8 +155,8 @@ const InteractiveMap = ({
           {
             id: 7,
             name: "Echo Cliffs",
-            lat: 34.11,
-            lng: -118.92,
+            lat: userCoordinates ? userCoordinates[0] - 0.04 : 34.11,
+            lng: userCoordinates ? userCoordinates[1] + 0.07 : -118.92,
             type: "Sport Climbing",
             difficulty: "5.10a-5.13b",
             description: "Steep limestone cliff with powerful, technical routes. Popular for experienced climbers seeking challenging sport routes near the city.",
@@ -163,8 +167,8 @@ const InteractiveMap = ({
           {
             id: 8,
             name: "Flagstaff Mountain",
-            lat: 40.00,
-            lng: -105.3,
+            lat: userCoordinates ? userCoordinates[0] + 0.03 : 40.00,
+            lng: userCoordinates ? userCoordinates[1] - 0.04 : -105.3,
             type: "Bouldering",
             difficulty: "V1-V10",
             description: "Classic boulder field with hundreds of problems on granite blocks. Easy access from downtown Boulder makes it a popular after-work spot.",
@@ -173,8 +177,8 @@ const InteractiveMap = ({
           {
             id: 9,
             name: "The Flatirons",
-            lat: 39.99,
-            lng: -105.29,
+            lat: userCoordinates ? userCoordinates[0] - 0.02 : 39.99,
+            lng: userCoordinates ? userCoordinates[1] + 0.05 : -105.29,
             type: "Trad Climbing",
             difficulty: "5.4-5.12a",
             description: "Iconic sandstone formations with hundreds of multi-pitch routes. Perfect for beginners and experts alike with stunning views of Boulder.",
@@ -185,8 +189,8 @@ const InteractiveMap = ({
           {
             id: 10,
             name: "The Gunks",
-            lat: 41.74,
-            lng: -74.19,
+            lat: userCoordinates ? userCoordinates[0] + 0.06 : 41.74,
+            lng: userCoordinates ? userCoordinates[1] - 0.08 : -74.19,
             type: "Trad Climbing",
             difficulty: "5.3-5.13",
             description: "One of the premier climbing destinations in the Northeast with over 1,000 routes on quartz conglomerate cliffs. Known for horizontal roofs and exposure.",
@@ -195,8 +199,8 @@ const InteractiveMap = ({
           {
             id: 11,
             name: "Rat Rock",
-            lat: 40.77,
-            lng: -73.97,
+            lat: userCoordinates ? userCoordinates[0] - 0.03 : 40.77,
+            lng: userCoordinates ? userCoordinates[1] + 0.04 : -73.97,
             type: "Bouldering",
             difficulty: "V0-V4",
             description: "Urban bouldering in Central Park. Small but popular spot for NYC climbers to get a quick session in without leaving the city.",
@@ -207,8 +211,8 @@ const InteractiveMap = ({
           {
             id: 12,
             name: "El Capitan",
-            lat: 37.73,
-            lng: -119.64,
+            lat: userCoordinates ? userCoordinates[0] + 0.07 : 37.73,
+            lng: userCoordinates ? userCoordinates[1] - 0.09 : -119.64,
             type: "Big Wall",
             difficulty: "5.9-5.13d",
             description: "The most famous big wall in the world. 3,000 feet of vertical granite with classic routes like The Nose and Freerider.",
@@ -217,8 +221,8 @@ const InteractiveMap = ({
           {
             id: 13,
             name: "Camp 4 Boulders",
-            lat: 37.74,
-            lng: -119.6,
+            lat: userCoordinates ? userCoordinates[0] - 0.05 : 37.74,
+            lng: userCoordinates ? userCoordinates[1] + 0.06 : -119.6,
             type: "Bouldering",
             difficulty: "V0-V10",
             description: "Historic bouldering area where many climbing techniques were developed. Smooth granite problems with a rich climbing history.",
@@ -227,11 +231,11 @@ const InteractiveMap = ({
         ]
       };
       
-      // Add city-specific locations if they exist
-      if (citySpecificLocations[userCity]) {
-        setLocations([...mockLocations, ...citySpecificLocations[userCity]]);
+      // Add city-specific locations if they exist, but position them relative to the user's coordinates
+      if (userCity && citySpecificLocations[userCity]) {
+        setLocations([...baseLocations, ...citySpecificLocations[userCity]]);
       } else {
-        setLocations(mockLocations);
+        setLocations(baseLocations);
       }
     } else {
       setLocations(mockLocations);

@@ -7,7 +7,7 @@ import { SavedRoute } from "@/types/types";
 import { Search, Filter, MapPin, LocateFixed } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import RouteAnalysisSheet from "@/components/RouteAnalysisSheet";
-import InteractiveMap from "@/components/InteractiveMap";
+import MapView from "@/components/MapView";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 
@@ -230,13 +230,11 @@ const Routes = () => {
       
       {/* Interactive Map */}
       <div className="mb-6">
-        <InteractiveMap 
-          userLocation={userLocation || undefined} 
+        <MapView 
           userCity={userCity || undefined}
           userCoordinates={userCoordinates || undefined}
           difficultyFilter={difficultyFilter}
           routeTypeFilter={routeTypeFilter}
-          searchQuery={searchQuery}
         />
       </div>
       
