@@ -9,6 +9,9 @@ export const users = pgTable("users", {
   name: text("name"),
   location: text("location"), // Zip/postal code
   city: text("city"),
+  address: text("address"), // Full address
+  latitude: text("latitude"), // Latitude coordinate 
+  longitude: text("longitude"), // Longitude coordinate
   preferredGym: text("preferred_gym"),
   experience: text("experience").default("Beginner"),
   favoriteClimbingType: text("favorite_climbing_type").default("Bouldering"),

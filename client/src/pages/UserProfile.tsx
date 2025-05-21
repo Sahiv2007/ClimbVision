@@ -17,6 +17,9 @@ interface UserProfileData {
   name: string;
   location: string;
   city: string;
+  address: string;
+  latitude: string;
+  longitude: string;
   preferredGym: string;
   experience: string;
   favoriteClimbingType: string;
@@ -26,6 +29,9 @@ const DEFAULT_PROFILE: UserProfileData = {
   name: "",
   location: "",
   city: "",
+  address: "",
+  latitude: "",
+  longitude: "",
   preferredGym: "",
   experience: "Beginner",
   favoriteClimbingType: "Bouldering"
@@ -116,14 +122,14 @@ const UserProfile = () => {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">
-            <Label htmlFor="location">Your Location (Zip/Postal Code)</Label>
+            <Label htmlFor="address">Full Address</Label>
             <div className="relative">
               <Input 
-                id="location"
-                value={profileData.location}
-                onChange={(e) => updateField("location", e.target.value)}
+                id="address"
+                value={profileData.address}
+                onChange={(e) => updateField("address", e.target.value)}
                 className="hover:border-primary/50 focus:border-primary"
-                placeholder="90210"
+                placeholder="123 Mountain View Dr"
               />
               <MapPin className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" />
             </div>
@@ -142,6 +148,70 @@ const UserProfile = () => {
               <Compass className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" />
             </div>
           </div>
+          
+          <div className="space-y-2">
+            <Label htmlFor="location">Zip/Postal Code</Label>
+            <div className="relative">
+              <Input 
+                id="location"
+                value={profileData.location}
+                onChange={(e) => updateField("location", e.target.value)}
+                className="hover:border-primary/50 focus:border-primary"
+                placeholder="90210"
+              />
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label htmlFor="latitude">Latitude (optional)</Label>
+              <Input 
+                id="latitude"
+                value={profileData.latitude}
+                onChange={(e) => updateField("latitude", e.target.value)}
+                className="hover:border-primary/50 focus:border-primary"
+                placeholder="34.0522"
+              />
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="longitude">Longitude (optional)</Label>
+              <Input 
+                id="longitude"
+                value={profileData.longitude}
+                onChange={(e) => updateField("longitude", e.target.value)}
+                className="hover:border-primary/50 focus:border-primary"
+                placeholder="-118.2437"
+              />
+            </div>
+          </div>
+          
+          <p className="text-xs text-gray-500 mt-1">
+            For precise climbing location matches, you can add exact coordinates. 
+            <Button variant="link" className="text-xs h-auto p-0 ml-1" onClick={() => {
+              if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                  (position) => {
+                    updateField("latitude", position.coords.latitude.toString());
+                    updateField("longitude", position.coords.longitude.toString());
+                    toast({
+                      title: "Location Updated",
+                      description: "Your current coordinates have been set!"
+                    });
+                  },
+                  (error) => {
+                    toast({
+                      title: "Error Getting Location",
+                      description: error.message,
+                      variant: "destructive"
+                    });
+                  }
+                );
+              }
+            }}>
+              Use my current location
+            </Button>
+          </p>
           
           <div className="space-y-2">
             <Label htmlFor="gym">Preferred Climbing Gym</Label>

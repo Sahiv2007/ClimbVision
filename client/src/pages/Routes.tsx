@@ -7,7 +7,7 @@ import { SavedRoute } from "@/types/types";
 import { Search, Filter, MapPin, LocateFixed } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import RouteAnalysisSheet from "@/components/RouteAnalysisSheet";
-import ClimbingMap from "@/components/ClimbingMap";
+import InteractiveMap from "@/components/InteractiveMap";
 import { useToast } from "@/hooks/use-toast";
 import { Link } from "wouter";
 
@@ -15,6 +15,9 @@ interface UserProfileData {
   name: string;
   location: string;
   city: string;
+  address: string;
+  latitude: string;
+  longitude: string;
   preferredGym: string;
   experience: string;
   favoriteClimbingType: string;
@@ -24,6 +27,9 @@ const DEFAULT_PROFILE: UserProfileData = {
   name: "",
   location: "",
   city: "",
+  address: "",
+  latitude: "",
+  longitude: "",
   preferredGym: "",
   experience: "Beginner",
   favoriteClimbingType: "Bouldering"
@@ -40,6 +46,8 @@ const Routes = () => {
   const [routeTypeFilter, setRouteTypeFilter] = useState<string | null>(null);
   const { toast } = useToast();
   
+  const [userCoordinates, setUserCoordinates] = useState<[number, number] | null>(null);
+  
   // Load user profile to get location
   useEffect(() => {
     try {
@@ -48,6 +56,15 @@ const Routes = () => {
         const profileData = JSON.parse(profileDataStr) as UserProfileData;
         setUserLocation(profileData.location || null);
         setUserCity(profileData.city || null);
+        
+        // Set coordinates if available
+        if (profileData.latitude && profileData.longitude) {
+          const lat = parseFloat(profileData.latitude);
+          const lng = parseFloat(profileData.longitude);
+          if (!isNaN(lat) && !isNaN(lng)) {
+            setUserCoordinates([lat, lng]);
+          }
+        }
       }
     } catch (error) {
       console.error("Error loading profile data:", error);
