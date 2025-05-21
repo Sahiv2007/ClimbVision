@@ -61,7 +61,7 @@ const Home = () => {
       
       {/* Quick actions */}
       <div className="grid grid-cols-2 gap-3 mb-6">
-        <Link href="/">
+        <Link href="/camera">
           <Card className="cursor-pointer bg-primary/10 hover:bg-primary/20 transition-colors border-primary/20">
             <CardContent className="p-4 flex flex-col items-center text-center">
               <div className="bg-primary/20 p-3 rounded-full mb-3 mt-2">

@@ -55,7 +55,7 @@ const Routes = () => {
         />
         <div className="absolute inset-0 bg-black/30 flex flex-col items-center justify-center">
           <span className="text-white font-bold text-lg drop-shadow-lg mb-2">Nearby Climbing Areas</span>
-          <Button size="sm" className="bg-primary/90 hover:bg-primary text-white">
+          <Button size="sm" className="bg-primary/90 hover:bg-primary text-white" onClick={() => window.location.href = "/profile"}>
             Set My Location
           </Button>
         </div>
