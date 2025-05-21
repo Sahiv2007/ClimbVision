@@ -10,7 +10,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { User, MapPin, Compass, Building } from "lucide-react";
+import { Save, User, MapPin, Compass, Building } from "lucide-react";
 import { useLocation } from "wouter";
 
 interface UserProfileData {
@@ -42,7 +42,8 @@ const UserProfile = () => {
     }
   });
   
-  const [isEditing, setIsEditing] = useState(false);
+  // Track if any changes were made
+  const [hasChanges, setHasChanges] = useState(false);
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   
@@ -53,7 +54,7 @@ const UserProfile = () => {
         title: "Profile Saved",
         description: "Your profile information has been updated",
       });
-      setIsEditing(false);
+      setHasChanges(false);
     } catch (error) {
       toast({
         title: "Error Saving Profile",
@@ -68,29 +69,16 @@ const UserProfile = () => {
       ...prev,
       [field]: value
     }));
-  };
-  
-  const handleCancel = () => {
-    try {
-      const saved = localStorage.getItem("userProfile");
-      if (saved) {
-        setProfileData(JSON.parse(saved));
-      } else {
-        setProfileData(DEFAULT_PROFILE);
-      }
-      setIsEditing(false);
-    } catch (error) {
-      console.error("Error reverting profile data:", error);
-    }
+    setHasChanges(true);
   };
   
   return (
     <div className="main-content p-4 pb-20 space-y-4">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold">My Profile</h2>
-        {!isEditing && (
-          <Button variant="outline" onClick={() => setIsEditing(true)}>
-            Edit Profile
+        {hasChanges && (
+          <Button onClick={saveProfile} className="flex items-center gap-2">
+            <Save className="h-4 w-4" /> Save Changes
           </Button>
         )}
       </div>
@@ -110,8 +98,7 @@ const UserProfile = () => {
                 id="name"
                 value={profileData.name}
                 onChange={(e) => updateField("name", e.target.value)}
-                disabled={!isEditing}
-                className={!isEditing ? "opacity-70" : ""}
+                className="hover:border-primary/50 focus:border-primary"
                 placeholder="Enter your name"
               />
               <User className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" />
@@ -135,8 +122,7 @@ const UserProfile = () => {
                 id="location"
                 value={profileData.location}
                 onChange={(e) => updateField("location", e.target.value)}
-                disabled={!isEditing}
-                className={!isEditing ? "opacity-70" : ""}
+                className="hover:border-primary/50 focus:border-primary"
                 placeholder="90210"
               />
               <MapPin className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" />
@@ -150,8 +136,7 @@ const UserProfile = () => {
                 id="city"
                 value={profileData.city}
                 onChange={(e) => updateField("city", e.target.value)}
-                disabled={!isEditing}
-                className={!isEditing ? "opacity-70" : ""}
+                className="hover:border-primary/50 focus:border-primary"
                 placeholder="Los Angeles"
               />
               <Compass className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" />
@@ -165,8 +150,7 @@ const UserProfile = () => {
                 id="gym"
                 value={profileData.preferredGym}
                 onChange={(e) => updateField("preferredGym", e.target.value)}
-                disabled={!isEditing}
-                className={!isEditing ? "opacity-70" : ""}
+                className="hover:border-primary/50 focus:border-primary"
                 placeholder="Rock Climbing Center"
               />
               <Building className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" />
@@ -189,8 +173,7 @@ const UserProfile = () => {
               id="experience"
               value={profileData.experience}
               onChange={(e) => updateField("experience", e.target.value)}
-              disabled={!isEditing}
-              className={`w-full p-2 rounded-md border ${!isEditing ? "opacity-70" : ""}`}
+              className="w-full p-2 rounded-md border hover:border-primary/50 focus:border-primary"
             >
               <option value="Beginner">Beginner</option>
               <option value="Intermediate">Intermediate</option>
@@ -205,8 +188,7 @@ const UserProfile = () => {
               id="climbingType"
               value={profileData.favoriteClimbingType}
               onChange={(e) => updateField("favoriteClimbingType", e.target.value)}
-              disabled={!isEditing}
-              className={`w-full p-2 rounded-md border ${!isEditing ? "opacity-70" : ""}`}
+              className="w-full p-2 rounded-md border hover:border-primary/50 focus:border-primary"
             >
               <option value="Bouldering">Bouldering</option>
               <option value="Top Rope">Top Rope</option>
@@ -218,13 +200,10 @@ const UserProfile = () => {
         </CardContent>
       </Card>
       
-      {isEditing && (
-        <div className="flex space-x-2 mt-6">
-          <Button onClick={saveProfile} className="flex-1">
-            Save Changes
-          </Button>
-          <Button onClick={handleCancel} variant="outline" className="flex-1">
-            Cancel
+      {hasChanges && (
+        <div className="fixed bottom-20 left-0 right-0 flex justify-center p-4 bg-background/80 backdrop-blur-sm z-10">
+          <Button onClick={saveProfile} className="flex items-center gap-2 px-8">
+            <Save className="h-4 w-4" /> Save Changes
           </Button>
         </div>
       )}
