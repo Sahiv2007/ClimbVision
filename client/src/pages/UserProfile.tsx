@@ -85,7 +85,7 @@ const UserProfile = () => {
   };
   
   return (
-    <div className="p-4 pb-20 space-y-4">
+    <div className="main-content p-4 pb-20 space-y-4">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold">My Profile</h2>
         {!isEditing && (

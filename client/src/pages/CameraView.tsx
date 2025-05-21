@@ -95,7 +95,7 @@ const CameraView = () => {
   };
   
   return (
-    <div className="relative h-full w-full" ref={containerRef}>
+    <div className="main-content relative h-full w-full" ref={containerRef}>
       {capturedImage ? (
         <div className="h-full">
           <img 

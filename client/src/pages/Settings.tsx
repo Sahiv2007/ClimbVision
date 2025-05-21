@@ -205,6 +205,39 @@ const Settings = () => {
       
       <Card>
         <CardHeader>
+          <CardTitle>API Settings</CardTitle>
+          <CardDescription>Configure external services</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="openai-key">OpenAI API Key</Label>
+            <Input 
+              id="openai-key"
+              type="password"
+              placeholder="Enter your OpenAI API Key"
+              className="font-mono text-sm"
+              defaultValue="••••••••••••••••••••••••••••••••"
+            />
+            <p className="text-xs text-gray-500 dark:text-gray-400">
+              Required for climbing route analysis. You can get an API key from
+              <a href="https://platform.openai.com/api-keys" target="_blank" rel="noreferrer" className="text-primary hover:underline ml-1">
+                OpenAI
+              </a>
+            </p>
+          </div>
+          <Button variant="outline" size="sm" className="w-full" onClick={() => 
+            toast({
+              title: "API Key Settings",
+              description: "Please add your OpenAI API key in the environment settings."
+            })
+          }>
+            Update API Key
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
           <CardTitle>Support</CardTitle>
           <CardDescription>Get help and learn more</CardDescription>
         </CardHeader>
