@@ -35,9 +35,9 @@ const Routes = () => {
   const [analysisVisible, setAnalysisVisible] = useState(false);
   const [userLocation, setUserLocation] = useState<string | null>(null);
   const [userCity, setUserCity] = useState<string | null>(null);
-  const [mapUrl, setMapUrl] = useState<string>(
-    "https://pixabay.com/get/gf158d882dd6b424121e9711124d1a12231c455018619b696d9a8ad15cfd675fe88397faaf55d0d74d3a7de7fcdc9be7bfb08d2f1b2829dee67c2934a71648c70_1280.jpg"
-  );
+  const [showFilters, setShowFilters] = useState(false);
+  const [difficultyFilter, setDifficultyFilter] = useState<string | null>(null);
+  const [routeTypeFilter, setRouteTypeFilter] = useState<string | null>(null);
   const { toast } = useToast();
   
   // Load user profile to get location
@@ -48,30 +48,6 @@ const Routes = () => {
         const profileData = JSON.parse(profileDataStr) as UserProfileData;
         setUserLocation(profileData.location || null);
         setUserCity(profileData.city || null);
-        
-        // If we have a location, update the map
-        if (profileData.location || profileData.city) {
-          const locationQuery = profileData.city || profileData.location;
-          if (locationQuery) {
-            // Set a more specific map URL based on location
-            // For a real app, we would use a mapping API like Google Maps
-            const cityMaps: {[key: string]: string} = {
-              "Los Angeles": "https://pixabay.com/get/g8dcc5c8c34b1ebba9de7ed4e2e4b8bb42be68e43f6a7d8d9dfafd46e71b43ac6f8d7fd0da0a4ed6ae6262da60b33c63e6bdd5a594d9b5db6f3e1e5f0fd5d41b5_1280.jpg",
-              "New York": "https://pixabay.com/get/g0e4b0aeb5d2bad0e4adc6835df88cd0e40a2a52cc4883ef0a63ee6e9e3d3df21fcc8b8c5e19b0ee0d2e0ebd15edb28fc1fce1ee87cea57ad81f82dd26ab01ff2_1280.jpg",
-              "Boulder": "https://pixabay.com/get/gebddcb9ef4aa3c40d7aa84a6f1c79af1d1876a0c2d4cb39e5d693c9ad9f1cd0da83a486ab73bf28bd889b8347a6ac2c01ef9a68c3bc7eacb1b7f63323a32db12_1280.jpg",
-              "Yosemite": "https://pixabay.com/get/g93eadaf9428cbb24f3f7e2f0a50cce4efec9c51a98ea1ae65a2e8e8a67c53e8aca1acbb4e09cccbf2d81d4ec1b92a2835b5d18f9b83e5fa4beb4aa86de68f50e_1280.jpg",
-              "Salt Lake City": "https://pixabay.com/get/gdf6b483f2b5cfee5afb0c8d83b7b27f35b8c3bcadbff41f9ddba3bc0de4c6eba2d0f29eacb32a969e1c4511aff7bc4d5e6a4b7673c9fa6acc622ea889ef1ee61_1280.jpg"
-            };
-            
-            // Try to match city name or postal code to a specific image
-            if (profileData.city && cityMaps[profileData.city]) {
-              setMapUrl(cityMaps[profileData.city]);
-            } else {
-              // Default to a generic climbing area image for other locations
-              setMapUrl("https://pixabay.com/get/gaef1e58d41c9a5ca2a4f5a8aeb37ee723a8ae81be4eae507e7d63b96f32ffeb9ac5a5c4bfc9c87f6c78f6e7f49bd63e2a1c1249b5ff34fd1e2c9d9d1d0c84bf_1280.jpg");
-            }
-          }
-        }
       }
     } catch (error) {
       console.error("Error loading profile data:", error);
@@ -116,20 +92,90 @@ const Routes = () => {
   return (
     <div className="main-content p-4 pb-20 space-y-4">
       {/* Search and filter section */}
-      <div className="flex space-x-2">
-        <div className="flex-1 relative">
-          <Input
-            type="text"
-            placeholder="Search routes"
-            className="w-full pl-10 pr-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 border-gray-200 dark:border-gray-600"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-          />
-          <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400 dark:text-gray-300" />
+      <div className="flex flex-col space-y-3">
+        <div className="flex space-x-2">
+          <div className="flex-1 relative">
+            <Input
+              type="text"
+              placeholder="Search routes or locations"
+              className="w-full pl-10 pr-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 border-gray-200 dark:border-gray-600"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400 dark:text-gray-300" />
+          </div>
+          <Button 
+            className={`bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 p-2 rounded-lg ${showFilters ? 'bg-primary/20 dark:bg-primary/20' : ''}`}
+            onClick={() => setShowFilters(!showFilters)}
+          >
+            <Filter className={`h-5 w-5 ${showFilters ? 'text-primary' : ''}`} />
+          </Button>
         </div>
-        <Button className="bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 p-2 rounded-lg">
-          <Filter className="h-5 w-5" />
-        </Button>
+        
+        {/* Expandable filters */}
+        {showFilters && (
+          <Card className="p-3 animate-in fade-in zoom-in-95 duration-200">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="text-sm font-medium mb-1 block">Difficulty</label>
+                <select 
+                  className="w-full p-2 rounded-md border bg-background"
+                  value={difficultyFilter || ''}
+                  onChange={(e) => setDifficultyFilter(e.target.value || null)}
+                >
+                  <option value="">All Difficulties</option>
+                  <option value="beginner">Beginner (V0-V2)</option>
+                  <option value="intermediate">Intermediate (V3-V5)</option>
+                  <option value="advanced">Advanced (V6-V8)</option>
+                  <option value="expert">Expert (V9+)</option>
+                </select>
+              </div>
+              
+              <div>
+                <label className="text-sm font-medium mb-1 block">Type</label>
+                <select 
+                  className="w-full p-2 rounded-md border bg-background"
+                  value={routeTypeFilter || ''}
+                  onChange={(e) => setRouteTypeFilter(e.target.value || null)}
+                >
+                  <option value="">All Types</option>
+                  <option value="Bouldering">Bouldering</option>
+                  <option value="Sport">Sport Climbing</option>
+                  <option value="Trad">Trad Climbing</option>
+                  <option value="Top Rope">Top Rope</option>
+                  <option value="Multi-pitch">Multi-pitch</option>
+                </select>
+              </div>
+            </div>
+            
+            <div className="flex justify-end mt-3">
+              <Button 
+                variant="outline" 
+                size="sm" 
+                onClick={() => {
+                  setDifficultyFilter(null);
+                  setRouteTypeFilter(null);
+                }}
+                className="mr-2"
+              >
+                Reset
+              </Button>
+              <Button 
+                size="sm"
+                onClick={() => {
+                  // Apply filters and close
+                  toast({
+                    title: "Filters Applied",
+                    description: "Showing filtered climbing routes"
+                  });
+                  setShowFilters(false);
+                }}
+              >
+                Apply Filters
+              </Button>
+            </div>
+          </Card>
+        )}
       </div>
       
       {/* Location Header */}

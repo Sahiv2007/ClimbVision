@@ -196,14 +196,45 @@ const ClimbingMap = ({ userLocation, userCity }: ClimbingMapProps) => {
   
   return (
     <div className="relative h-[300px] rounded-lg overflow-hidden bg-gray-200 dark:bg-gray-700 shadow-md" ref={mapRef}>
-      {/* Map Image - In a real app, this would be an actual map API like Google Maps or Mapbox */}
+      {/* Map with proper Google Maps style background */}
       <div className="absolute inset-0">
         <img 
-          src="https://pixabay.com/get/g48f69f87d0c55db8fbb9d118ab2cd7b9f4057e6c79d18b9e53f19a10b3a79cc8bdc33f582d57a05aac76cb4bba057a61c20fa67bf71a647a1bca2a594c09c7d4_1280.jpg" 
+          src={userCity === "New York" 
+            ? "https://pixabay.com/get/g46c75dafffab8a2be752bddd8ad7eea3c6621dc022e2c4c0a22b10dae9c2a3b39cf7b1ae66d4d9c58b09cb1ef881d8d48b2f65323bf5e65eb0d6ad33eb8c6661_1280.jpg"
+            : userCity === "Los Angeles"
+            ? "https://pixabay.com/get/gdc6a5da22b2c6be11b8a5e69a87cfd8cf780beae05ccbe6e32f8addbfaad7ee83aaaad06ffdadafa4433ac1f6b39e3fdfa57b7f5e2fcc6a09c76c217c41bb8ae_1280.jpg"
+            : userCity === "Boulder" || userCity === "Yosemite"
+            ? "https://pixabay.com/get/g1d6e13bad5bdda8fb8a6e06d0f75647c14cc2242ddbaa9a0ed1599dd5fd4c04e80d34e1e7af2fbef17c29ca2e2ccf09f6e83bf8bfbf8d96343a2ac3be25e1fad_1280.jpg"
+            : "https://pixabay.com/get/g45a9f38da8e7defdce9f7d2339ee3fb4c87f2deb30bd1b34d1d54649e2c8a1b64e71d91f64f5c1b89d6d16ac3a1f8cbfa156ddd6c0accc1b6ac6baecf33a8cf5_1280.jpg"}
           alt="Map of climbing areas" 
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/10"></div>
+        
+        {/* Map terrain overlay to make it look like a topographic map */}
+        <div className="absolute inset-0">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <filter id="topo-filter">
+              <feTurbulence type="fractalNoise" baseFrequency="0.01" numOctaves="3" seed="1" />
+              <feDisplacementMap in="SourceGraphic" scale="5" />
+            </filter>
+            <rect width="100%" height="100%" fill="none" fillOpacity="0.1" filter="url(#topo-filter)" />
+          </svg>
+        </div>
+        
+        {/* Map grid overlay */}
+        <div className="absolute inset-0 bg-black/5" style={{
+          backgroundImage: 'linear-gradient(to right, rgba(200, 200, 200, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(200, 200, 200, 0.1) 1px, transparent 1px)',
+          backgroundSize: '50px 50px'
+        }}></div>
+        
+        {/* Roads and paths */}
+        <div className="absolute inset-0">
+          <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" strokeLinecap="round">
+            <path d="M 50,150 C 100,50 150,250 300,150" stroke="rgba(255,255,255,0.4)" strokeWidth="3" fill="none" />
+            <path d="M 10,100 C 200,100 250,250 350,200" stroke="rgba(255,255,255,0.5)" strokeWidth="2" fill="none" />
+            <path d="M 200,10 C 200,100 150,200 250,290" stroke="rgba(255,255,255,0.3)" strokeWidth="2" fill="none" />
+          </svg>
+        </div>
       </div>
       
       {/* Location Markers */}
