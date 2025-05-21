@@ -25,7 +25,7 @@ const Library = () => {
   };
 
   return (
-    <div className="p-4 pb-20">
+    <div className="main-content p-4 pb-20">
       <h2 className="text-2xl font-bold mb-4">Your Routes</h2>
       
       {isLoading ? (

@@ -61,7 +61,13 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
-    touch-action: manipulation;
+  }
+
+  /* Enable scrolling on main content areas */
+  .main-content {
+    @apply overflow-y-auto;
+    height: calc(100vh - 128px); /* Adjust height to account for header and nav bar */
+    -webkit-overflow-scrolling: touch;
   }
 }
 

@@ -28,7 +28,7 @@ const Routes = () => {
   };
 
   return (
-    <div className="p-4 pb-20 space-y-4">
+    <div className="main-content p-4 pb-20 space-y-4">
       {/* Search and filter section */}
       <div className="flex space-x-2">
         <div className="flex-1 relative">

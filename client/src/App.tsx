@@ -4,6 +4,7 @@ import Library from "@/pages/Library";
 import Routes from "@/pages/Routes";
 import Settings from "@/pages/Settings";
 import UserProfile from "@/pages/UserProfile";
+import Home from "@/pages/Home";
 import NotFound from "@/pages/not-found";
 import Header from "@/components/Header";
 import BottomNavBar from "@/components/BottomNavBar";
@@ -18,7 +19,8 @@ function App() {
         <Header />
         <main className="flex-1 relative overflow-hidden bg-background text-foreground transition-colors duration-200">
           <Switch>
-            <Route path="/" component={CameraView} />
+            <Route path="/" component={Home} />
+            <Route path="/camera" component={CameraView} />
             <Route path="/library" component={Library} />
             <Route path="/routes" component={Routes} />
             <Route path="/settings" component={Settings} />

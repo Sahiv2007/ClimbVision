@@ -110,7 +110,7 @@ const Settings = () => {
   };
 
   return (
-    <div className="p-4 pb-20 space-y-4">
+    <div className="main-content p-4 pb-20 space-y-4">
       <h2 className="text-2xl font-bold mb-4">Settings</h2>
       
       <Card>
