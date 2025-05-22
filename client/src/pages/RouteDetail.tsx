@@ -3,7 +3,8 @@ import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowLeft, MapPin, Clock, Star, Navigation, Camera } from "lucide-react";
+import { ArrowLeft, MapPin, Clock, Star, Navigation, Camera, Heart, Plus } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 interface RouteDetailData {
   id: number;
@@ -25,6 +26,8 @@ interface RouteDetailData {
 const RouteDetail = () => {
   const [, setLocation] = useLocation();
   const [routeData, setRouteData] = useState<RouteDetailData | null>(null);
+  const [isInDreamRoutes, setIsInDreamRoutes] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     // Get route data from URL parameters or localStorage
@@ -191,9 +194,57 @@ const RouteDetail = () => {
       const routeData = wisconsinRoutes[routeId];
       if (routeData) {
         setRouteData(routeData);
+        
+        // Check if this route is already in dream routes
+        const dreamRoutes = JSON.parse(localStorage.getItem("dreamRoutes") || "[]");
+        setIsInDreamRoutes(dreamRoutes.some((route: any) => route.id === routeData.id));
       }
     }
   }, []);
+
+  const handleAddToDreamRoutes = () => {
+    if (!routeData) return;
+    
+    try {
+      const dreamRoutes = JSON.parse(localStorage.getItem("dreamRoutes") || "[]");
+      
+      if (isInDreamRoutes) {
+        // Remove from dream routes
+        const updatedRoutes = dreamRoutes.filter((route: any) => route.id !== routeData.id);
+        localStorage.setItem("dreamRoutes", JSON.stringify(updatedRoutes));
+        setIsInDreamRoutes(false);
+        toast({
+          title: "Removed from Dream Routes",
+          description: `${routeData.name} has been removed from your dream routes`
+        });
+      } else {
+        // Add to dream routes
+        const dreamRoute = {
+          id: routeData.id,
+          name: routeData.name,
+          location: routeData.address || `${routeData.lat}, ${routeData.lng}`,
+          type: routeData.type,
+          difficulty: routeData.difficulty,
+          image: routeData.imageUrl,
+          addedDate: new Date().toISOString()
+        };
+        
+        dreamRoutes.push(dreamRoute);
+        localStorage.setItem("dreamRoutes", JSON.stringify(dreamRoutes));
+        setIsInDreamRoutes(true);
+        toast({
+          title: "Added to Dream Routes!",
+          description: `${routeData.name} has been added to your dream routes`
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to update dream routes",
+        variant: "destructive"
+      });
+    }
+  };
 
   const handleGetDirections = () => {
     if (routeData) {
@@ -274,14 +325,22 @@ const RouteDetail = () => {
       </div>
 
       {/* Action Buttons */}
-      <div className="flex space-x-2">
-        <Button onClick={handleGetDirections} className="flex-1">
+      <div className="grid grid-cols-2 gap-2">
+        <Button onClick={handleGetDirections} className="col-span-1">
           <Navigation className="h-4 w-4 mr-2" />
           Get Directions
         </Button>
-        <Button variant="outline" className="flex-1" onClick={() => setLocation("/camera")}>
+        <Button variant="outline" onClick={() => setLocation("/camera")}>
           <Camera className="h-4 w-4 mr-2" />
           Analyze Route
+        </Button>
+        <Button 
+          variant={isInDreamRoutes ? "default" : "outline"} 
+          onClick={handleAddToDreamRoutes}
+          className="col-span-2"
+        >
+          <Heart className={`h-4 w-4 mr-2 ${isInDreamRoutes ? 'fill-current' : ''}`} />
+          {isInDreamRoutes ? "Remove from Dream Routes" : "Add to Dream Routes"}
         </Button>
       </div>
 

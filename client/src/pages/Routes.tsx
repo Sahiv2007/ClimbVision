@@ -44,11 +44,13 @@ const Routes = () => {
   const [showFilters, setShowFilters] = useState(false);
   const [difficultyFilter, setDifficultyFilter] = useState<string | null>(null);
   const [routeTypeFilter, setRouteTypeFilter] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<"nearby" | "dream">("nearby");
+  const [dreamRoutes, setDreamRoutes] = useState<any[]>([]);
   const { toast } = useToast();
   
   const [userCoordinates, setUserCoordinates] = useState<[number, number] | null>(null);
   
-  // Load user profile to get location
+  // Load user profile and dream routes
   useEffect(() => {
     try {
       const profileDataStr = localStorage.getItem("userProfile");
@@ -84,11 +86,97 @@ const Routes = () => {
           }
         }
       }
+      
+      // Load dream routes
+      const dreamRoutesStr = localStorage.getItem("dreamRoutes");
+      if (dreamRoutesStr) {
+        setDreamRoutes(JSON.parse(dreamRoutesStr));
+      }
     } catch (error) {
       console.error("Error loading profile data:", error);
     }
   }, []);
   
+  // Wisconsin climbing locations for search
+  const wisconsinClimbingAreas = [
+    { name: "Devil's Lake State Park", lat: 43.4221, lng: -89.7304, id: 1 },
+    { name: "Rib Mountain State Park", lat: 44.9289, lng: -89.6940, id: 2 },
+    { name: "Blue Mounds State Park", lat: 43.0234, lng: -89.8487, id: 3 },
+    { name: "Pewit's Nest", lat: 43.4890, lng: -89.8624, id: 4 },
+    { name: "Interstate State Park", lat: 45.3943, lng: -92.6468, id: 5 },
+    { name: "Balanced Rock", lat: 43.3297, lng: -88.3431, id: 6 },
+    { name: "Holy Hill", lat: 43.3297, lng: -88.3431, id: 6 }
+  ];
+
+  // Fuzzy search function for misspellings
+  const fuzzyMatch = (query: string, target: string) => {
+    const queryLower = query.toLowerCase();
+    const targetLower = target.toLowerCase();
+    
+    // Direct match
+    if (targetLower.includes(queryLower)) return true;
+    
+    // Check for common misspellings and variations
+    const variations = {
+      "devils": ["devil's", "devils", "devil"],
+      "devil": ["devil's", "devils", "devil"],
+      "lake": ["lake", "lke"],
+      "rib": ["rib", "ribb"],
+      "mountain": ["mountain", "mountian", "mtn"],
+      "blue": ["blue", "blu"],
+      "mounds": ["mounds", "monds"],
+      "pewits": ["pewit's", "pewits", "pewit"],
+      "nest": ["nest", "nst"],
+      "interstate": ["interstate", "interstat", "inter state"],
+      "balanced": ["balanced", "balenced"],
+      "rock": ["rock", "rok"],
+      "holy": ["holy", "holey"],
+      "hill": ["hill", "hil"]
+    };
+    
+    // Check variations
+    for (const [key, vals] of Object.entries(variations)) {
+      if (queryLower.includes(key)) {
+        for (const val of vals) {
+          if (targetLower.includes(val)) return true;
+        }
+      }
+    }
+    
+    // Simple character distance check for typos
+    if (Math.abs(queryLower.length - targetLower.length) <= 2) {
+      let matches = 0;
+      const minLength = Math.min(queryLower.length, targetLower.length);
+      for (let i = 0; i < minLength; i++) {
+        if (queryLower[i] === targetLower[i]) matches++;
+      }
+      return matches / minLength > 0.6;
+    }
+    
+    return false;
+  };
+  
+  // Handle search with map location update
+  const handleSearch = (query: string) => {
+    setSearchQuery(query);
+    
+    if (query.length > 2) {
+      // Search Wisconsin climbing areas
+      const matchingArea = wisconsinClimbingAreas.find(area => 
+        fuzzyMatch(query, area.name)
+      );
+      
+      if (matchingArea) {
+        // Update map location to the found climbing area
+        setUserCoordinates([matchingArea.lat, matchingArea.lng]);
+        toast({
+          title: "Location Found!",
+          description: `Map updated to show ${matchingArea.name}`,
+        });
+      }
+    }
+  };
+
   // Get routes from API
   const { data: popularRoutes, isLoading } = useQuery<SavedRoute[]>({
     queryKey: ['/api/routes/popular'],
@@ -97,7 +185,7 @@ const Routes = () => {
   // Filter routes based on search query if provided
   const filteredRoutes = popularRoutes?.filter(route => {
     if (!searchQuery) return true;
-    return route.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    return fuzzyMatch(searchQuery, route.name) ||
            route.difficulty.toLowerCase().includes(searchQuery.toLowerCase()) ||
            route.routeType.toLowerCase().includes(searchQuery.toLowerCase());
   });
@@ -132,10 +220,10 @@ const Routes = () => {
           <div className="flex-1 relative">
             <Input
               type="text"
-              placeholder="Search routes or locations"
+              placeholder="Search routes or locations (try: devils lake, rib mountain)"
               className="w-full pl-10 pr-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 border-gray-200 dark:border-gray-600"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearch(e.target.value)}
             />
             <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400 dark:text-gray-300" />
           </div>
@@ -211,6 +299,24 @@ const Routes = () => {
             </div>
           </Card>
         )}
+      </div>
+
+      {/* Tab Navigation */}
+      <div className="flex space-x-1 mb-4 bg-gray-100 dark:bg-gray-800 rounded-lg p-1">
+        <Button 
+          variant={activeTab === "nearby" ? "default" : "ghost"}
+          onClick={() => setActiveTab("nearby")}
+          className="flex-1"
+        >
+          Nearby Routes
+        </Button>
+        <Button 
+          variant={activeTab === "dream" ? "default" : "ghost"}
+          onClick={() => setActiveTab("dream")}
+          className="flex-1"
+        >
+          Dream Routes ({dreamRoutes.length})
+        </Button>
       </div>
       
       {/* Location Header */}
