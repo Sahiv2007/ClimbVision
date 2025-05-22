@@ -319,120 +319,204 @@ const Routes = () => {
         </Button>
       </div>
       
-      {/* Location Header */}
-      <div className="flex justify-between items-center mb-4">
-        <div>
-          <h2 className="text-xl font-bold mb-1">
-            {userCity || userLocation ? (
-              <div className="flex items-center">
-                <MapPin className="h-5 w-5 mr-1 text-primary" />
-                {userCity || userLocation}
-              </div>
-            ) : (
-              "Climbing Areas"
-            )}
-          </h2>
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            {userCity || userLocation 
-              ? "Pan and zoom the map to explore climbing spots near you" 
-              : "Set your location to find nearby climbing areas"}
-          </p>
-        </div>
-        
-        <Link href="/profile">
-          <Button size="sm" className="bg-primary/90 hover:bg-primary text-white flex items-center gap-1">
-            {userCity || userLocation ? (
-              <>
-                <LocateFixed className="h-4 w-4" /> Update Location
-              </>
-            ) : (
-              "Set My Location"
-            )}
-          </Button>
-        </Link>
-      </div>
-      
-      {/* Interactive Map */}
-      <div className="mb-6">
-        <MapView 
-          userCity={userCity || undefined}
-          userCoordinates={userCoordinates || undefined}
-          difficultyFilter={difficultyFilter}
-          routeTypeFilter={routeTypeFilter}
-        />
-      </div>
-      
-      {/* Nearby routes */}
-      <h3 className="font-bold text-lg">
-        {userCity || userLocation ? `Routes Near ${userCity || userLocation}` : 'Popular Routes'}
-      </h3>
-      
-      {isLoading ? (
-        <div className="space-y-3">
-          {[...Array(2)].map((_, i) => (
-            <Card key={i} className="flex bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow">
-              <Skeleton className="w-24 h-24" />
-              <CardContent className="p-3 flex-1">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <Skeleton className="h-4 w-32 mb-1" />
-                    <Skeleton className="h-3 w-24" />
+      {/* Content based on active tab */}
+      {activeTab === "nearby" && (
+        <>
+          {/* Location Header */}
+          <div className="flex justify-between items-center mb-4">
+            <div>
+              <h2 className="text-xl font-bold mb-1">
+                {userCity || userLocation ? (
+                  <div className="flex items-center">
+                    <MapPin className="h-5 w-5 mr-1 text-primary" />
+                    {userCity || userLocation}
                   </div>
-                  <Skeleton className="h-6 w-12 rounded-full" />
-                </div>
-                <div className="flex items-center mt-2">
-                  <Skeleton className="h-3 w-20" />
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      ) : routesWithDistance && routesWithDistance.length > 0 ? (
-        <div className="space-y-3">
-          {routesWithDistance.map((route) => (
-            <div 
-              key={route.id}
-              className="flex bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow cursor-pointer"
-              onClick={() => handleRouteClick(route)}
-            >
-              <img 
-                src={route.image} 
-                alt={route.name}
-                className="w-24 h-24 object-cover" 
-              />
-              <div className="p-3 flex-1">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h4 className="font-medium">{route.name}</h4>
-                    <p className="text-xs text-gray-500 dark:text-gray-400">
-                      {route.distance ? `${route.distance} miles away` : userLocation ? 'Distance unavailable' : 'Set location to see distance'}
-                    </p>
-                  </div>
-                  <div className="pill bg-gray-100 dark:bg-gray-700 text-primary text-xs">{route.difficulty}</div>
-                </div>
-                <div className="flex items-center mt-2 text-sm">
-                  <svg className="h-4 w-4 text-warning fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
-                  </svg>
-                  <span className="ml-1">4.8</span>
-                  <span className="mx-2 text-gray-300 dark:text-gray-600">|</span>
-                  <span>{route.holds.length} holds</span>
-                </div>
-              </div>
+                ) : (
+                  "Climbing Areas"
+                )}
+              </h2>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                {userCity || userLocation 
+                  ? "Pan and zoom the map to explore climbing spots near you" 
+                  : "Set your location to find nearby climbing areas"}
+              </p>
             </div>
-          ))}
-        </div>
-      ) : (
-        <Card className="p-6 text-center">
-          <p className="text-gray-500 mb-4">
-            {searchQuery ? 'No routes match your search' : userLocation ? 'No routes found in your area' : 'No nearby routes found'}
+            
+            <Link href="/profile">
+              <Button size="sm" className="bg-primary/90 hover:bg-primary text-white flex items-center gap-1">
+                {userCity || userLocation ? (
+                  <>
+                    <LocateFixed className="h-4 w-4" /> Update Location
+                  </>
+                ) : (
+                  "Set My Location"
+                )}
+              </Button>
+            </Link>
+          </div>
+        </>
+      )}
+
+      {activeTab === "dream" && (
+        <div className="mb-4">
+          <h2 className="text-xl font-bold mb-1">Dream Routes</h2>
+          <p className="text-sm text-gray-500 dark:text-gray-400">
+            Routes you want to climb in the future
           </p>
-          <Link href="/camera">
-            <Button variant="default">
-              Analyze a New Route
-            </Button>
-          </Link>
-        </Card>
+        </div>
+      )}
+      
+      {/* Interactive Map - only show for nearby tab */}
+      {activeTab === "nearby" && (
+        <div className="mb-6">
+          <MapView 
+            userCity={userCity || undefined}
+            userCoordinates={userCoordinates || undefined}
+            difficultyFilter={difficultyFilter}
+            routeTypeFilter={routeTypeFilter}
+          />
+        </div>
+      )}
+      
+      {/* Section headers */}
+      {activeTab === "nearby" && (
+        <h3 className="font-bold text-lg mb-4">
+          {userCity || userLocation ? `Routes Near ${userCity || userLocation}` : 'Popular Routes'}
+        </h3>
+      )}
+      
+      {/* Nearby Routes Tab Content */}
+      {activeTab === "nearby" && (
+        <>
+          {isLoading ? (
+            <div className="space-y-3">
+              {[...Array(2)].map((_, i) => (
+                <Card key={i} className="flex bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow">
+                  <Skeleton className="w-24 h-24" />
+                  <CardContent className="p-3 flex-1">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <Skeleton className="h-4 w-32 mb-1" />
+                        <Skeleton className="h-3 w-24" />
+                      </div>
+                      <Skeleton className="h-6 w-12 rounded-full" />
+                    </div>
+                    <div className="flex items-center mt-2">
+                      <Skeleton className="h-3 w-20" />
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          ) : routesWithDistance && routesWithDistance.length > 0 ? (
+            <div className="space-y-3">
+              {routesWithDistance.map((route) => (
+                <div 
+                  key={route.id}
+                  className="flex bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow cursor-pointer"
+                  onClick={() => handleRouteClick(route)}
+                >
+                  <img 
+                    src={route.image} 
+                    alt={route.name}
+                    className="w-24 h-24 object-cover" 
+                  />
+                  <div className="p-3 flex-1">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <h4 className="font-medium">{route.name}</h4>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                          {route.distance ? `${route.distance} miles away` : userLocation ? 'Distance unavailable' : 'Set location to see distance'}
+                        </p>
+                      </div>
+                      <div className="pill bg-gray-100 dark:bg-gray-700 text-primary text-xs">{route.difficulty}</div>
+                    </div>
+                    <div className="flex items-center mt-2 text-sm">
+                      <svg className="h-4 w-4 text-warning fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                      </svg>
+                      <span className="ml-1">4.8</span>
+                      <span className="mx-2 text-gray-300 dark:text-gray-600">|</span>
+                      <span>{route.holds.length} holds</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <Card className="p-6 text-center">
+              <p className="text-gray-500 mb-4">
+                {searchQuery ? 'No routes match your search' : userLocation ? 'No routes found in your area' : 'No nearby routes found'}
+              </p>
+              <Link href="/camera">
+                <Button variant="default">
+                  Analyze a New Route
+                </Button>
+              </Link>
+            </Card>
+          )}
+        </>
+      )}
+
+      {/* Dream Routes Tab Content */}
+      {activeTab === "dream" && (
+        <>
+          {dreamRoutes.length > 0 ? (
+            <div className="space-y-3">
+              {dreamRoutes.map((route) => (
+                <div 
+                  key={route.id}
+                  className="flex bg-white dark:bg-gray-800 rounded-lg overflow-hidden shadow cursor-pointer"
+                  onClick={() => window.location.href = `/route-detail?id=${route.id}`}
+                >
+                  <img 
+                    src={route.image} 
+                    alt={route.name}
+                    className="w-24 h-24 object-cover" 
+                  />
+                  <div className="p-3 flex-1">
+                    <div className="flex justify-between items-start">
+                      <div>
+                        <h4 className="font-medium">{route.name}</h4>
+                        <p className="text-xs text-gray-500 dark:text-gray-400">
+                          {route.location}
+                        </p>
+                        <p className="text-xs text-gray-400 mt-1">
+                          Added: {new Date(route.addedDate).toLocaleDateString()}
+                        </p>
+                      </div>
+                      <div className="pill bg-gray-100 dark:bg-gray-700 text-primary text-xs">{route.difficulty}</div>
+                    </div>
+                    <div className="flex items-center mt-2 text-sm">
+                      <span className="text-gray-600 dark:text-gray-400">{route.type}</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <Card className="p-6 text-center">
+              <div className="mb-4">
+                <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <p className="text-gray-500 mb-4">
+                No dream routes yet! Start exploring climbing locations and add routes you want to climb.
+              </p>
+              <div className="flex space-x-2 justify-center">
+                <Button variant="outline" onClick={() => setActiveTab("nearby")}>
+                  Explore Routes
+                </Button>
+                <Link href="/camera">
+                  <Button variant="default">
+                    Analyze a Route
+                  </Button>
+                </Link>
+              </div>
+            </Card>
+          )}
+        </>
       )}
       
       {selectedRoute && (
