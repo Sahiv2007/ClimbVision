@@ -32,37 +32,166 @@ const RouteDetail = () => {
     const routeId = urlParams.get('id');
     
     if (routeId) {
-      // In a real app, this would fetch from an API
-      // For now, we'll use the route ID to show sample data
-      const sampleRoute: RouteDetailData = {
-        id: parseInt(routeId),
-        name: "Devil's Lake State Park",
-        lat: 43.4221,
-        lng: -89.7304,
-        type: "Trad Climbing & Bouldering",
-        difficulty: "5.3-5.12d",
-        description: "Wisconsin's premier climbing destination featuring 500-foot quartzite bluffs with over 1,600 established routes. Devil's Lake offers everything from beginner-friendly top ropes to challenging multi-pitch traditional climbs and world-class bouldering.",
-        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
-        address: "S5975 Park Rd, Baraboo, WI 53913",
-        distance: "45 minutes drive",
-        estimatedTime: "Full day",
-        rating: 4.8,
-        features: [
-          "500+ established routes",
-          "Quartzite rock formation", 
-          "Multiple difficulty levels",
-          "Beautiful lake views",
-          "Camping available",
-          "Visitor center"
-        ],
-        approaches: [
-          "East Bluff: Park at East Bluff parking lot, 10-minute hike to base",
-          "West Bluff: Park at North Shore parking, 15-minute approach",
-          "Balanced Rock: Access from South Shore, moderate 20-minute hike"
-        ]
+      // Real Wisconsin climbing locations data
+      const wisconsinRoutes: {[key: string]: RouteDetailData} = {
+        "1": {
+          id: 1,
+          name: "Devil's Lake State Park",
+          lat: 43.4221,
+          lng: -89.7304,
+          type: "Trad Climbing & Bouldering",
+          difficulty: "5.3-5.12d",
+          description: "Wisconsin's premier climbing destination featuring 500-foot quartzite bluffs with over 1,600 established routes. Devil's Lake offers everything from beginner-friendly top ropes to challenging multi-pitch traditional climbs and world-class bouldering.",
+          imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+          address: "S5975 Park Rd, Baraboo, WI 53913",
+          distance: "45 minutes drive",
+          estimatedTime: "Full day",
+          rating: 4.8,
+          features: [
+            "1,600+ established routes",
+            "Quartzite rock formation", 
+            "Multiple difficulty levels",
+            "Beautiful lake views",
+            "Camping available",
+            "Visitor center"
+          ],
+          approaches: [
+            "East Bluff: Park at East Bluff parking lot, 10-minute hike to base",
+            "West Bluff: Park at North Shore parking, 15-minute approach",
+            "Balanced Rock: Access from South Shore, moderate 20-minute hike"
+          ]
+        },
+        "2": {
+          id: 2,
+          name: "Rib Mountain State Park",
+          lat: 44.9289,
+          lng: -89.6940,
+          type: "Sport Climbing",
+          difficulty: "5.6-5.11a",
+          description: "Quartzite climbing on Wisconsin's highest peak. Features both traditional and sport routes with beautiful views of central Wisconsin.",
+          imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+          address: "4200 Park Rd, Wausau, WI 54401",
+          distance: "2 hours drive",
+          estimatedTime: "Half to full day",
+          rating: 4.3,
+          features: [
+            "Wisconsin's highest peak",
+            "Quartzite formations",
+            "Sport and trad routes",
+            "Scenic overlooks",
+            "Hiking trails"
+          ],
+          approaches: [
+            "Main parking area: Short 5-minute walk to climbing areas",
+            "Summit trail access: Longer approach but better views"
+          ]
+        },
+        "3": {
+          id: 3,
+          name: "Blue Mounds State Park",
+          lat: 43.0234,
+          lng: -89.8487,
+          type: "Bouldering",
+          difficulty: "V0-V8",
+          description: "Excellent bouldering on quartzite formations. Popular day trip destination with varied problems for all skill levels.",
+          imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+          address: "4350 Mounds Park Rd, Blue Mounds, WI 53517",
+          distance: "1 hour drive",
+          estimatedTime: "Half day",
+          rating: 4.1,
+          features: [
+            "Quartzite boulders",
+            "Various difficulty levels",
+            "Day use area",
+            "Prairie restoration",
+            "Wildlife viewing"
+          ],
+          approaches: [
+            "Main trail: 15-minute hike to boulder field",
+            "Back entrance: Shorter but steeper approach"
+          ]
+        },
+        "4": {
+          id: 4,
+          name: "Pewit's Nest",
+          lat: 43.4890,
+          lng: -89.8624,
+          type: "Ice Climbing",
+          difficulty: "WI2-WI4",
+          description: "Wisconsin's premier ice climbing destination in winter. Stunning gorge with reliable ice formation and multiple routes.",
+          imageUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+          address: "E11412 Pewits Nest Rd, Baraboo, WI 53913",
+          distance: "50 minutes drive",
+          estimatedTime: "Half day",
+          rating: 4.6,
+          features: [
+            "Premier ice climbing",
+            "Reliable winter conditions",
+            "Stunning gorge setting",
+            "Multiple ice routes",
+            "Photography opportunities"
+          ],
+          approaches: [
+            "Parking area: 10-minute hike down into gorge",
+            "Winter access: Follow marked trail, ice conditions vary"
+          ]
+        },
+        "5": {
+          id: 5,
+          name: "Interstate State Park",
+          lat: 45.3943,
+          lng: -92.6468,
+          type: "Traditional Climbing",
+          difficulty: "5.4-5.10c",
+          description: "Historic climbing area on the St. Croix River with basalt formations. Known for classic traditional routes and beautiful river views.",
+          imageUrl: "https://images.unsplash.com/photo-1464822759844-d150baec95b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+          address: "307 Milltown Rd, St. Croix Falls, WI 54024",
+          distance: "3.5 hours drive",
+          estimatedTime: "Full day",
+          rating: 4.4,
+          features: [
+            "Historic climbing area",
+            "Basalt rock formations",
+            "St. Croix River views",
+            "Traditional routes",
+            "Geological significance"
+          ],
+          approaches: [
+            "River access: Park near visitor center, 5-minute walk",
+            "Upper cliffs: Longer approach but more routes"
+          ]
+        },
+        "6": {
+          id: 6,
+          name: "Balanced Rock (Holy Hill)",
+          lat: 43.3297,
+          lng: -88.3431,
+          type: "Bouldering",
+          difficulty: "V1-V6",
+          description: "Local bouldering spot near your location with interesting granite problems. Great for quick sessions and training.",
+          imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+          address: "1525 Carmel Rd, Hubertus, WI 53033",
+          distance: "25 minutes drive",
+          estimatedTime: "2-3 hours",
+          rating: 3.8,
+          features: [
+            "Close to your location",
+            "Granite boulders",
+            "Quick training sessions",
+            "Varied problems",
+            "Peaceful setting"
+          ],
+          approaches: [
+            "Main parking: Short walk to boulder areas",
+            "Back trail: Alternative access with fewer people"
+          ]
+        }
       };
       
-      setRouteData(sampleRoute);
+      const routeData = wisconsinRoutes[routeId];
+      if (routeData) {
+        setRouteData(routeData);
+      }
     }
   }, []);
 

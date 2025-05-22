@@ -24,6 +24,7 @@ function App() {
             <Route path="/camera" component={CameraView} />
             <Route path="/library" component={Library} />
             <Route path="/routes" component={Routes} />
+            <Route path="/route-detail" component={RouteDetail} />
             <Route path="/settings" component={Settings} />
             <Route path="/profile" component={UserProfile} />
             <Route component={NotFound} />
