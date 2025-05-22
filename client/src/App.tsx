@@ -2,6 +2,7 @@ import { Switch, Route, useLocation } from "wouter";
 import CameraView from "@/pages/CameraView";
 import Library from "@/pages/Library";
 import Routes from "@/pages/Routes";
+import RouteDetail from "@/pages/RouteDetail";
 import Settings from "@/pages/Settings";
 import UserProfile from "@/pages/UserProfile";
 import Home from "@/pages/Home";
