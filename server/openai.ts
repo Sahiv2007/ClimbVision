@@ -49,7 +49,7 @@ export async function analyzeClimbingRoute(imageBase64: string): Promise<Analysi
           content: [
             {
               type: "text",
-              text: "Analyze this climbing wall image. Identify the route, difficulty grade, crux sections, and recommended techniques. Place holds and mark the route path in your analysis."
+              text: "Analyze this climbing wall image and provide detailed beta suggestions. Break down the route into 4-8 sequential moves, identifying the best hand and foot positions for each. Include specific technique advice and tips for each move. Focus on identifying the optimal climbing sequence from start to finish."
             },
             {
               type: "image_url",
@@ -75,7 +75,8 @@ export async function analyzeClimbingRoute(imageBase64: string): Promise<Analysi
       holds: result.holds.map((hold, index) => ({
         ...hold,
         id: index + 1 // Ensure IDs are sequential
-      }))
+      })),
+      betaSequence: result.betaSequence
     };
   } catch (error) {
     console.error("Error analyzing climbing route:", error);

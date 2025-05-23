@@ -168,8 +168,18 @@ const RouteAnalysisSheet = ({
             </div>
           </div>
 
-          {/* View Dream Routes Button */}
-          <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+          {/* Beta and Dream Routes Buttons */}
+          <div className="pt-4 border-t border-gray-200 dark:border-gray-700 space-y-2">
+            {analysis?.betaSequence && analysis.betaSequence.length > 0 && (
+              <Button 
+                onClick={() => setShowBetaOverlay(true)}
+                className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
+              >
+                <Eye className="h-4 w-4" />
+                View Interactive Beta
+              </Button>
+            )}
+            
             <Button 
               onClick={() => window.location.href = "/library"}
               variant="outline"
@@ -181,6 +191,19 @@ const RouteAnalysisSheet = ({
           </div>
         </div>
       </div>
+
+      {/* Beta Overlay */}
+      {analysis?.betaSequence && image && (
+        <BetaOverlay
+          image={image}
+          holds={analysis.holds}
+          betaSequence={analysis.betaSequence}
+          containerWidth={800}
+          containerHeight={600}
+          visible={showBetaOverlay}
+          onClose={() => setShowBetaOverlay(false)}
+        />
+      )}
     </>
   );
 };
