@@ -1,4 +1,4 @@
-import { Check, X } from "lucide-react";
+import { Check, X, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCallback, useState } from "react";
 import { RouteAnalysis } from "@/types/types";
@@ -164,6 +164,18 @@ const RouteAnalysisSheet = ({
               <div className="w-3 h-3 rounded-full bg-warning"></div>
               <span className="text-sm dark:text-gray-300">Finish</span>
             </div>
+          </div>
+
+          {/* View Dream Routes Button */}
+          <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
+            <Button 
+              onClick={() => window.location.href = "/library"}
+              variant="outline"
+              className="w-full flex items-center justify-center gap-2"
+            >
+              <Heart className="h-4 w-4" />
+              View My Dream Routes
+            </Button>
           </div>
         </div>
       </div>
