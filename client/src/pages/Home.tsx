@@ -140,40 +140,7 @@ const Home = () => {
         )}
       </div>
       
-      {/* Nearby climbing areas */}
-      <div>
-        <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-bold">Nearby Areas</h2>
-          <Link href="/routes">
-            <Button variant="ghost" size="sm" className="text-primary flex items-center gap-1">
-              Explore <MapPin className="h-4 w-4" />
-            </Button>
-          </Link>
-        </div>
-        
-        <Card className="bg-secondary/5 border-none overflow-hidden">
-          <div className="h-40 relative">
-            <img 
-              src="https://pixabay.com/get/gf158d882dd6b424121e9711124d1a12231c455018619b696d9a8ad15cfd675fe88397faaf55d0d74d3a7de7fcdc9be7bfb08d2f1b2829dee67c2934a71648c70_1280.jpg" 
-              alt="Climbing areas map" 
-              className="w-full h-full object-cover opacity-80" 
-            />
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/30">
-              <h3 className="text-white font-bold text-lg drop-shadow-lg mb-2">Find Climbing Spots</h3>
-              <Link href="/profile">
-                <Button size="sm" className="bg-primary/90 hover:bg-primary text-white">
-                  Set My Location
-                </Button>
-              </Link>
-            </div>
-          </div>
-          <CardContent className="p-3">
-            <p className="text-sm text-gray-500 dark:text-gray-400">
-              Discover popular climbing routes near you
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+
       
       {/* Route Analysis details sheet */}
       {selectedRoute && (
