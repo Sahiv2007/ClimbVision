@@ -1,10 +1,11 @@
-import { Check, X, Heart } from "lucide-react";
+import { Check, X, Heart, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCallback, useState } from "react";
 import { RouteAnalysis } from "@/types/types";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import BetaOverlay from "./BetaOverlay";
 
 interface RouteAnalysisSheetProps {
   analysis: RouteAnalysis | null;
@@ -21,6 +22,7 @@ const RouteAnalysisSheet = ({
 }: RouteAnalysisSheetProps) => {
   const [routeName, setRouteName] = useState("Analyzed Route");
   const [isSaved, setIsSaved] = useState(false);
+  const [showBetaOverlay, setShowBetaOverlay] = useState(false);
   const { toast } = useToast();
   
   const saveMutation = useMutation({

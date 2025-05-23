@@ -2,7 +2,7 @@ import OpenAI from "openai";
 import { AnalysisResponse, ClimbingHold } from "@shared/schema";
 
 // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY || "" });
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 
 // Analyze climbing route image using OpenAI Vision API
 export async function analyzeClimbingRoute(imageBase64: string): Promise<AnalysisResponse> {
@@ -18,7 +18,7 @@ export async function analyzeClimbingRoute(imageBase64: string): Promise<Analysi
         {
           role: "system",
           content: 
-            "You are an expert rock climbing analyst. Analyze the climbing wall image to identify route difficulty, type, crux sections and suggested techniques. Return a detailed JSON response with the following structure: " +
+            "You are an expert rock climbing analyst and route setter. Analyze the climbing wall image to provide detailed beta suggestions with move-by-move guidance. Return a detailed JSON response with the following structure: " +
             "{\n" +
             "  \"difficulty\": \"V5\", // use appropriate grading system (V-scale for bouldering, YDS for sport/trad)\n" +
             "  \"gradeType\": \"V\", // one of: \"V\" (bouldering), \"YDS\" (Yosemite Decimal System), \"French\" (sport climbing)\n" +
@@ -30,7 +30,18 @@ export async function analyzeClimbingRoute(imageBase64: string): Promise<Analysi
             "    { \"id\": 2, \"type\": \"regular\", \"x\": 45, \"y\": 65 },\n" +
             "    { \"id\": 3, \"type\": \"crux\", \"x\": 52, \"y\": 45 },\n" +
             "    { \"id\": 4, \"type\": \"finish\", \"x\": 48, \"y\": 15 }\n" +
-            "  ] // hold types: start, regular, crux, finish\n" +
+            "  ], // hold types: start, regular, crux, finish\n" +
+            "  \"betaSequence\": [ // detailed move-by-move beta suggestions\n" +
+            "    {\n" +
+            "      \"moveNumber\": 1,\n" +
+            "      \"description\": \"Start with both hands on the jug holds at the bottom\",\n" +
+            "      \"handPositions\": [1, 2], // hold IDs for left and right hand\n" +
+            "      \"footPositions\": [\"smear left\", \"right heel hook\"], // foot placement descriptions\n" +
+            "      \"technique\": \"Establish solid base position\",\n" +
+            "      \"difficulty\": \"easy\",\n" +
+            "      \"tip\": \"Keep your core engaged and weight centered\"\n" +
+            "    }\n" +
+            "  ]\n" +
             "}"
         },
         {

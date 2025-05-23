@@ -72,6 +72,18 @@ export type InsertRoute = z.infer<typeof insertRouteSchema>;
 export type ClimbingRoute = typeof climbingRoutes.$inferSelect;
 
 // AI Analysis response schema
+export const betaMoveSchema = z.object({
+  moveNumber: z.number(),
+  description: z.string(),
+  handPositions: z.array(z.number()), // hold IDs for hand positions
+  footPositions: z.array(z.string()), // descriptions of foot placements
+  technique: z.string(),
+  difficulty: z.enum(["easy", "moderate", "hard", "crux"]),
+  tip: z.string()
+});
+
+export type BetaMove = z.infer<typeof betaMoveSchema>;
+
 export const analysisResponseSchema = z.object({
   difficulty: z.string(),
   gradeType: difficultyGradeTypeEnum,
@@ -79,6 +91,7 @@ export const analysisResponseSchema = z.object({
   cruxDescription: z.string(),
   techniques: z.array(z.string()),
   holds: z.array(climbingHoldSchema),
+  betaSequence: z.array(betaMoveSchema).optional(),
 });
 
 export type AnalysisResponse = z.infer<typeof analysisResponseSchema>;
