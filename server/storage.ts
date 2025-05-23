@@ -85,7 +85,7 @@ export class MemStorage implements IStorage {
       {
         userId: 1,
         name: "Red Route",
-        image: "https://pixabay.com/get/g9de3f1a55a8b5af402d51d094a12996b46349e954ccf93f739705af7ab6fd7eabbceb07f4fc7f0ddeb7dbdc1c606250bab81cc0a1e543c3b0736f63435a34719_1280.jpg",
+        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "V4",
         gradeType: "V",
         routeType: "Boulder",
@@ -105,7 +105,7 @@ export class MemStorage implements IStorage {
       {
         userId: 1,
         name: "Granite Face",
-        image: "https://pixabay.com/get/gd4ecd173978b66d29092ff3f2cc1a5f8a24d5c079f4db6cb1f236bf1439d48a69de83aaf21649d41c71fa46adbb989b5615bef8bc669b670cc97aa5a2979415e_1280.jpg",
+        image: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "5.10c",
         gradeType: "YDS",
         routeType: "Sport",
@@ -146,7 +146,7 @@ export class MemStorage implements IStorage {
       {
         userId: 1,
         name: "Sunset Crack",
-        image: "https://images.unsplash.com/photo-1596495577886-d920f1fb7238?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=800",
+        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "5.11a",
         gradeType: "YDS",
         routeType: "Trad",
