@@ -6,6 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import BetaOverlay from "./BetaOverlay";
+import ClimbingTooltip from "./ClimbingTooltip";
 
 interface RouteAnalysisSheetProps {
   analysis: RouteAnalysis | null;
@@ -125,7 +126,9 @@ const RouteAnalysisSheet = ({
           
           {/* Crux Section */}
           <div className="border-b border-gray-200 dark:border-gray-700 pb-4">
-            <h3 className="font-semibold text-lg mb-2">Crux Section</h3>
+            <h3 className="font-semibold text-lg mb-2">
+              <ClimbingTooltip term="crux">Crux</ClimbingTooltip> Section
+            </h3>
             <p className="text-gray-600 dark:text-gray-300 mb-3">{analysis.cruxDescription}</p>
             <div className="pill bg-error/10 text-error dark:bg-error/20">High Difficulty</div>
           </div>
@@ -134,12 +137,74 @@ const RouteAnalysisSheet = ({
           <div className="border-b border-gray-200 dark:border-gray-700 pb-4">
             <h3 className="font-semibold text-lg mb-2">Suggested Techniques</h3>
             <ul className="space-y-2">
-              {analysis.techniques.map((technique, index) => (
-                <li key={index} className="flex items-start space-x-2">
-                  <Check className="text-success h-5 w-5 mt-0.5" />
-                  <span className="dark:text-gray-200">{technique}</span>
-                </li>
-              ))}
+              {analysis.techniques.map((technique, index) => {
+                // Smart detection of climbing terms in technique descriptions
+                const renderTechniqueWithTooltips = (text: string) => {
+                  const parts = [];
+                  let remainingText = text;
+                  
+                  // Common climbing terms to detect
+                  const terms = ['heel hook', 'crimp', 'jug', 'flag', 'smear', 'dyno', 'mantle', 'gaston', 'undercling'];
+                  
+                  terms.forEach(term => {
+                    const regex = new RegExp(`\\b${term}s?\\b`, 'i');
+                    if (regex.test(remainingText)) {
+                      const parts = remainingText.split(regex);
+                      const match = remainingText.match(regex);
+                      if (match && parts.length > 1) {
+                        return (
+                          <span>
+                            {parts[0]}
+                            <ClimbingTooltip term={term} className="font-medium text-blue-600 dark:text-blue-400">
+                              {match[0]}
+                            </ClimbingTooltip>
+                            {parts[1]}
+                          </span>
+                        );
+                      }
+                    }
+                  });
+                  
+                  return text;
+                };
+
+                return (
+                  <li key={index} className="flex items-start space-x-2">
+                    <Check className="text-success h-5 w-5 mt-0.5" />
+                    <span className="dark:text-gray-200">
+                      {technique.toLowerCase().includes('heel hook') ? (
+                        <>
+                          Use <ClimbingTooltip term="heel hook" className="font-medium text-blue-600 dark:text-blue-400">heel hook</ClimbingTooltip> {technique.substring(technique.toLowerCase().indexOf('heel hook') + 9)}
+                        </>
+                      ) : technique.toLowerCase().includes('flag') ? (
+                        <>
+                          <ClimbingTooltip term="flag" className="font-medium text-blue-600 dark:text-blue-400">Flag</ClimbingTooltip> {technique.substring(technique.toLowerCase().indexOf('flag') + 4)}
+                        </>
+                      ) : technique.toLowerCase().includes('crimp') ? (
+                        <>
+                          {technique.substring(0, technique.toLowerCase().indexOf('crimp'))}
+                          <ClimbingTooltip term="crimp" className="font-medium text-blue-600 dark:text-blue-400">crimp</ClimbingTooltip>
+                          {technique.substring(technique.toLowerCase().indexOf('crimp') + 5)}
+                        </>
+                      ) : technique.toLowerCase().includes('dyno') ? (
+                        <>
+                          {technique.substring(0, technique.toLowerCase().indexOf('dyno'))}
+                          <ClimbingTooltip term="dyno" className="font-medium text-blue-600 dark:text-blue-400">dyno</ClimbingTooltip>
+                          {technique.substring(technique.toLowerCase().indexOf('dyno') + 4)}
+                        </>
+                      ) : technique.toLowerCase().includes('smear') ? (
+                        <>
+                          {technique.substring(0, technique.toLowerCase().indexOf('smear'))}
+                          <ClimbingTooltip term="smear" className="font-medium text-blue-600 dark:text-blue-400">smear</ClimbingTooltip>
+                          {technique.substring(technique.toLowerCase().indexOf('smear') + 5)}
+                        </>
+                      ) : (
+                        technique
+                      )}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
           </div>
           

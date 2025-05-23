@@ -4,6 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Play, Pause, SkipBack, SkipForward, RotateCcw } from "lucide-react";
 import { BetaMove } from "@/types/types";
 import { ClimbingHold } from "@shared/schema";
+import ClimbingTooltip from "./ClimbingTooltip";
 
 interface BetaOverlayProps {
   image: string;
@@ -198,7 +199,29 @@ const BetaOverlay = ({
                   {currentBetaMove.difficulty.toUpperCase()}
                 </span>
               </div>
-              <h3 className="font-semibold text-lg mb-2">{currentBetaMove.technique}</h3>
+              <h3 className="font-semibold text-lg mb-2">
+                {currentBetaMove.technique.toLowerCase().includes('heel hook') ? (
+                  <>
+                    <ClimbingTooltip term="heel hook" className="text-blue-600 dark:text-blue-400">
+                      Heel Hook
+                    </ClimbingTooltip> Technique
+                  </>
+                ) : currentBetaMove.technique.toLowerCase().includes('dyno') ? (
+                  <>
+                    <ClimbingTooltip term="dyno" className="text-blue-600 dark:text-blue-400">
+                      Dynamic
+                    </ClimbingTooltip> Movement
+                  </>
+                ) : currentBetaMove.technique.toLowerCase().includes('mantle') ? (
+                  <>
+                    <ClimbingTooltip term="mantle" className="text-blue-600 dark:text-blue-400">
+                      Mantle
+                    </ClimbingTooltip> Technique
+                  </>
+                ) : (
+                  currentBetaMove.technique
+                )}
+              </h3>
               <p className="text-gray-600 dark:text-gray-300">{currentBetaMove.description}</p>
             </div>
 
