@@ -45,7 +45,7 @@ const RouteDetail = () => {
           type: "Trad Climbing & Bouldering",
           difficulty: "5.3-5.12d",
           description: "Wisconsin's premier climbing destination featuring 500-foot quartzite bluffs with over 1,600 established routes. Devil's Lake offers everything from beginner-friendly top ropes to challenging multi-pitch traditional climbs and world-class bouldering.",
-          imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+          imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
           address: "S5975 Park Rd, Baraboo, WI 53913",
           distance: "45 minutes drive",
           estimatedTime: "Full day",
