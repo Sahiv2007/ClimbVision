@@ -100,37 +100,46 @@ const climbingTerms: ClimbingTerm[] = [
   },
 
   // Equipment Terms
-  { term: "Harness", definition: "Safety equipment worn around waist and thighs for climbing", category: "equipment", difficulty: "beginner" },
-  { term: "Belay Device", definition: "Mechanical device used to control the rope while belaying", category: "equipment", difficulty: "beginner" },
-  { term: "Quickdraw", definition: "Two carabiners connected by sewn sling, used in sport climbing", category: "equipment", difficulty: "beginner" },
-  { term: "Cam", definition: "Spring-loaded camming device used for protection in cracks", category: "equipment", difficulty: "intermediate" },
-  { term: "Nut", definition: "Passive protection device wedged into rock constrictions", category: "equipment", difficulty: "intermediate" },
-  { term: "Chalk Bag", definition: "Small pouch containing chalk to improve grip", category: "equipment", difficulty: "beginner" },
-  { term: "Crash Pad", definition: "Portable foam mat used for protection in bouldering", category: "equipment", difficulty: "beginner" },
-  { term: "Grigri", definition: "Assisted-braking belay device with cam mechanism", category: "equipment", difficulty: "intermediate" },
+  { 
+    term: "Harness", 
+    definition: "Safety equipment worn around waist and thighs for climbing", 
+    detailedDescription: "A climbing harness is essential safety equipment that distributes force across your body during falls. Modern harnesses feature adjustable leg loops, gear loops for carrying equipment, and a belay loop rated for thousands of pounds of force. Comfort is crucial for long climbing sessions, so proper fit around the waist and thighs is important.",
+    imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "equipment", 
+    difficulty: "beginner" 
+  },
+  { 
+    term: "Belay Device", 
+    definition: "Mechanical device used to control the rope while belaying", 
+    detailedDescription: "Belay devices create friction on the rope to control the speed of the rope during belaying and rappelling. Common types include tube devices, assisted-braking devices like GriGris, and figure-8 devices. Proper technique and attention are essential regardless of device type for climber safety.",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "equipment", 
+    difficulty: "beginner" 
+  },
+  { 
+    term: "Quickdraw", 
+    definition: "Two carabiners connected by sewn sling, used in sport climbing", 
+    detailedDescription: "Quickdraws are the primary protection used in sport climbing. They consist of two carabiners connected by a sewn dogbone sling. One carabiner clips to the bolt, the other to the rope. The sling should be kept straight to prevent dangerous cross-loading of carabiners.",
+    imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "equipment", 
+    difficulty: "beginner" 
+  },
+  { 
+    term: "Cam", 
+    definition: "Spring-loaded camming device used for protection in cracks", 
+    detailedDescription: "Cams are active protection devices with spring-loaded cam lobes that expand inside cracks. When loaded, the cams bite deeper into the rock. They're essential for trad climbing and work best in parallel-sided cracks. Proper sizing and placement technique are crucial for safety.",
+    imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "equipment", 
+    difficulty: "intermediate" 
+  },
 
   // Grading Terms
-  { term: "V-Scale", definition: "Bouldering difficulty scale from V0 (easiest) to V17+", category: "grades", difficulty: "beginner" },
-  { term: "YDS", definition: "Yosemite Decimal System for rating rope climbing difficulty", category: "grades", difficulty: "beginner" },
-  { term: "French Scale", definition: "European grading system using numbers and letters (6a, 7b+)", category: "grades", difficulty: "intermediate" },
-  { term: "5.10", definition: "YDS grade indicating intermediate difficulty requiring good technique", category: "grades", difficulty: "intermediate" },
-  { term: "5.12", definition: "Advanced YDS grade requiring excellent technique and strength", category: "grades", difficulty: "advanced" },
-
-  // Climbing Types
-  { term: "Bouldering", definition: "Climbing short, challenging routes without ropes, using crash pads", category: "types", difficulty: "beginner" },
-  { term: "Sport Climbing", definition: "Climbing with permanent bolts for protection", category: "types", difficulty: "beginner" },
-  { term: "Trad Climbing", definition: "Traditional climbing placing removable protection in cracks", category: "types", difficulty: "intermediate" },
-  { term: "Multi-pitch", definition: "Long routes requiring multiple rope lengths to complete", category: "types", difficulty: "advanced" },
-  { term: "Free Climbing", definition: "Climbing using only hands and feet, rope only for safety", category: "types", difficulty: "beginner" },
-  { term: "Aid Climbing", definition: "Climbing using gear for upward progress, not just protection", category: "types", difficulty: "advanced" },
-
-  // Safety Terms
-  { term: "Belaying", definition: "Managing the rope to catch a falling climber", category: "safety", difficulty: "beginner" },
-  { term: "Anchor", definition: "Secure point or system for attaching climbing ropes", category: "safety", difficulty: "beginner" },
-  { term: "Fall Factor", definition: "Ratio of fall distance to rope length, measuring fall severity", category: "safety", difficulty: "advanced" },
-  { term: "Bomber", definition: "Extremely solid and secure piece of protection", category: "safety", difficulty: "intermediate" },
-  { term: "Whipper", definition: "A long, dynamic fall in climbing", category: "safety", difficulty: "intermediate" },
-  { term: "Rappel", definition: "Controlled descent using rope and friction device", category: "safety", difficulty: "intermediate" }
+  { term: "V-Scale", definition: "Bouldering difficulty scale from V0 (easiest) to V17+", detailedDescription: "The V-Scale rates bouldering problems from V0 (beginner) to V17+ (world-class). Each grade represents a significant difficulty increase.", imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "grades", difficulty: "beginner" },
+  { term: "YDS", definition: "Yosemite Decimal System for rating rope climbing difficulty", detailedDescription: "YDS rates climbing from 5.0 to 5.15+. The system becomes more precise at higher grades with letter subdivisions (a, b, c, d).", imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "grades", difficulty: "beginner" },
+  { term: "Bouldering", definition: "Climbing short, challenging routes without ropes, using crash pads", detailedDescription: "Bouldering focuses on short, powerful sequences typically under 20 feet high. Problems emphasize strength, technique, and problem-solving skills.", imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "types", difficulty: "beginner" },
+  { term: "Sport Climbing", definition: "Climbing with permanent bolts for protection", detailedDescription: "Sport climbing uses pre-placed bolts for protection, allowing climbers to focus on movement rather than gear placement. Routes are typically well-protected.", imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "types", difficulty: "beginner" },
+  { term: "Trad Climbing", definition: "Traditional climbing placing removable protection in cracks", detailedDescription: "Traditional climbing involves placing removable protection in natural rock features. It requires skills in gear placement, route finding, and risk assessment.", imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "types", difficulty: "intermediate" },
+  { term: "Belaying", definition: "Managing the rope to catch a falling climber", detailedDescription: "Belaying is the fundamental safety skill in climbing. The belayer manages the rope to catch falls and lower the climber safely.", imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "safety", difficulty: "beginner" }
 ];
 
 const ClimbingTerminologyDialog = () => {
@@ -189,7 +198,7 @@ const ClimbingTerminologyDialog = () => {
           Climbing Terms
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[80vh] flex flex-col">
+      <DialogContent className="max-w-4xl max-h-[80vh] flex flex-col z-[100]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <BookOpen className="h-5 w-5" />
@@ -270,20 +279,46 @@ const ClimbingTerminologyDialog = () => {
                 </div>
               ) : (
                 filteredTerms.map((term) => (
-                  <div key={term.term} className="border rounded-lg p-4 space-y-2">
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-semibold text-lg">{term.term}</h3>
-                      <div className="flex gap-2 flex-shrink-0">
-                        <Badge className={getCategoryColor(term.category)} variant="secondary">
-                          {term.category}
-                        </Badge>
-                        <Badge className={getDifficultyColor(term.difficulty)} variant="secondary">
-                          {term.difficulty}
-                        </Badge>
-                      </div>
+                  <Collapsible key={term.term} open={expandedTerms.has(term.term)} onOpenChange={() => toggleTermExpansion(term.term)}>
+                    <div className="border rounded-lg overflow-hidden">
+                      <CollapsibleTrigger className="w-full p-4 hover:bg-gray-50 transition-colors text-left">
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex items-center gap-2">
+                            <h3 className="font-semibold text-lg">{term.term}</h3>
+                            {expandedTerms.has(term.term) ? (
+                              <ChevronDown className="h-4 w-4 text-gray-500" />
+                            ) : (
+                              <ChevronRight className="h-4 w-4 text-gray-500" />
+                            )}
+                          </div>
+                          <div className="flex gap-2 flex-shrink-0">
+                            <Badge className={getCategoryColor(term.category)} variant="secondary">
+                              {term.category}
+                            </Badge>
+                            <Badge className={getDifficultyColor(term.difficulty)} variant="secondary">
+                              {term.difficulty}
+                            </Badge>
+                          </div>
+                        </div>
+                        <p className="text-gray-700 leading-relaxed mt-2">{term.definition}</p>
+                      </CollapsibleTrigger>
+                      {term.detailedDescription && (
+                        <CollapsibleContent className="border-t bg-gray-50">
+                          <div className="p-4 space-y-4">
+                            <img 
+                              src={term.imageUrl} 
+                              alt={term.term} 
+                              className="w-full h-48 object-cover rounded-lg"
+                            />
+                            <div className="space-y-2">
+                              <h4 className="font-medium text-gray-900">Detailed Description</h4>
+                              <p className="text-gray-700 leading-relaxed">{term.detailedDescription}</p>
+                            </div>
+                          </div>
+                        </CollapsibleContent>
+                      )}
                     </div>
-                    <p className="leading-relaxed text-[#d0d5dc]">{term.definition}</p>
-                  </div>
+                  </Collapsible>
                 ))
               )}
             </div>
