@@ -96,12 +96,42 @@ const InteractiveMap = ({
     const wisconsinOutdoorLocations: ClimbingLocation[] = [
       {
         id: 1,
-        name: "Devil's Lake State Park",
+        name: "Devil's Lake - East Bluff",
         lat: 43.4221,
         lng: -89.7304,
         type: "Trad & Sport",
         difficulty: "5.3-5.12d",
         description: "Wisconsin's premier climbing destination with 500-foot quartzite bluffs and over 1,600 routes.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 10,
+        name: "Devil's Lake - West Bluff",
+        lat: 43.4195,
+        lng: -89.7381,
+        type: "Trad & Sport",
+        difficulty: "5.4-5.11c",
+        description: "Classic quartzite climbing on the west side of Devil's Lake with routes like Congratulations and Angel's Crack.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 11,
+        name: "Devil's Lake - South Shore",
+        lat: 43.4158,
+        lng: -89.7298,
+        type: "Trad",
+        difficulty: "5.5-5.10d",
+        description: "South shore climbing area with excellent traditional routes on solid quartzite.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 12,
+        name: "Devil's Lake - Balanced Rock Wall",
+        lat: 43.4201,
+        lng: -89.7325,
+        type: "Trad & Sport",
+        difficulty: "5.6-5.12a",
+        description: "Popular wall featuring Balanced Rock Chimney and other classic Devil's Lake routes.",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
@@ -164,7 +194,27 @@ const InteractiveMap = ({
         description: "Classic Wisconsin quartzite climbing with traditional routes and great views.",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
-      // Add climbing gyms directly here
+      {
+        id: 13,
+        name: "Pewits Nest",
+        lat: 43.4833,
+        lng: -89.75,
+        type: "Sport & Trad",
+        difficulty: "5.4-5.11d",
+        description: "Scenic sandstone canyon with moderate sport and traditional climbing routes.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 14,
+        name: "Lapham Peak",
+        lat: 43.0406,
+        lng: -88.4036,
+        type: "Bouldering",
+        difficulty: "V0-V6",
+        description: "Small bouldering area closer to Milwaukee with scattered glacial erratics.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      // Add climbing gyms with real addresses
       {
         id: 101,
         name: "Vertical Endeavors Brookfield",
@@ -194,31 +244,12 @@ const InteractiveMap = ({
         difficulty: "V0-V12",
         description: "1668 N Commerce St, Milwaukee, WI 53212 - Dedicated bouldering gym with training facilities and community events.",
         imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-      },
-      {
-        id: 104,
-        name: "Adventure Rock Madison",
-        lat: 43.0731,
-        lng: -89.4012,
-        type: "Indoor Gym",
-        difficulty: "5.4-5.12c",
-        description: "63 Broadway, Madison, WI 53716 - Full-service climbing facility serving the Madison area with instruction and gear rental.",
-        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-      },
-      {
-        id: 105,
-        name: "Vertical Endeavors Glendale",
-        lat: 43.1328,
-        lng: -87.9286,
-        type: "Indoor Gym",
-        difficulty: "5.5-5.13c",
-        description: "425 W Silver Spring Dr, Glendale, WI 53217 - Premier climbing facility with multiple walls and training areas.",
-        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       }
     ];
 
     // Now all locations (outdoor + gyms) are in the wisconsinOutdoorLocations array
     const allLocations = wisconsinOutdoorLocations;
+    console.log('Total locations loaded:', allLocations.length);
     
     // Add city-specific locations if available
     if (userCity) {
