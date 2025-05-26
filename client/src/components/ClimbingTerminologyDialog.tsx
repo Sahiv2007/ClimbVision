@@ -281,7 +281,7 @@ const ClimbingTerminologyDialog = () => {
                 filteredTerms.map((term) => (
                   <Collapsible key={term.term} open={expandedTerms.has(term.term)} onOpenChange={() => toggleTermExpansion(term.term)}>
                     <div className="border rounded-lg overflow-hidden">
-                      <CollapsibleTrigger className="w-full p-4 hover:bg-slate-100 transition-colors text-left">
+                      <CollapsibleTrigger className="w-full p-4 hover:bg-gray-800 hover:text-white transition-colors text-left">
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <h3 className="font-semibold text-lg">{term.term}</h3>
