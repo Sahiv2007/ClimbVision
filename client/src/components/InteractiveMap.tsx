@@ -170,38 +170,49 @@ const InteractiveMap = ({
     const wisconsinGyms: ClimbingLocation[] = [
       {
         id: 101,
-        name: "Adventure Rock Madison",
-        lat: 43.0731,
-        lng: -89.4012,
-        type: "Indoor Gym",
-        difficulty: "5.5-5.14d",
-        description: "Premier indoor climbing facility with top rope, lead climbing, and extensive bouldering.",
+        name: "Vertical Endeavors Milwaukee",
+        lat: 43.0642,
+        lng: -88.0642,
+        type: "Indoor Gym", 
+        difficulty: "5.5-5.13d",
+        description: "Large climbing gym with top rope, lead climbing, and extensive bouldering walls.",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 102,
-        name: "Vertical Illusions Milwaukee",
-        lat: 43.0389,
-        lng: -87.9065,
+        name: "Adventure Rock Brookfield",
+        lat: 43.0606,
+        lng: -88.1065,
         type: "Indoor Gym",
-        difficulty: "5.4-5.13c",
-        description: "Full-service climbing gym with routes for all levels, instruction, and gear rental.",
+        difficulty: "V0-V10",
+        description: "Popular climbing gym with bouldering and rope climbing for all skill levels.",
         imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 103,
-        name: "Momentum Climbing Brookfield",
-        lat: 43.0642,
-        lng: -88.1065,
+        name: "Milwaukee Boulders",
+        lat: 43.0731,
+        lng: -87.9065,
         type: "Indoor Gym",
         difficulty: "V0-V12",
-        description: "Modern bouldering-focused gym with training facilities and yoga studio.",
+        description: "Dedicated bouldering gym with training facilities and community events.",
         imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 104,
+        name: "Madison Climbing Gym",
+        lat: 43.0731,
+        lng: -89.4012,
+        type: "Indoor Gym",
+        difficulty: "5.4-5.12c",
+        description: "Full-service climbing facility serving the Madison area with instruction and gear rental.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       }
     ];
     
     // Combine outdoor locations and gyms
     const allLocations = [...wisconsinOutdoorLocations, ...wisconsinGyms];
+    console.log('All locations including gyms:', allLocations);
     
     // Add city-specific locations if available
     if (userCity) {
@@ -296,12 +307,8 @@ const InteractiveMap = ({
         ]
       };
       
-      // Add city-specific locations if they exist
-      if (userCity && citySpecificLocations[userCity]) {
-        setLocations([...allLocations, ...citySpecificLocations[userCity]]);
-      } else {
-        setLocations(allLocations);
-      }
+      // Always use Wisconsin locations (outdoor + gyms)
+      setLocations(allLocations);
     } else {
       setLocations(allLocations);
     }
