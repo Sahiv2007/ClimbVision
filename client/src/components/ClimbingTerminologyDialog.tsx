@@ -22,7 +22,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Crimping", 
     definition: "Gripping small holds with fingertips bent at sharp angles", 
     detailedDescription: "Crimping is one of the most fundamental and important grip techniques in climbing. There are two main types: open crimp (safer, fingers slightly bent) and closed crimp (more powerful but higher injury risk, thumb locks over index finger). This technique allows climbers to grip tiny edges that would otherwise be impossible to hold. Proper crimping technique involves engaging the entire hand and forearm, maintaining good body position, and knowing when to transition to other grip types to prevent overuse injuries.",
-    imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1609346830290-d82e7b57ca47?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "beginner" 
   },
@@ -30,7 +30,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Mantling", 
     definition: "Pressing up and over a ledge using both hands to push down", 
     detailedDescription: "Mantling is like getting out of a swimming pool without using the ladder. It's a technique used to surmount a ledge or lip where you need to press down with your palms and push your body weight up and over. The key is to get your center of gravity over the ledge, then carefully transition from pulling up to pressing down. This move requires good core strength and balance, and is commonly used in bouldering and the final moves of many sport and trad routes.",
-    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1551524164-687a55dd1126?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "beginner" 
   },
@@ -38,7 +38,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Stemming", 
     definition: "Using opposing pressure between two surfaces to climb", 
     detailedDescription: "Stemming involves using opposing pressure between two surfaces, typically in corners or chimneys. Climbers place their feet on opposite walls and use the friction and pressure to maintain position while moving their hands. This technique is essential for climbing corners, dihedrals, and chimneys. Good stemming requires flexibility, balance, and the ability to judge the right amount of pressure to maintain friction without slipping.",
-    imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "intermediate" 
   },
@@ -46,7 +46,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Heel Hook", 
     definition: "Using the back of your heel to hook onto a hold for stability", 
     detailedDescription: "A heel hook involves placing the back of your heel on a hold and pulling down with your hamstring and calf muscles. This technique provides incredible stability and can take weight off your arms, allowing you to rest or reach for distant holds. Heel hooks are particularly useful on overhanging terrain and can completely change the difficulty of a sequence. The key is active engagement - you're not just resting your heel, but actively pulling down to create stability.",
-    imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1582041050737-fb1b20ab7b48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "intermediate" 
   },
@@ -104,7 +104,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Harness", 
     definition: "Safety equipment worn around waist and thighs for climbing", 
     detailedDescription: "A climbing harness is essential safety equipment that distributes force across your body during falls. Modern harnesses feature adjustable leg loops, gear loops for carrying equipment, and a belay loop rated for thousands of pounds of force. Comfort is crucial for long climbing sessions, so proper fit around the waist and thighs is important.",
-    imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1606150193011-1ff329ebc2db?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "equipment", 
     difficulty: "beginner" 
   },
@@ -112,7 +112,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Belay Device", 
     definition: "Mechanical device used to control the rope while belaying", 
     detailedDescription: "Belay devices create friction on the rope to control the speed of the rope during belaying and rappelling. Common types include tube devices, assisted-braking devices like GriGris, and figure-8 devices. Proper technique and attention are essential regardless of device type for climber safety.",
-    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1635172256653-2c44a1ef5224?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "equipment", 
     difficulty: "beginner" 
   },
@@ -120,7 +120,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Quickdraw", 
     definition: "Two carabiners connected by sewn sling, used in sport climbing", 
     detailedDescription: "Quickdraws are the primary protection used in sport climbing. They consist of two carabiners connected by a sewn dogbone sling. One carabiner clips to the bolt, the other to the rope. The sling should be kept straight to prevent dangerous cross-loading of carabiners.",
-    imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1609772225943-f4ea8a61c1d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "equipment", 
     difficulty: "beginner" 
   },
@@ -128,7 +128,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Cam", 
     definition: "Spring-loaded camming device used for protection in cracks", 
     detailedDescription: "Cams are active protection devices with spring-loaded cam lobes that expand inside cracks. When loaded, the cams bite deeper into the rock. They're essential for trad climbing and work best in parallel-sided cracks. Proper sizing and placement technique are crucial for safety.",
-    imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1604431696980-c77c3a1f1350?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "equipment", 
     difficulty: "intermediate" 
   },
@@ -300,7 +300,7 @@ const ClimbingTerminologyDialog = () => {
                             </Badge>
                           </div>
                         </div>
-                        <p className="text-gray-700 leading-relaxed mt-2">{term.definition}</p>
+                        <p className="leading-relaxed mt-2 text-[#a2a8b4]">{term.definition}</p>
                       </CollapsibleTrigger>
                       {term.detailedDescription && (
                         <CollapsibleContent className="border-t bg-gray-50">
