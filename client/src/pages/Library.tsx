@@ -5,13 +5,16 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { SavedRoute } from "@/types/types";
 import RouteAnalysisSheet from "@/components/RouteAnalysisSheet";
-import { Heart } from "lucide-react";
+import { RouteRatingDialog } from "@/components/RouteRatingDialog";
+import { Heart, Star, Users } from "lucide-react";
 
 const Library = () => {
   const [selectedRoute, setSelectedRoute] = useState<SavedRoute | null>(null);
   const [analysisVisible, setAnalysisVisible] = useState(false);
   const [activeTab, setActiveTab] = useState<"analyzed" | "dream">("analyzed");
   const [dreamRoutes, setDreamRoutes] = useState<any[]>([]);
+  const [ratingRouteId, setRatingRouteId] = useState<number | null>(null);
+  const [ratingRouteName, setRatingRouteName] = useState("");
   
   // Load dream routes from localStorage
   useEffect(() => {
@@ -95,6 +98,20 @@ const Library = () => {
                     alt={route.name} 
                     className="w-full h-full object-cover" 
                   />
+                  <div className="absolute top-2 right-2">
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      className="bg-white/80 backdrop-blur-sm hover:bg-white/90 text-gray-800 h-8 w-8 p-0"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setRatingRouteId(route.id);
+                        setRatingRouteName(route.name);
+                      }}
+                    >
+                      <Star className="w-4 h-4" />
+                    </Button>
+                  </div>
                   <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2">
                     <div className="pill bg-white dark:bg-gray-800 text-primary dark:text-primary text-xs mb-1">{route.difficulty}</div>
                     <p className="text-white text-sm font-medium">{route.name}</p>
@@ -163,6 +180,15 @@ const Library = () => {
           visible={analysisVisible}
         />
       )}
+
+      <RouteRatingDialog
+        routeId={ratingRouteId}
+        routeName={ratingRouteName}
+        onClose={() => {
+          setRatingRouteId(null);
+          setRatingRouteName("");
+        }}
+      />
     </div>
   );
 };

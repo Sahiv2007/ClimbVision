@@ -111,10 +111,19 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
   // Create rating mutation
   const createRatingMutation = useMutation({
     mutationFn: async (data: any) => {
-      return apiRequest(`/api/routes/${routeId}/ratings`, {
+      const response = await fetch(`/api/routes/${routeId}/ratings`, {
         method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify(data),
       });
+      
+      if (!response.ok) {
+        throw new Error("Failed to create rating");
+      }
+      
+      return response.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/routes", routeId, "ratings"] });
