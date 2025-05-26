@@ -163,11 +163,8 @@ const InteractiveMap = ({
         difficulty: "5.5-5.9",
         description: "Classic Wisconsin quartzite climbing with traditional routes and great views.",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-      }
-    ];
-
-    // Wisconsin climbing gyms with real addresses and coordinates
-    const wisconsinGyms: ClimbingLocation[] = [
+      },
+      // Add climbing gyms directly here
       {
         id: 101,
         name: "Vertical Endeavors Brookfield",
@@ -219,12 +216,9 @@ const InteractiveMap = ({
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       }
     ];
-    
-    // Combine outdoor locations and gyms
-    const allLocations = [...wisconsinOutdoorLocations, ...wisconsinGyms];
-    console.log('Wisconsin outdoor locations:', wisconsinOutdoorLocations.length);
-    console.log('Wisconsin gyms:', wisconsinGyms.length);
-    console.log('All locations total:', allLocations.length);
+
+    // Now all locations (outdoor + gyms) are in the wisconsinOutdoorLocations array
+    const allLocations = wisconsinOutdoorLocations;
     
     // Add city-specific locations if available
     if (userCity) {
