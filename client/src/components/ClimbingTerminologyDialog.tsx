@@ -54,7 +54,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Toe Hook", 
     definition: "Using the top of your foot to hook under a hold", 
     detailedDescription: "Toe hooking involves placing the top of your foot (usually the area around your big toe) under a hold and pulling upward with your shin muscles. This technique is incredibly useful for maintaining body position on overhanging routes and can provide stability when reaching for holds. Unlike heel hooks, toe hooks pull upward and are often used to prevent your lower body from swinging away from the rock. They require good flexibility and strong shin muscles.",
-    imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1604431696980-c77c3a1f1350?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "intermediate" 
   },
@@ -62,7 +62,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Flagging", 
     definition: "Extending one leg out for balance without it bearing weight", 
     detailedDescription: "Flagging is a balance technique where you extend one leg out to the side or behind you to counterbalance your body position. The flagged leg doesn't bear any weight but acts like a tightrope walker's pole to maintain equilibrium. This technique is essential when holds are positioned in a way that would cause your body to swing or rotate. There are several types: outside flag (leg goes to the outside), inside flag (leg crosses between your body and the rock), and back flag (leg extends behind you).",
-    imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1601979379544-8f9bd494c09a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "intermediate" 
   },
@@ -70,7 +70,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Dynamo", 
     definition: "A dynamic move where both hands leave the rock simultaneously", 
     detailedDescription: "A dynamo (or dyno) is an explosive, dynamic movement where you generate upward momentum to reach a distant hold. Both hands leave the rock simultaneously, and you 'fly' to catch the target hold. This technique requires precise timing, explosive power, and commitment. Dynos are used when static movement isn't possible due to the distance between holds. The key elements are: good preparation position, explosive push with legs, coordinated arm movement, and confident commitment to the move.",
-    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "advanced" 
   },
@@ -78,7 +78,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Gaston", 
     definition: "A sidepull hold where you push outward with your thumb down", 
     detailedDescription: "A Gaston is a type of hold where you grip with your thumb pointing down and push outward, as if opening heavy double doors. This technique engages your chest, shoulders, and back muscles differently than standard pulling motions. Gastons are often found on arete climbs and can be particularly strenuous as they fight against your body's natural tendency to swing away from the rock. The name comes from Gaston Rébuffat, a famous French mountaineer.",
-    imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "advanced" 
   },
@@ -86,7 +86,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Layback", 
     definition: "Climbing technique using opposing forces - hands pulling, feet pushing", 
     detailedDescription: "Laybacking involves using opposing forces where your hands pull on one side of a crack or edge while your feet push against the opposite surface. This creates a stable position that allows upward movement. Classic layback cracks require you to 'walk' your feet up while sliding your hands higher. This technique is physically demanding as it engages your entire body and can be quite pumping for your forearms. Good technique involves maintaining the right angle and moving efficiently to conserve energy.",
-    imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1609346830290-d82e7b57ca47?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "intermediate" 
   },
@@ -94,7 +94,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Deadpoint", 
     definition: "A controlled dynamic move where you reach at the peak of upward momentum", 
     detailedDescription: "A deadpoint is a controlled dynamic move where you time your reach to occur at the moment of zero velocity - the 'dead' point between upward and downward motion. Unlike a full dynamo, you maintain contact with at least one hand throughout the move. This technique allows you to reach holds that are just beyond static reach while maintaining more control than a full dynamic move. The key is generating just enough momentum to reach the hold while maintaining balance and control.",
-    imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1582041050737-fb1b20ab7b48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "advanced" 
   },
@@ -134,12 +134,12 @@ const climbingTerms: ClimbingTerm[] = [
   },
 
   // Grading Terms
-  { term: "V-Scale", definition: "Bouldering difficulty scale from V0 (easiest) to V17+", detailedDescription: "The V-Scale rates bouldering problems from V0 (beginner) to V17+ (world-class). Each grade represents a significant difficulty increase.", imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "grades", difficulty: "beginner" },
-  { term: "YDS", definition: "Yosemite Decimal System for rating rope climbing difficulty", detailedDescription: "YDS rates climbing from 5.0 to 5.15+. The system becomes more precise at higher grades with letter subdivisions (a, b, c, d).", imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "grades", difficulty: "beginner" },
-  { term: "Bouldering", definition: "Climbing short, challenging routes without ropes, using crash pads", detailedDescription: "Bouldering focuses on short, powerful sequences typically under 20 feet high. Problems emphasize strength, technique, and problem-solving skills.", imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "types", difficulty: "beginner" },
-  { term: "Sport Climbing", definition: "Climbing with permanent bolts for protection", detailedDescription: "Sport climbing uses pre-placed bolts for protection, allowing climbers to focus on movement rather than gear placement. Routes are typically well-protected.", imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "types", difficulty: "beginner" },
-  { term: "Trad Climbing", definition: "Traditional climbing placing removable protection in cracks", detailedDescription: "Traditional climbing involves placing removable protection in natural rock features. It requires skills in gear placement, route finding, and risk assessment.", imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "types", difficulty: "intermediate" },
-  { term: "Belaying", definition: "Managing the rope to catch a falling climber", detailedDescription: "Belaying is the fundamental safety skill in climbing. The belayer manages the rope to catch falls and lower the climber safely.", imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "safety", difficulty: "beginner" }
+  { term: "V-Scale", definition: "Bouldering difficulty scale from V0 (easiest) to V17+", detailedDescription: "The V-Scale rates bouldering problems from V0 (beginner) to V17+ (world-class). Each grade represents a significant difficulty increase.", imageUrl: "https://images.unsplash.com/photo-1634486693465-97ae5b97722d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "grades", difficulty: "beginner" },
+  { term: "YDS", definition: "Yosemite Decimal System for rating rope climbing difficulty", detailedDescription: "YDS rates climbing from 5.0 to 5.15+. The system becomes more precise at higher grades with letter subdivisions (a, b, c, d).", imageUrl: "https://images.unsplash.com/photo-1635172256653-2c44a1ef5224?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "grades", difficulty: "beginner" },
+  { term: "Bouldering", definition: "Climbing short, challenging routes without ropes, using crash pads", detailedDescription: "Bouldering focuses on short, powerful sequences typically under 20 feet high. Problems emphasize strength, technique, and problem-solving skills.", imageUrl: "https://images.unsplash.com/photo-1551524164-687a55dd1126?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "types", difficulty: "beginner" },
+  { term: "Sport Climbing", definition: "Climbing with permanent bolts for protection", detailedDescription: "Sport climbing uses pre-placed bolts for protection, allowing climbers to focus on movement rather than gear placement. Routes are typically well-protected.", imageUrl: "https://images.unsplash.com/photo-1609772225943-f4ea8a61c1d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "types", difficulty: "beginner" },
+  { term: "Trad Climbing", definition: "Traditional climbing placing removable protection in cracks", detailedDescription: "Traditional climbing involves placing removable protection in natural rock features. It requires skills in gear placement, route finding, and risk assessment.", imageUrl: "https://images.unsplash.com/photo-1604431696980-c77c3a1f1350?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "types", difficulty: "intermediate" },
+  { term: "Belaying", definition: "Managing the rope to catch a falling climber", detailedDescription: "Belaying is the fundamental safety skill in climbing. The belayer manages the rope to catch falls and lower the climber safely.", imageUrl: "https://images.unsplash.com/photo-1635172256653-2c44a1ef5224?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600", category: "safety", difficulty: "beginner" }
 ];
 
 const ClimbingTerminologyDialog = () => {
