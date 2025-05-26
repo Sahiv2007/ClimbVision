@@ -40,8 +40,12 @@ export class MemStorage implements IStorage {
   constructor() {
     this.users = new Map();
     this.routes = new Map();
+    this.ratings = new Map();
+    this.communityRoutes = new Map();
     this.currentUserId = 1;
     this.currentRouteId = 1;
+    this.currentRatingId = 1;
+    this.currentCommunityRouteId = 1;
     
     // Add some initial sample data for the routes
     this.initSampleRoutes();
@@ -95,6 +99,70 @@ export class MemStorage implements IStorage {
   }
   
   // Initialize with some sample routes
+  // Rating-related methods
+  async createRating(insertRating: InsertRating): Promise<RouteRating> {
+    const id = this.currentRatingId++;
+    const rating: RouteRating = { 
+      ...insertRating, 
+      id,
+      createdAt: new Date().toISOString()
+    };
+    this.ratings.set(id, rating);
+    return rating;
+  }
+
+  async getRatingsForRoute(routeId: number): Promise<RouteRating[]> {
+    return Array.from(this.ratings.values()).filter(rating => rating.routeId === routeId);
+  }
+
+  async getUserRatingForRoute(routeId: number, userId: number): Promise<RouteRating | undefined> {
+    return Array.from(this.ratings.values()).find(rating => 
+      rating.routeId === routeId && rating.userId === userId
+    );
+  }
+
+  async getAverageRatingForRoute(routeId: number): Promise<{ averageQuality: number; averageDifficulty: number; averageSafety: number; totalRatings: number }> {
+    const ratings = await this.getRatingsForRoute(routeId);
+    if (ratings.length === 0) {
+      return { averageQuality: 0, averageDifficulty: 0, averageSafety: 0, totalRatings: 0 };
+    }
+
+    const totals = ratings.reduce((acc, rating) => ({
+      quality: acc.quality + rating.qualityRating,
+      difficulty: acc.difficulty + rating.difficultyRating,
+      safety: acc.safety + rating.safetyRating
+    }), { quality: 0, difficulty: 0, safety: 0 });
+
+    return {
+      averageQuality: Math.round((totals.quality / ratings.length) * 10) / 10,
+      averageDifficulty: Math.round((totals.difficulty / ratings.length) * 10) / 10,
+      averageSafety: Math.round((totals.safety / ratings.length) * 10) / 10,
+      totalRatings: ratings.length
+    };
+  }
+
+  // Community route methods
+  async createCommunityRoute(insertRoute: InsertCommunityRoute): Promise<CommunityRoute> {
+    const id = this.currentCommunityRouteId++;
+    const route: CommunityRoute = { 
+      ...insertRoute, 
+      id,
+      averageRating: null,
+      totalRatings: 0,
+      createdAt: new Date().toISOString()
+    };
+    this.communityRoutes.set(id, route);
+    return route;
+  }
+
+  async getAllCommunityRoutes(): Promise<CommunityRoute[]> {
+    return Array.from(this.communityRoutes.values());
+  }
+
+  async getCommunityRouteById(id: number): Promise<CommunityRoute | undefined> {
+    return this.communityRoutes.get(id);
+  }
+
   private initSampleRoutes(): void {
     const sampleRoutes: Omit<ClimbingRoute, 'id'>[] = [
       {

@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { analyzeClimbingRoute } from "./openai";
 import { z } from "zod";
-import { insertRouteSchema } from "@shared/schema";
+import { insertRouteSchema, insertRatingSchema, insertCommunityRouteSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // API route to analyze a climbing route image
@@ -76,6 +76,78 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching route:", error);
       return res.status(500).json({ message: "Failed to fetch route" });
+    }
+  });
+
+  // Create a rating for a route
+  app.post("/api/routes/:id/ratings", async (req, res) => {
+    try {
+      const routeId = parseInt(req.params.id);
+      const userId = req.user?.id || 1; // Default to user 1 for now
+      
+      // Check if user already rated this route
+      const existingRating = await storage.getUserRatingForRoute(routeId, userId);
+      if (existingRating) {
+        return res.status(400).json({ error: "You have already rated this route" });
+      }
+
+      const ratingData = insertRatingSchema.parse({
+        ...req.body,
+        routeId,
+        userId,
+      });
+
+      const rating = await storage.createRating(ratingData);
+      res.status(201).json(rating);
+    } catch (error) {
+      console.error("Error creating rating:", error);
+      res.status(500).json({ error: "Failed to create rating" });
+    }
+  });
+
+  // Get ratings for a route
+  app.get("/api/routes/:id/ratings", async (req, res) => {
+    try {
+      const routeId = parseInt(req.params.id);
+      const ratings = await storage.getRatingsForRoute(routeId);
+      const averages = await storage.getAverageRatingForRoute(routeId);
+      
+      res.json({
+        ratings,
+        averages
+      });
+    } catch (error) {
+      console.error("Error fetching ratings:", error);
+      res.status(500).json({ error: "Failed to fetch ratings" });
+    }
+  });
+
+  // Get community routes
+  app.get("/api/community-routes", async (req, res) => {
+    try {
+      const routes = await storage.getAllCommunityRoutes();
+      res.json(routes);
+    } catch (error) {
+      console.error("Error fetching community routes:", error);
+      res.status(500).json({ error: "Failed to fetch community routes" });
+    }
+  });
+
+  // Create a community route
+  app.post("/api/community-routes", async (req, res) => {
+    try {
+      const userId = req.user?.id || 1; // Default to user 1 for now
+
+      const routeData = insertCommunityRouteSchema.parse({
+        ...req.body,
+        submittedBy: userId,
+      });
+
+      const route = await storage.createCommunityRoute(routeData);
+      res.status(201).json(route);
+    } catch (error) {
+      console.error("Error creating community route:", error);
+      res.status(500).json({ error: "Failed to create community route" });
     }
   });
 
