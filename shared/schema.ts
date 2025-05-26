@@ -95,3 +95,50 @@ export const analysisResponseSchema = z.object({
 });
 
 export type AnalysisResponse = z.infer<typeof analysisResponseSchema>;
+
+// Route ratings and reviews
+export const routeRatings = pgTable("route_ratings", {
+  id: serial("id").primaryKey(),
+  routeId: integer("route_id").references(() => climbingRoutes.id),
+  userId: integer("user_id").references(() => users.id),
+  qualityRating: integer("quality_rating").notNull(), // 1-5 stars for route quality
+  difficultyRating: integer("difficulty_rating").notNull(), // 1-5 scale (1=easier than grade, 5=harder)
+  safetyRating: integer("safety_rating").notNull(), // 1-5 stars for safety
+  review: text("review"), // Optional text review
+  wouldRecommend: boolean("would_recommend").notNull(),
+  createdAt: text("created_at").notNull(), // ISO string
+});
+
+export const insertRatingSchema = createInsertSchema(routeRatings)
+  .omit({ id: true })
+  .extend({
+    qualityRating: z.number().min(1).max(5),
+    difficultyRating: z.number().min(1).max(5),
+    safetyRating: z.number().min(1).max(5),
+    review: z.string().optional(),
+  });
+
+export type InsertRating = z.infer<typeof insertRatingSchema>;
+export type RouteRating = typeof routeRatings.$inferSelect;
+
+// Community route suggestions
+export const communityRoutes = pgTable("community_routes", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  location: text("location").notNull(),
+  description: text("description").notNull(),
+  difficulty: text("difficulty").notNull(),
+  routeType: text("route_type").notNull(),
+  latitude: text("latitude").notNull(),
+  longitude: text("longitude").notNull(),
+  submittedBy: integer("submitted_by").references(() => users.id),
+  averageRating: text("average_rating"), // Calculated average
+  totalRatings: integer("total_ratings").default(0),
+  createdAt: text("created_at").notNull(),
+});
+
+export const insertCommunityRouteSchema = createInsertSchema(communityRoutes)
+  .omit({ id: true, averageRating: true, totalRatings: true });
+
+export type InsertCommunityRoute = z.infer<typeof insertCommunityRouteSchema>;
+export type CommunityRoute = typeof communityRoutes.$inferSelect;

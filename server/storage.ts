@@ -1,4 +1,4 @@
-import { users, type User, type InsertUser, ClimbingRoute, InsertRoute } from "@shared/schema";
+import { users, type User, type InsertUser, ClimbingRoute, InsertRoute, RouteRating, InsertRating, CommunityRoute, InsertCommunityRoute } from "@shared/schema";
 
 // modify the interface with any CRUD methods
 // you might need
@@ -14,13 +14,28 @@ export interface IStorage {
   getAllRoutes(): Promise<ClimbingRoute[]>;
   getPopularRoutes(): Promise<ClimbingRoute[]>;
   deleteRoute(id: number): Promise<boolean>;
+  
+  // Rating-related methods
+  createRating(rating: InsertRating): Promise<RouteRating>;
+  getRatingsForRoute(routeId: number): Promise<RouteRating[]>;
+  getUserRatingForRoute(routeId: number, userId: number): Promise<RouteRating | undefined>;
+  getAverageRatingForRoute(routeId: number): Promise<{ averageQuality: number; averageDifficulty: number; averageSafety: number; totalRatings: number }>;
+  
+  // Community route methods
+  createCommunityRoute(route: InsertCommunityRoute): Promise<CommunityRoute>;
+  getAllCommunityRoutes(): Promise<CommunityRoute[]>;
+  getCommunityRouteById(id: number): Promise<CommunityRoute | undefined>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<number, User>;
   private routes: Map<number, ClimbingRoute>;
+  private ratings: Map<number, RouteRating>;
+  private communityRoutes: Map<number, CommunityRoute>;
   private currentUserId: number;
   private currentRouteId: number;
+  private currentRatingId: number;
+  private currentCommunityRouteId: number;
 
   constructor() {
     this.users = new Map();
