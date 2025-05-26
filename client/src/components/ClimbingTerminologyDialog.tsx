@@ -198,7 +198,7 @@ const ClimbingTerminologyDialog = () => {
           Climbing Terms
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[80vh] flex flex-col z-[100]">
+      <DialogContent className="max-w-4xl max-h-[85vh] flex flex-col z-[100]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <BookOpen className="h-5 w-5" />
@@ -271,8 +271,8 @@ const ClimbingTerminologyDialog = () => {
           </div>
 
           {/* Terms List */}
-          <ScrollArea className="flex-1 pr-4">
-            <div className="space-y-3">
+          <ScrollArea className="flex-1 pr-4 max-h-[60vh]">
+            <div className="space-y-3 pb-4">
               {filteredTerms.length === 0 ? (
                 <div className="text-center py-8 text-gray-500">
                   No terms found matching your search criteria.
@@ -281,7 +281,7 @@ const ClimbingTerminologyDialog = () => {
                 filteredTerms.map((term) => (
                   <Collapsible key={term.term} open={expandedTerms.has(term.term)} onOpenChange={() => toggleTermExpansion(term.term)}>
                     <div className="border rounded-lg overflow-hidden">
-                      <CollapsibleTrigger className="w-full p-4 hover:bg-gray-50 transition-colors text-left">
+                      <CollapsibleTrigger className="w-full p-4 hover:bg-blue-50 transition-colors text-left">
                         <div className="flex items-start justify-between gap-2">
                           <div className="flex items-center gap-2">
                             <h3 className="font-semibold text-lg">{term.term}</h3>
@@ -304,7 +304,7 @@ const ClimbingTerminologyDialog = () => {
                       </CollapsibleTrigger>
                       {term.detailedDescription && (
                         <CollapsibleContent className="border-t bg-gray-50">
-                          <div className="p-4 space-y-4">
+                          <div className="p-4 space-y-4 max-h-96 overflow-y-auto">
                             <img 
                               src={term.imageUrl} 
                               alt={term.term} 
