@@ -34,9 +34,17 @@ const customIcon = new Icon({
   shadowSize: [41, 41]
 });
 
-// Primary marker icon for climbing locations
+// Primary marker icon for outdoor climbing locations
 const climbingIcon = new Icon({
   iconUrl: "https://cdn-icons-png.flaticon.com/512/9485/9485378.png", 
+  iconSize: [30, 30],
+  iconAnchor: [15, 30],
+  popupAnchor: [0, -30]
+});
+
+// Gym marker icon for indoor climbing gyms
+const gymIcon = new Icon({
+  iconUrl: "https://cdn-icons-png.flaticon.com/512/2936/2936750.png", 
   iconSize: [30, 30],
   iconAnchor: [15, 30],
   popupAnchor: [0, -30]
@@ -84,59 +92,116 @@ const InteractiveMap = ({
     const userLat = userCoordinates ? userCoordinates[0] : mapCenter[0];
     const userLng = userCoordinates ? userCoordinates[1] : mapCenter[1];
     
-    // Create base locations around the user's exact coordinates
-    const baseLocations: ClimbingLocation[] = [
+    // Authentic Wisconsin climbing locations
+    const wisconsinOutdoorLocations: ClimbingLocation[] = [
       {
         id: 1,
-        name: "Granite Wall",
-        lat: userLat + 0.01, // approximately 1km north
-        lng: userLng + 0.02, // approximately 2km east
-        type: "Bouldering",
-        difficulty: "V3-V6",
-        description: "A popular granite face with a variety of challenging routes. Great for intermediate climbers looking to improve technique on natural rock.",
-        imageUrl: "https://pixabay.com/get/g4a2e91f77b7df8c7de73d0ee5af9a3835a0cac33d143fb2da1ed24fbbbbf40c06ad1d98ece0cd48ce4f19d38a2d4c34b6fa8a42d6fd437ce09e42a5e6147f456_1280.jpg"
+        name: "Devil's Lake State Park",
+        lat: 43.4221,
+        lng: -89.7304,
+        type: "Trad & Sport",
+        difficulty: "5.3-5.12d",
+        description: "Wisconsin's premier climbing destination with 500-foot quartzite bluffs and over 1,600 routes.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 2,
-        name: "Sunset Cliffs",
-        lat: userLat - 0.015, // approximately 1.5km south
-        lng: userLng + 0.012, // approximately 1.2km east
-        type: "Sport Climbing",
-        difficulty: "5.10a-5.12d",
-        description: "Beautiful limestone cliffs with spectacular ocean views. Routes range from beginner to advanced with mostly vertical climbing on positive holds.",
-        imageUrl: "https://pixabay.com/get/g57b78d0fad5553644a304bfb56d4ff1bb16acfd85c6aa553d1d6e0b6e62b1aaa06ddcc6dfc2cc9e1fc01f0c1cb7c33a7f5ae2c5a55aea6d578b507e84a196458_1280.jpg"
+        name: "Blue Mounds State Park",
+        lat: 43.0333,
+        lng: -89.8667,
+        type: "Bouldering",
+        difficulty: "V0-V8",
+        description: "Quartzite bouldering with excellent problems and beautiful prairie views.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 3,
-        name: "Red Rock Canyon",
-        lat: userLat + 0.02, // approximately 2km north
-        lng: userLng - 0.025, // approximately 2.5km west
+        name: "Rib Mountain State Park",
+        lat: 44.9275,
+        lng: -89.6931,
         type: "Trad Climbing",
-        difficulty: "5.7-5.11b",
-        description: "Classic sandstone cracks and faces with excellent protection options. Varied climbing on colorful rock formations with routes for all ability levels.",
-        imageUrl: "https://pixabay.com/get/g1a9f62cf95d25a3c3ad8f57d3dc6e9bdc5fbba2c9eff9b0fba2ebc0b8bbef96b8f0fff27b6ed9dfb0a1c8b4a6a38d39f7bc1ba3e5d5cc3a35f5f7b25e7df2af0_1280.jpg"
+        difficulty: "5.4-5.10d",
+        description: "Wisconsin's highest peak with quartzite climbing and scenic overlooks.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 4,
-        name: "Boulder Peak",
-        lat: userLat - 0.008, // approximately 0.8km south
-        lng: userLng - 0.018, // approximately 1.8km west
+        name: "Necedah State Park",
+        lat: 44.0306,
+        lng: -90.0792,
         type: "Bouldering",
-        difficulty: "V0-V8",
-        description: "An urban bouldering spot with a wide range of problems from easy slabs to challenging overhangs. Great for sessions after work.",
-        imageUrl: "https://pixabay.com/get/ga09ef7ebdbedbea73ef4cc4d6a2f2dcea7e29ea7efbfe217a50273a5c59b7a46ccb4d2a8a842ce61aa1e47bbe9dbc59e4eac42b5f1bd2a4f2bf9add4d1a6c4b2_1280.jpg"
+        difficulty: "V1-V6",
+        description: "Sandstone bouldering in a peaceful forest setting with diverse problems.",
+        imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 5,
-        name: "Eagle Spire",
-        lat: userLat + 0.03, // approximately 3km north
-        lng: userLng + 0.04, // approximately 4km east
-        type: "Multi-pitch",
-        difficulty: "5.9-5.11c",
-        description: "Impressive granite spires with long multi-pitch routes that offer spectacular views of the valley. Requires a full day commitment.",
-        imageUrl: "https://pixabay.com/get/gc16b761ddde9d21ac3fc3b9c19a4d61c65cfa7abf08a56ac6f9f86fd06eb5c7dbf24f44fcba8ec49f9a5da1c35c8b6e5a0a3efcd7e3e8d09ba0d724b03b2e9d9_1280.jpg"
+        name: "Holy Hill",
+        lat: 43.3097,
+        lng: -88.3431,
+        type: "Bouldering",
+        difficulty: "V0-V5",
+        description: "Local granite bouldering spot with good training problems close to Milwaukee.",
+        imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 6,
+        name: "Roche-A-Cri State Park",
+        lat: 43.8333,
+        lng: -90.0333,
+        type: "Sport Climbing",
+        difficulty: "5.6-5.11a",
+        description: "Sandstone mound with sport routes and excellent beginner-friendly climbing.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 7,
+        name: "Gibraltar Rock",
+        lat: 43.3833,
+        lng: -89.6167,
+        type: "Trad Climbing",
+        difficulty: "5.5-5.9",
+        description: "Classic Wisconsin quartzite climbing with traditional routes and great views.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       }
     ];
+
+    // Wisconsin climbing gyms
+    const wisconsinGyms: ClimbingLocation[] = [
+      {
+        id: 101,
+        name: "Adventure Rock Madison",
+        lat: 43.0731,
+        lng: -89.4012,
+        type: "Indoor Gym",
+        difficulty: "5.5-5.14d",
+        description: "Premier indoor climbing facility with top rope, lead climbing, and extensive bouldering.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 102,
+        name: "Vertical Illusions Milwaukee",
+        lat: 43.0389,
+        lng: -87.9065,
+        type: "Indoor Gym",
+        difficulty: "5.4-5.13c",
+        description: "Full-service climbing gym with routes for all levels, instruction, and gear rental.",
+        imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 103,
+        name: "Momentum Climbing Brookfield",
+        lat: 43.0642,
+        lng: -88.1065,
+        type: "Indoor Gym",
+        difficulty: "V0-V12",
+        description: "Modern bouldering-focused gym with training facilities and yoga studio.",
+        imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      }
+    ];
+    
+    // Combine outdoor locations and gyms
+    const allLocations = [...wisconsinOutdoorLocations, ...wisconsinGyms];
     
     // Add city-specific locations if available
     if (userCity) {
@@ -231,14 +296,14 @@ const InteractiveMap = ({
         ]
       };
       
-      // Add city-specific locations if they exist, but position them relative to the user's coordinates
+      // Add city-specific locations if they exist
       if (userCity && citySpecificLocations[userCity]) {
-        setLocations([...baseLocations, ...citySpecificLocations[userCity]]);
+        setLocations([...allLocations, ...citySpecificLocations[userCity]]);
       } else {
-        setLocations(baseLocations);
+        setLocations(allLocations);
       }
     } else {
-      setLocations(mockLocations);
+      setLocations(allLocations);
     }
   }, [userCity, mapCenter]);
   
@@ -309,7 +374,7 @@ const InteractiveMap = ({
           <Marker 
             key={location.id}
             position={[location.lat, location.lng]} 
-            icon={climbingIcon}
+            icon={location.type === "Indoor Gym" ? gymIcon : climbingIcon}
             eventHandlers={{
               click: () => {
                 setSelectedLocation(location);
