@@ -4,27 +4,100 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { BookOpen, Search } from "lucide-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { BookOpen, Search, ChevronDown, ChevronRight } from "lucide-react";
 
 interface ClimbingTerm {
   term: string;
   definition: string;
+  detailedDescription: string;
+  imageUrl: string;
   category: "technique" | "equipment" | "grades" | "types" | "safety";
   difficulty: "beginner" | "intermediate" | "advanced";
 }
 
 const climbingTerms: ClimbingTerm[] = [
   // Technique Terms
-  { term: "Crimping", definition: "Gripping small holds with fingertips bent at sharp angles", category: "technique", difficulty: "beginner" },
-  { term: "Mantling", definition: "Pressing up and over a ledge using both hands to push down", category: "technique", difficulty: "beginner" },
-  { term: "Stemming", definition: "Using opposing pressure between two surfaces to climb", category: "technique", difficulty: "intermediate" },
-  { term: "Heel Hook", definition: "Using the back of your heel to hook onto a hold for stability", category: "technique", difficulty: "intermediate" },
-  { term: "Toe Hook", definition: "Using the top of your foot to hook under a hold", category: "technique", difficulty: "intermediate" },
-  { term: "Flagging", definition: "Extending one leg out for balance without it bearing weight", category: "technique", difficulty: "intermediate" },
-  { term: "Dynamo", definition: "A dynamic move where both hands leave the rock simultaneously", category: "technique", difficulty: "advanced" },
-  { term: "Gaston", definition: "A sidepull hold where you push outward with your thumb down", category: "technique", difficulty: "advanced" },
-  { term: "Layback", definition: "Climbing technique using opposing forces - hands pulling, feet pushing", category: "technique", difficulty: "intermediate" },
-  { term: "Deadpoint", definition: "A controlled dynamic move where you reach at the peak of upward momentum", category: "technique", difficulty: "advanced" },
+  { 
+    term: "Crimping", 
+    definition: "Gripping small holds with fingertips bent at sharp angles", 
+    detailedDescription: "Crimping is one of the most fundamental and important grip techniques in climbing. There are two main types: open crimp (safer, fingers slightly bent) and closed crimp (more powerful but higher injury risk, thumb locks over index finger). This technique allows climbers to grip tiny edges that would otherwise be impossible to hold. Proper crimping technique involves engaging the entire hand and forearm, maintaining good body position, and knowing when to transition to other grip types to prevent overuse injuries.",
+    imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "technique", 
+    difficulty: "beginner" 
+  },
+  { 
+    term: "Mantling", 
+    definition: "Pressing up and over a ledge using both hands to push down", 
+    detailedDescription: "Mantling is like getting out of a swimming pool without using the ladder. It's a technique used to surmount a ledge or lip where you need to press down with your palms and push your body weight up and over. The key is to get your center of gravity over the ledge, then carefully transition from pulling up to pressing down. This move requires good core strength and balance, and is commonly used in bouldering and the final moves of many sport and trad routes.",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "technique", 
+    difficulty: "beginner" 
+  },
+  { 
+    term: "Stemming", 
+    definition: "Using opposing pressure between two surfaces to climb", 
+    detailedDescription: "Stemming involves using opposing pressure between two surfaces, typically in corners or chimneys. Climbers place their feet on opposite walls and use the friction and pressure to maintain position while moving their hands. This technique is essential for climbing corners, dihedrals, and chimneys. Good stemming requires flexibility, balance, and the ability to judge the right amount of pressure to maintain friction without slipping.",
+    imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "technique", 
+    difficulty: "intermediate" 
+  },
+  { 
+    term: "Heel Hook", 
+    definition: "Using the back of your heel to hook onto a hold for stability", 
+    detailedDescription: "A heel hook involves placing the back of your heel on a hold and pulling down with your hamstring and calf muscles. This technique provides incredible stability and can take weight off your arms, allowing you to rest or reach for distant holds. Heel hooks are particularly useful on overhanging terrain and can completely change the difficulty of a sequence. The key is active engagement - you're not just resting your heel, but actively pulling down to create stability.",
+    imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "technique", 
+    difficulty: "intermediate" 
+  },
+  { 
+    term: "Toe Hook", 
+    definition: "Using the top of your foot to hook under a hold", 
+    detailedDescription: "Toe hooking involves placing the top of your foot (usually the area around your big toe) under a hold and pulling upward with your shin muscles. This technique is incredibly useful for maintaining body position on overhanging routes and can provide stability when reaching for holds. Unlike heel hooks, toe hooks pull upward and are often used to prevent your lower body from swinging away from the rock. They require good flexibility and strong shin muscles.",
+    imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "technique", 
+    difficulty: "intermediate" 
+  },
+  { 
+    term: "Flagging", 
+    definition: "Extending one leg out for balance without it bearing weight", 
+    detailedDescription: "Flagging is a balance technique where you extend one leg out to the side or behind you to counterbalance your body position. The flagged leg doesn't bear any weight but acts like a tightrope walker's pole to maintain equilibrium. This technique is essential when holds are positioned in a way that would cause your body to swing or rotate. There are several types: outside flag (leg goes to the outside), inside flag (leg crosses between your body and the rock), and back flag (leg extends behind you).",
+    imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "technique", 
+    difficulty: "intermediate" 
+  },
+  { 
+    term: "Dynamo", 
+    definition: "A dynamic move where both hands leave the rock simultaneously", 
+    detailedDescription: "A dynamo (or dyno) is an explosive, dynamic movement where you generate upward momentum to reach a distant hold. Both hands leave the rock simultaneously, and you 'fly' to catch the target hold. This technique requires precise timing, explosive power, and commitment. Dynos are used when static movement isn't possible due to the distance between holds. The key elements are: good preparation position, explosive push with legs, coordinated arm movement, and confident commitment to the move.",
+    imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "technique", 
+    difficulty: "advanced" 
+  },
+  { 
+    term: "Gaston", 
+    definition: "A sidepull hold where you push outward with your thumb down", 
+    detailedDescription: "A Gaston is a type of hold where you grip with your thumb pointing down and push outward, as if opening heavy double doors. This technique engages your chest, shoulders, and back muscles differently than standard pulling motions. Gastons are often found on arete climbs and can be particularly strenuous as they fight against your body's natural tendency to swing away from the rock. The name comes from Gaston Rébuffat, a famous French mountaineer.",
+    imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "technique", 
+    difficulty: "advanced" 
+  },
+  { 
+    term: "Layback", 
+    definition: "Climbing technique using opposing forces - hands pulling, feet pushing", 
+    detailedDescription: "Laybacking involves using opposing forces where your hands pull on one side of a crack or edge while your feet push against the opposite surface. This creates a stable position that allows upward movement. Classic layback cracks require you to 'walk' your feet up while sliding your hands higher. This technique is physically demanding as it engages your entire body and can be quite pumping for your forearms. Good technique involves maintaining the right angle and moving efficiently to conserve energy.",
+    imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "technique", 
+    difficulty: "intermediate" 
+  },
+  { 
+    term: "Deadpoint", 
+    definition: "A controlled dynamic move where you reach at the peak of upward momentum", 
+    detailedDescription: "A deadpoint is a controlled dynamic move where you time your reach to occur at the moment of zero velocity - the 'dead' point between upward and downward motion. Unlike a full dynamo, you maintain contact with at least one hand throughout the move. This technique allows you to reach holds that are just beyond static reach while maintaining more control than a full dynamic move. The key is generating just enough momentum to reach the hold while maintaining balance and control.",
+    imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    category: "technique", 
+    difficulty: "advanced" 
+  },
 
   // Equipment Terms
   { term: "Harness", definition: "Safety equipment worn around waist and thighs for climbing", category: "equipment", difficulty: "beginner" },
@@ -64,6 +137,7 @@ const ClimbingTerminologyDialog = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedDifficulty, setSelectedDifficulty] = useState<string | null>(null);
+  const [expandedTerms, setExpandedTerms] = useState<Set<string>>(new Set());
 
   const categories = ["technique", "equipment", "grades", "types", "safety"];
   const difficulties = ["beginner", "intermediate", "advanced"];
@@ -95,6 +169,16 @@ const ClimbingTerminologyDialog = () => {
       advanced: "bg-red-100 text-red-800"
     };
     return colors[difficulty as keyof typeof colors] || "bg-gray-100 text-gray-800";
+  };
+
+  const toggleTermExpansion = (termName: string) => {
+    const newExpanded = new Set(expandedTerms);
+    if (newExpanded.has(termName)) {
+      newExpanded.delete(termName);
+    } else {
+      newExpanded.add(termName);
+    }
+    setExpandedTerms(newExpanded);
   };
 
   return (
@@ -198,7 +282,7 @@ const ClimbingTerminologyDialog = () => {
                         </Badge>
                       </div>
                     </div>
-                    <p className="text-gray-700 leading-relaxed">{term.definition}</p>
+                    <p className="leading-relaxed text-[#d0d5dc]">{term.definition}</p>
                   </div>
                 ))
               )}
