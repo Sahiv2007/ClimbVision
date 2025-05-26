@@ -22,7 +22,7 @@ const climbingTerms: ClimbingTerm[] = [
     term: "Crimping", 
     definition: "Gripping small holds with fingertips bent at sharp angles", 
     detailedDescription: "Crimping is one of the most fundamental and important grip techniques in climbing. There are two main types: open crimp (safer, fingers slightly bent) and closed crimp (more powerful but higher injury risk, thumb locks over index finger). This technique allows climbers to grip tiny edges that would otherwise be impossible to hold. Proper crimping technique involves engaging the entire hand and forearm, maintaining good body position, and knowing when to transition to other grip types to prevent overuse injuries.",
-    imageUrl: "https://images.unsplash.com/photo-1609346830290-d82e7b57ca47?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    imageUrl: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
     category: "technique", 
     difficulty: "beginner" 
   },
@@ -198,7 +198,7 @@ const ClimbingTerminologyDialog = () => {
           Climbing Terms
         </Button>
       </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[85vh] flex flex-col z-[100]">
+      <DialogContent className="max-w-4xl max-h-[85vh] flex flex-col" style={{ zIndex: 99999 }}>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <BookOpen className="h-5 w-5" />
@@ -271,7 +271,7 @@ const ClimbingTerminologyDialog = () => {
           </div>
 
           {/* Terms List */}
-          <ScrollArea className="flex-1 pr-4 max-h-[60vh]">
+          <div className="flex-1 pr-4 max-h-[60vh] overflow-y-auto">
             <div className="space-y-3 pb-4">
               {filteredTerms.length === 0 ? (
                 <div className="text-center py-8 text-gray-500">
@@ -322,7 +322,7 @@ const ClimbingTerminologyDialog = () => {
                 ))
               )}
             </div>
-          </ScrollArea>
+          </div>
         </div>
       </DialogContent>
     </Dialog>
