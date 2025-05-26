@@ -222,7 +222,9 @@ const InteractiveMap = ({
     
     // Combine outdoor locations and gyms
     const allLocations = [...wisconsinOutdoorLocations, ...wisconsinGyms];
-    console.log('All locations including gyms:', allLocations);
+    console.log('Wisconsin outdoor locations:', wisconsinOutdoorLocations.length);
+    console.log('Wisconsin gyms:', wisconsinGyms.length);
+    console.log('All locations total:', allLocations.length);
     
     // Add city-specific locations if available
     if (userCity) {
@@ -317,13 +319,19 @@ const InteractiveMap = ({
         ]
       };
       
-      // Always use Wisconsin locations (outdoor + gyms)
-      setLocations(allLocations);
+      // Add city-specific locations if they exist
+      if (userCity && citySpecificLocations[userCity]) {
+        setLocations([...allLocations, ...citySpecificLocations[userCity]]);
+      } else {
+        setLocations(allLocations);
+      }
     } else {
       setLocations(allLocations);
     }
   }, [userCity, mapCenter]);
 
+  console.log('Current locations state:', locations);
+  
   // Filter locations based on search and filter settings
   const filteredLocations = locations.filter(location => {
     // Apply search query filter
