@@ -323,7 +323,7 @@ const InteractiveMap = ({
       setLocations(allLocations);
     }
   }, [userCity, mapCenter]);
-  
+
   // Filter locations based on search and filter settings
   const filteredLocations = locations.filter(location => {
     // Apply search query filter
@@ -387,9 +387,7 @@ const InteractiveMap = ({
         )}
         
         {/* Climbing location markers */}
-        {filteredLocations.map((location) => {
-          console.log('Rendering marker for:', location.name, 'Type:', location.type, 'Position:', [location.lat, location.lng]);
-          return (
+        {filteredLocations.map((location) => (
             <Marker 
               key={location.id}
               position={[location.lat, location.lng]} 
