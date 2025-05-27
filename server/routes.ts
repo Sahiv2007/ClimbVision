@@ -98,19 +98,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Please fill in all required fields" });
       }
 
-      // Create rating data with all required fields
-      const ratingData = {
+      // Direct database insertion without validation
+      const rating = await storage.createRating({
         routeId,
         userId,
         qualityRating,
         difficultyRating,
         safetyRating,
-        review: req.body.review || null,
+        review: req.body.review || "",
         wouldRecommend,
         createdAt: new Date().toISOString(),
-      };
-
-      const rating = await storage.createRating(ratingData);
+      });
       res.status(201).json(rating);
     } catch (error) {
       console.error("Error creating rating:", error);
