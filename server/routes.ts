@@ -31,7 +31,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.json({ answer });
     } catch (error) {
       console.error("Q&A error:", error);
-      return res.status(500).json({ message: "Failed to generate answer" });
+      
+      // Provide helpful message when AI service is unavailable
+      const helpfulMessage = `I'm currently unable to connect to the AI service to answer your question: "${question}"\n\nTo enable the AI-powered Q&A feature, please provide a valid OpenAI API key. This will allow me to give you expert climbing advice on techniques, training, safety, and app usage.\n\nIn the meantime, you can:\n• Check the Library tab for saved route analyses\n• Browse Routes to discover climbing locations\n• Use the Camera to analyze new climbing routes`;
+      
+      return res.json({ answer: helpfulMessage });
     }
   });
 
