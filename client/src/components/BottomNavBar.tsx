@@ -32,6 +32,12 @@ const BottomNavBar = ({ currentPath }: BottomNavBarProps) => {
           <span className="text-xs mt-1">Routes</span>
         </div>
       </Link>
+      <Link href="/qa">
+        <div className={`flex flex-col items-center justify-center w-16 ${currentPath === "/qa" ? "text-primary" : "text-gray-400 dark:text-gray-500"}`}>
+          <MessageCircle className="h-6 w-6" />
+          <span className="text-xs mt-1">Q&A</span>
+        </div>
+      </Link>
     </nav>
   );
 };
