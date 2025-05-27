@@ -1,4 +1,26 @@
-import { users, type User, type InsertUser, ClimbingRoute, InsertRoute, RouteRating, InsertRating, CommunityRoute, InsertCommunityRoute, climbingRoutes, routeRatings, communityRoutes } from "@shared/schema";
+import { 
+  users, 
+  climbingRoutes, 
+  routeRatings, 
+  communityRoutes,
+  climbingSessions,
+  userStats,
+  climbingGoals,
+  type User, 
+  type InsertUser, 
+  type ClimbingRoute, 
+  type InsertRoute, 
+  type RouteRating, 
+  type InsertRating, 
+  type CommunityRoute, 
+  type InsertCommunityRoute,
+  type ClimbingSession,
+  type InsertClimbingSession,
+  type UserStats,
+  type InsertUserStats,
+  type ClimbingGoal,
+  type InsertClimbingGoal,
+} from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
@@ -27,6 +49,17 @@ export interface IStorage {
   createCommunityRoute(route: InsertCommunityRoute): Promise<CommunityRoute>;
   getAllCommunityRoutes(): Promise<CommunityRoute[]>;
   getCommunityRouteById(id: number): Promise<CommunityRoute | undefined>;
+  
+  // Climbing history methods
+  createClimbingSession(session: InsertClimbingSession): Promise<ClimbingSession>;
+  getUserClimbingSessions(userId: number): Promise<ClimbingSession[]>;
+  getUserStats(userId: number): Promise<UserStats | undefined>;
+  updateUserStats(userId: number, stats: Partial<UserStats>): Promise<UserStats>;
+  
+  // Goal methods
+  createClimbingGoal(goal: InsertClimbingGoal): Promise<ClimbingGoal>;
+  getUserGoals(userId: number): Promise<ClimbingGoal[]>;
+  updateGoalProgress(goalId: number, progress: number): Promise<ClimbingGoal>;
 }
 
 export class MemStorage implements IStorage {
@@ -34,10 +67,15 @@ export class MemStorage implements IStorage {
   private routes: Map<number, ClimbingRoute>;
   private ratings: Map<number, RouteRating>;
   private communityRoutes: Map<number, CommunityRoute>;
+  private climbingSessions: Map<number, ClimbingSession>;
+  private userStatsMap: Map<number, UserStats>;
+  private climbingGoals: Map<number, ClimbingGoal>;
   private currentUserId: number;
   private currentRouteId: number;
   private currentRatingId: number;
   private currentCommunityRouteId: number;
+  private currentSessionId: number;
+  private currentGoalId: number;
 
   constructor() {
     this.users = new Map();

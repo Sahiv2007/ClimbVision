@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, jsonb, timestamp, real } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -143,3 +143,72 @@ export const insertCommunityRouteSchema = createInsertSchema(communityRoutes)
 
 export type InsertCommunityRoute = z.infer<typeof insertCommunityRouteSchema>;
 export type CommunityRoute = typeof communityRoutes.$inferSelect;
+
+// Climbing sessions to track user's climbing history
+export const climbingSessions = pgTable("climbing_sessions", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  routeId: integer("route_id"), // Reference to climbing route (optional for gym sessions)
+  routeName: text("route_name").notNull(), // Name of route climbed
+  difficulty: text("difficulty").notNull(), // Grade attempted/completed
+  routeType: text("route_type").notNull(), // Bouldering, Sport, Trad, etc.
+  completed: boolean("completed").notNull().default(false), // Did they complete the route?
+  attempts: integer("attempts").notNull().default(1), // Number of attempts
+  location: text("location"), // Gym name or outdoor location
+  notes: text("notes"), // Personal notes about the session
+  sessionDate: timestamp("session_date").notNull().defaultNow(),
+  duration: integer("duration"), // Session duration in minutes
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const insertClimbingSessionSchema = createInsertSchema(climbingSessions).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertClimbingSession = z.infer<typeof insertClimbingSessionSchema>;
+export type ClimbingSession = typeof climbingSessions.$inferSelect;
+
+// User climbing statistics and achievements
+export const userStats = pgTable("user_stats", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull().unique(),
+  totalSessions: integer("total_sessions").notNull().default(0),
+  totalRoutes: integer("total_routes").notNull().default(0),
+  highestGrade: text("highest_grade"), // Highest grade completed
+  favoriteRouteType: text("favorite_route_type"),
+  totalClimbingTime: integer("total_climbing_time").notNull().default(0), // In minutes
+  currentStreak: integer("current_streak").notNull().default(0), // Days of consecutive climbing
+  longestStreak: integer("longest_streak").notNull().default(0),
+  updatedAt: timestamp("updated_at").notNull().defaultNow(),
+});
+
+export const insertUserStatsSchema = createInsertSchema(userStats).omit({
+  id: true,
+  updatedAt: true,
+});
+
+export type InsertUserStats = z.infer<typeof insertUserStatsSchema>;
+export type UserStats = typeof userStats.$inferSelect;
+
+// Personal route goals and targets
+export const climbingGoals = pgTable("climbing_goals", {
+  id: serial("id").primaryKey(),
+  userId: integer("user_id").notNull(),
+  goalType: text("goal_type").notNull(), // "grade", "route_count", "consistency", etc.
+  targetGrade: text("target_grade"), // Target grade to achieve
+  targetCount: integer("target_count"), // Number of routes to complete
+  currentProgress: integer("current_progress").notNull().default(0),
+  deadline: timestamp("deadline"),
+  completed: boolean("completed").notNull().default(false),
+  description: text("description").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
+export const insertClimbingGoalSchema = createInsertSchema(climbingGoals).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type InsertClimbingGoal = z.infer<typeof insertClimbingGoalSchema>;
+export type ClimbingGoal = typeof climbingGoals.$inferSelect;
