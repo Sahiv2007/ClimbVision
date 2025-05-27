@@ -1,0 +1,65 @@
+You're exactly on the right track, and this analysis is 🔥. The empty body with `HTTP 200` and no `"🎯 NEW RATING ENDPOINT HIT!"` log **proves** the request is not reaching your new route handler.
+
+Here’s a structured plan to confirm and fix it:
+
+---
+
+### ✅ Step 1: Add Global Request Logging
+
+In your Express server (or whatever framework you're using), add a catch-all logger **before** any route definitions:
+
+```ts
+app.use((req, res, next) => {
+  console.log(`🌐 Incoming: ${req.method} ${req.originalUrl}`);
+  next();
+});
+```
+
+This will **show every request**, no matter what route it hits. It'll confirm if the frontend is calling the old route.
+
+---
+
+### ✅ Step 2: Check Route Registration Order
+
+Make sure your **new route is registered before any wildcard or catch-all routes** that might intercept the call:
+
+```ts
+app.post("/api/ratings/new", newRatingHandler); // ✅ Put this before:
+app.use("/api/routes/:id/ratings", oldRatingHandler); // 🧨 This can shadow the new one
+```
+
+If your old `/api/routes/:id/ratings` is above the new one, it might be matching all traffic like `/api/ratings/new` accidentally.
+
+---
+
+### ✅ Step 3: Triple-Check Frontend Call
+
+In your frontend code, add a temporary log:
+
+```js
+console.log("📡 Submitting to /api/ratings/new");
+fetch("/api/ratings/new", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ rating: 5, comment: "Awesome!" }),
+})
+.then(res => res.json())
+.then(data => console.log("✅ Response received:", data))
+.catch(err => console.error("❌ Error:", err));
+```
+
+This ensures you’re not calling the old route by accident (from an outdated component, cached frontend file, etc).
+
+---
+
+### ✅ Step 4: Restart and Clear Cache
+
+Sometimes Replit or your dev environment caches:
+
+* Restart the server manually
+* Hard-refresh the browser (`Ctrl + Shift + R`)
+* Rebuild the project if needed
+
+---
+
+Let me know what shows up in the global `🌐 Incoming:` log — that’ll tell us exactly what endpoint is being hit.

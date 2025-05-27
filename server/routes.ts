@@ -6,6 +6,14 @@ import { z } from "zod";
 import { insertRouteSchema, insertCommunityRouteSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Debug all POST requests
+  app.use((req, res, next) => {
+    if (req.method === 'POST') {
+      console.log(`🔍 POST request detected: ${req.url}`);
+    }
+    next();
+  });
+
   // API route to analyze a climbing route image
   app.post("/api/analyze", async (req, res) => {
     try {
