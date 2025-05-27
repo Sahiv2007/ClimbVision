@@ -313,9 +313,9 @@ export class DatabaseStorage implements IStorage {
         qualityRating: rating.qualityRating,
         difficultyRating: rating.difficultyRating,
         safetyRating: rating.safetyRating,
-        review: rating.review || null,
+        review: rating.review || "",
         wouldRecommend: rating.wouldRecommend,
-        createdAt: new Date().toISOString(),
+        createdAt: rating.createdAt,
       })
       .returning();
     return newRating;
