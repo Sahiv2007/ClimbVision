@@ -82,15 +82,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create a rating for a route
   app.post("/api/routes/:id/ratings", async (req, res) => {
     try {
+      console.log("STEP 1: Starting rating creation");
       const routeId = parseInt(req.params.id);
       const userId = req.user?.id || 1; // Default to user 1 for now
       
+      console.log("STEP 2: Checking existing rating");
       // Check if user already rated this route
       const existingRating = await storage.getUserRatingForRoute(routeId, userId);
       if (existingRating) {
         return res.status(400).json({ error: "You have already rated this route" });
       }
 
+      console.log("STEP 3: Validating fields", req.body);
       // Check if all required fields are provided
       const { qualityRating, difficultyRating, safetyRating, wouldRecommend } = req.body;
       
@@ -98,7 +101,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "Please fill in all required fields" });
       }
 
-      // Direct database insertion without validation
+      console.log("STEP 4: About to call storage.createRating");
+      // Direct storage insertion without validation
       const rating = await storage.createRating({
         routeId,
         userId,
@@ -109,6 +113,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         wouldRecommend,
         createdAt: new Date().toISOString(),
       });
+      console.log("STEP 5: Rating created successfully", rating);
       res.status(201).json(rating);
     } catch (error) {
       console.error("Error creating rating:", error);
