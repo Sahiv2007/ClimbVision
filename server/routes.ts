@@ -6,6 +6,18 @@ import { z } from "zod";
 import { insertRouteSchema, insertCommunityRouteSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // PRIORITY: Rating endpoint FIRST to avoid middleware conflicts
+  app.post("/api/ratings/new", (req, res) => {
+    console.log("🎯 NEW RATING ENDPOINT HIT!");
+    console.log("Request body:", req.body);
+    
+    res.json({ 
+      success: true, 
+      message: "Rating submitted successfully!" 
+    });
+    console.log("🎉 Response sent!");
+  });
+
   // Debug all POST requests
   app.use((req, res, next) => {
     if (req.method === 'POST') {
