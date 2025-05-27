@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { Home, Camera, Image, MapPin, Settings } from "lucide-react";
+import { Home, Camera, Image, MapPin, MessageCircle } from "lucide-react";
 
 interface BottomNavBarProps {
   currentPath: string;

@@ -5,6 +5,45 @@ import { AnalysisResponse, ClimbingHold } from "@shared/schema";
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
 
 // Analyze climbing route image using OpenAI Vision API
+export async function generateClimbingAnswer(question: string): Promise<string> {
+  try {
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o", // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+      messages: [
+        {
+          role: "system",
+          content: `You are an expert climbing coach and instructor with years of experience in both indoor and outdoor climbing. You help climbers of all levels with technique, training, safety, gear recommendations, and general climbing advice.
+
+Your expertise includes:
+- Rock climbing techniques (sport, trad, bouldering)
+- Training methods and workout planning
+- Safety protocols and risk management
+- Gear selection and maintenance
+- Route reading and beta analysis
+- Mental preparation and fear management
+- Injury prevention and recovery
+- Climbing grades and progression
+
+Always provide helpful, accurate, and safety-conscious advice. Be encouraging and supportive while emphasizing proper technique and safety. If a question involves potentially dangerous activities, always stress the importance of proper training, supervision, and safety measures.
+
+Keep responses conversational but informative, and tailor your advice to be practical and actionable.`
+        },
+        {
+          role: "user",
+          content: question
+        }
+      ],
+      max_tokens: 500,
+      temperature: 0.7,
+    });
+
+    return response.choices[0].message.content || "I'm sorry, I couldn't generate a response. Please try asking your question again.";
+  } catch (error) {
+    console.error("OpenAI API error:", error);
+    throw new Error("Failed to generate answer");
+  }
+}
+
 export async function analyzeClimbingRoute(imageBase64: string): Promise<AnalysisResponse> {
   try {
     // Remove data URL prefix if present

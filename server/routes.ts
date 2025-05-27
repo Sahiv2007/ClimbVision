@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { analyzeClimbingRoute } from "./openai";
+import { analyzeClimbingRoute, generateClimbingAnswer } from "./openai";
 import { z } from "zod";
 import { insertRouteSchema, insertCommunityRouteSchema } from "@shared/schema";
 
@@ -16,6 +16,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       message: "Rating submitted successfully!" 
     });
     console.log("🎉 Response sent!");
+  });
+
+  // Q&A endpoint using OpenAI
+  app.post("/api/qa/ask", async (req, res) => {
+    try {
+      const { question } = req.body;
+      
+      if (!question) {
+        return res.status(400).json({ message: "Question is required" });
+      }
+
+      const answer = await generateClimbingAnswer(question);
+      return res.json({ answer });
+    } catch (error) {
+      console.error("Q&A error:", error);
+      return res.status(500).json({ message: "Failed to generate answer" });
+    }
   });
 
   // Debug all POST requests

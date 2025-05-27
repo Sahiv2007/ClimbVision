@@ -6,6 +6,7 @@ import RouteDetail from "@/pages/RouteDetail";
 import Settings from "@/pages/Settings";
 import UserProfile from "@/pages/UserProfile";
 import Home from "@/pages/Home";
+import QA from "@/pages/QA";
 import NotFound from "@/pages/not-found";
 import Header from "@/components/Header";
 import BottomNavBar from "@/components/BottomNavBar";
@@ -26,6 +27,7 @@ function App() {
             <Route path="/library" component={Library} />
             <Route path="/routes" component={Routes} />
             <Route path="/route-detail" component={RouteDetail} />
+            <Route path="/qa" component={QA} />
             <Route path="/settings" component={Settings} />
             <Route path="/profile" component={UserProfile} />
             <Route component={NotFound} />
