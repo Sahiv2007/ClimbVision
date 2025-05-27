@@ -132,9 +132,16 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
         throw new Error("Failed to create rating");
       }
       
-      const result = await response.json();
-      console.log("✅ Frontend: Success result", result);
-      return result;
+      try {
+        const result = await response.json();
+        console.log("✅ Frontend: Success result", result);
+        return result;
+      } catch (jsonError) {
+        console.error("❌ JSON parsing failed:", jsonError);
+        const responseText = await response.text();
+        console.error("Raw response:", responseText);
+        throw new Error("Invalid JSON response");
+      }
     },
     onSuccess: (data) => {
       console.log("🎉 Frontend: onSuccess called", data);
