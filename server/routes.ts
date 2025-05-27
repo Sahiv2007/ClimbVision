@@ -91,16 +91,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "You have already rated this route" });
       }
 
-      // Validate the request body without createdAt
-      const validatedData = insertRatingSchema.parse({
+      // Create rating data with all required fields
+      const ratingData = {
         ...req.body,
         routeId,
         userId,
-      });
-      
-      // Add createdAt for storage
-      const ratingData = {
-        ...validatedData,
         createdAt: new Date().toISOString(),
       };
 
