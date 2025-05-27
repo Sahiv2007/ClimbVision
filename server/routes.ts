@@ -91,11 +91,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "You have already rated this route" });
       }
 
+      // Check if all required fields are provided
+      const { qualityRating, difficultyRating, safetyRating, wouldRecommend } = req.body;
+      
+      if (!qualityRating || !difficultyRating || !safetyRating || wouldRecommend === undefined) {
+        return res.status(400).json({ error: "Please fill in all required fields" });
+      }
+
       // Create rating data with all required fields
       const ratingData = {
-        ...req.body,
         routeId,
         userId,
+        qualityRating,
+        difficultyRating,
+        safetyRating,
+        review: req.body.review || null,
+        wouldRecommend,
         createdAt: new Date().toISOString(),
       };
 

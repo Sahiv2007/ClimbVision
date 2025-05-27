@@ -156,7 +156,11 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
     e.preventDefault();
     
     if (qualityRating === 0 || difficultyRating === 0 || safetyRating === 0) {
-      alert("Please provide all ratings");
+      toast({
+        title: "Please Complete All Fields",
+        description: "Please rate quality, difficulty accuracy, and safety before submitting.",
+        variant: "destructive",
+      });
       return;
     }
 
