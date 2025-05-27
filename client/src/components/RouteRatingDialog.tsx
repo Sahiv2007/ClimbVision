@@ -113,6 +113,7 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
   // Create rating mutation using new endpoint
   const createRatingMutation = useMutation({
     mutationFn: async (data: any) => {
+      console.log("🚀 Frontend: Starting rating submission", data);
       const response = await fetch("/api/ratings/new", {
         method: "POST",
         headers: {
@@ -124,13 +125,19 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
         }),
       });
       
+      console.log("📡 Frontend: Response received", response.status, response.ok);
+      
       if (!response.ok) {
+        console.error("❌ Frontend: Request failed");
         throw new Error("Failed to create rating");
       }
       
-      return response.json();
+      const result = await response.json();
+      console.log("✅ Frontend: Success result", result);
+      return result;
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      console.log("🎉 Frontend: onSuccess called", data);
       queryClient.invalidateQueries({ queryKey: ["/api/routes", routeId, "ratings"] });
       // Show success notification
       toast({
