@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { analyzeClimbingRoute, generateClimbingAnswer } from "./openai";
 import { z } from "zod";
-import { insertRouteSchema, insertCommunityRouteSchema } from "@shared/schema";
+import { insertRouteSchema, insertCommunityRouteSchema, insertClimbingSessionSchema, insertClimbingGoalSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // PRIORITY: Rating endpoint FIRST to avoid middleware conflicts
@@ -36,6 +36,74 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const helpfulMessage = `I'm currently unable to connect to the AI service to answer your question: "${question}"\n\nTo enable the AI-powered Q&A feature, please provide a valid OpenAI API key. This will allow me to give you expert climbing advice on techniques, training, safety, and app usage.\n\nIn the meantime, you can:\n• Check the Library tab for saved route analyses\n• Browse Routes to discover climbing locations\n• Use the Camera to analyze new climbing routes`;
       
       return res.json({ answer: helpfulMessage });
+    }
+  });
+
+  // Climbing history endpoints
+  app.post("/api/sessions", async (req, res) => {
+    try {
+      const validatedData = insertClimbingSessionSchema.parse(req.body);
+      const session = await storage.createClimbingSession(validatedData);
+      res.json(session);
+    } catch (error: any) {
+      console.error("Create session error:", error);
+      res.status(400).json({ error: error.message || "Failed to create session" });
+    }
+  });
+
+  app.get("/api/sessions/:userId", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.userId);
+      const sessions = await storage.getUserClimbingSessions(userId);
+      res.json(sessions);
+    } catch (error: any) {
+      console.error("Get sessions error:", error);
+      res.status(500).json({ error: "Failed to retrieve sessions" });
+    }
+  });
+
+  app.get("/api/stats/:userId", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.userId);
+      const stats = await storage.getUserStats(userId);
+      res.json(stats || null);
+    } catch (error: any) {
+      console.error("Get stats error:", error);
+      res.status(500).json({ error: "Failed to retrieve stats" });
+    }
+  });
+
+  app.post("/api/goals", async (req, res) => {
+    try {
+      const validatedData = insertClimbingGoalSchema.parse(req.body);
+      const goal = await storage.createClimbingGoal(validatedData);
+      res.json(goal);
+    } catch (error: any) {
+      console.error("Create goal error:", error);
+      res.status(400).json({ error: error.message || "Failed to create goal" });
+    }
+  });
+
+  app.get("/api/goals/:userId", async (req, res) => {
+    try {
+      const userId = parseInt(req.params.userId);
+      const goals = await storage.getUserGoals(userId);
+      res.json(goals);
+    } catch (error: any) {
+      console.error("Get goals error:", error);
+      res.status(500).json({ error: "Failed to retrieve goals" });
+    }
+  });
+
+  app.patch("/api/goals/:goalId/progress", async (req, res) => {
+    try {
+      const goalId = parseInt(req.params.goalId);
+      const { progress } = req.body;
+      const updatedGoal = await storage.updateGoalProgress(goalId, progress);
+      res.json(updatedGoal);
+    } catch (error: any) {
+      console.error("Update goal progress error:", error);
+      res.status(400).json({ error: error.message || "Failed to update goal progress" });
     }
   });
 

@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { 
   Card, 
   CardContent, 
@@ -10,8 +12,12 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Save, User, MapPin, Compass, Building } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
+import { Save, User, MapPin, Compass, Building, TrendingUp, Target, Calendar, Clock, Award, Mountain } from "lucide-react";
 import { useLocation } from "wouter";
+import type { ClimbingSession, UserStats, ClimbingGoal } from "@shared/schema";
 
 interface UserProfileData {
   name: string;
@@ -50,8 +56,75 @@ const UserProfile = () => {
   
   // Track if any changes were made
   const [hasChanges, setHasChanges] = useState(false);
+  const [newSession, setNewSession] = useState({
+    routeName: "",
+    difficulty: "",
+    routeType: "Boulder",
+    location: "",
+    completed: true,
+    attempts: 1,
+    notes: "",
+    duration: 60
+  });
+  const [newGoal, setNewGoal] = useState({
+    description: "",
+    goalType: "Grade",
+    targetGrade: "",
+    targetCount: 0,
+    deadline: ""
+  });
+
   const { toast } = useToast();
   const [, setLocation] = useLocation();
+  const queryClient = useQueryClient();
+
+  // Queries for climbing history data (using userId 1 for demo)
+  const { data: sessions = [] } = useQuery<ClimbingSession[]>({
+    queryKey: ["/api/sessions", 1],
+  });
+
+  const { data: stats } = useQuery<UserStats | null>({
+    queryKey: ["/api/stats", 1],
+  });
+
+  const { data: goals = [] } = useQuery<ClimbingGoal[]>({
+    queryKey: ["/api/goals", 1],
+  });
+
+  // Mutations
+  const createSessionMutation = useMutation({
+    mutationFn: (sessionData: any) => apiRequest("/api/sessions", "POST", sessionData),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/sessions", 1] });
+      queryClient.invalidateQueries({ queryKey: ["/api/stats", 1] });
+      toast({ title: "Session Added", description: "Your climbing session has been recorded!" });
+      setNewSession({
+        routeName: "",
+        difficulty: "",
+        routeType: "Boulder",
+        location: "",
+        completed: true,
+        attempts: 1,
+        notes: "",
+        duration: 60
+      });
+    },
+  });
+
+  const createGoalMutation = useMutation({
+    mutationFn: (goalData: any) => apiRequest("/api/goals", "POST", goalData),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/goals", 1] });
+      toast({ title: "Goal Created", description: "Your climbing goal has been set!" });
+      setNewGoal({
+        description: "",
+        goalType: "Grade",
+        targetGrade: "",
+        targetCount: 0,
+        deadline: ""
+      });
+    },
+  });
   
   const saveProfile = () => {
     try {
@@ -78,8 +151,37 @@ const UserProfile = () => {
     setHasChanges(true);
   };
   
+  const handleAddSession = () => {
+    createSessionMutation.mutate({
+      userId: 1, // Demo user ID
+      ...newSession,
+      sessionDate: new Date()
+    });
+  };
+
+  const handleAddGoal = () => {
+    createGoalMutation.mutate({
+      userId: 1, // Demo user ID
+      ...newGoal,
+      completed: false,
+      currentProgress: 0,
+      deadline: newGoal.deadline ? new Date(newGoal.deadline) : null
+    });
+  };
+
+  const formatDate = (date: string | Date) => {
+    return new Date(date).toLocaleDateString();
+  };
+
+  const formatDuration = (minutes: number | null) => {
+    if (!minutes) return "N/A";
+    const hours = Math.floor(minutes / 60);
+    const mins = minutes % 60;
+    return hours > 0 ? `${hours}h ${mins}m` : `${mins}m`;
+  };
+
   return (
-    <div className="main-content p-4 pb-20 space-y-4">
+    <div className="main-content p-4 pb-20">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold">My Profile</h2>
         {hasChanges && (
@@ -88,6 +190,16 @@ const UserProfile = () => {
           </Button>
         )}
       </div>
+
+      <Tabs defaultValue="profile" className="space-y-4">
+        <TabsList className="grid w-full grid-cols-4">
+          <TabsTrigger value="profile">Profile</TabsTrigger>
+          <TabsTrigger value="history">History</TabsTrigger>
+          <TabsTrigger value="stats">Statistics</TabsTrigger>
+          <TabsTrigger value="goals">Goals</TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="profile" className="space-y-4">
 
       <Card>
         <CardHeader>
@@ -272,6 +384,361 @@ const UserProfile = () => {
           </div>
         </CardContent>
       </Card>
+        </TabsContent>
+
+        <TabsContent value="history" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Calendar className="h-5 w-5" />
+                Add Climbing Session
+              </CardTitle>
+              <CardDescription>
+                Record your climbing sessions to track progress
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="routeName">Route Name</Label>
+                  <Input
+                    id="routeName"
+                    value={newSession.routeName}
+                    onChange={(e) => setNewSession(prev => ({ ...prev, routeName: e.target.value }))}
+                    placeholder="Devil's Lake V3"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="difficulty">Difficulty</Label>
+                  <Input
+                    id="difficulty"
+                    value={newSession.difficulty}
+                    onChange={(e) => setNewSession(prev => ({ ...prev, difficulty: e.target.value }))}
+                    placeholder="V3, 5.10a"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="routeType">Route Type</Label>
+                  <select
+                    id="routeType"
+                    value={newSession.routeType}
+                    onChange={(e) => setNewSession(prev => ({ ...prev, routeType: e.target.value }))}
+                    className="w-full p-2 rounded-md border"
+                  >
+                    <option value="Boulder">Boulder</option>
+                    <option value="Top Rope">Top Rope</option>
+                    <option value="Lead">Lead</option>
+                    <option value="Trad">Trad</option>
+                  </select>
+                </div>
+                <div>
+                  <Label htmlFor="location">Location</Label>
+                  <Input
+                    id="location"
+                    value={newSession.location}
+                    onChange={(e) => setNewSession(prev => ({ ...prev, location: e.target.value }))}
+                    placeholder="Adventure Rock Milwaukee"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-4">
+                <div>
+                  <Label htmlFor="attempts">Attempts</Label>
+                  <Input
+                    id="attempts"
+                    type="number"
+                    value={newSession.attempts}
+                    onChange={(e) => setNewSession(prev => ({ ...prev, attempts: parseInt(e.target.value) || 1 }))}
+                    min="1"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="duration">Duration (minutes)</Label>
+                  <Input
+                    id="duration"
+                    type="number"
+                    value={newSession.duration}
+                    onChange={(e) => setNewSession(prev => ({ ...prev, duration: parseInt(e.target.value) || 60 }))}
+                    min="1"
+                  />
+                </div>
+                <div className="flex items-center space-x-2 pt-6">
+                  <input
+                    type="checkbox"
+                    id="completed"
+                    checked={newSession.completed}
+                    onChange={(e) => setNewSession(prev => ({ ...prev, completed: e.target.checked }))}
+                  />
+                  <Label htmlFor="completed">Completed</Label>
+                </div>
+              </div>
+              <div>
+                <Label htmlFor="notes">Notes</Label>
+                <Input
+                  id="notes"
+                  value={newSession.notes}
+                  onChange={(e) => setNewSession(prev => ({ ...prev, notes: e.target.value }))}
+                  placeholder="Great holds, challenging crux..."
+                />
+              </div>
+              <Button 
+                onClick={handleAddSession}
+                disabled={createSessionMutation.isPending || !newSession.routeName}
+                className="w-full"
+              >
+                {createSessionMutation.isPending ? "Adding..." : "Add Session"}
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Recent Sessions</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {sessions.length === 0 ? (
+                <p className="text-muted-foreground text-center py-8">
+                  No climbing sessions recorded yet. Add your first session above!
+                </p>
+              ) : (
+                <div className="space-y-3">
+                  {sessions.slice(0, 10).map((session) => (
+                    <div key={session.id} className="border rounded-lg p-4">
+                      <div className="flex justify-between items-start">
+                        <div>
+                          <h4 className="font-semibold">{session.routeName}</h4>
+                          <p className="text-sm text-muted-foreground">
+                            {session.difficulty} • {session.routeType}
+                          </p>
+                          {session.location && (
+                            <p className="text-sm text-muted-foreground">{session.location}</p>
+                          )}
+                        </div>
+                        <Badge variant={session.completed ? "default" : "secondary"}>
+                          {session.completed ? "Completed" : "Attempted"}
+                        </Badge>
+                      </div>
+                      <div className="mt-2 text-sm text-muted-foreground">
+                        {formatDate(session.sessionDate)} • {session.attempts} attempts • {formatDuration(session.duration)}
+                      </div>
+                      {session.notes && (
+                        <p className="mt-2 text-sm">{session.notes}</p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="stats" className="space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <TrendingUp className="h-5 w-5" />
+                  Total Sessions
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-bold">{stats?.totalSessions || 0}</div>
+                <p className="text-muted-foreground">Climbing sessions completed</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Mountain className="h-5 w-5" />
+                  Routes Climbed
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-bold">{stats?.totalRoutes || 0}</div>
+                <p className="text-muted-foreground">Successful route completions</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Clock className="h-5 w-5" />
+                  Total Time
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-bold">{formatDuration(stats?.totalClimbingTime || 0)}</div>
+                <p className="text-muted-foreground">Time spent climbing</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Award className="h-5 w-5" />
+                  Highest Grade
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-3xl font-bold">{stats?.highestGrade || "N/A"}</div>
+                <p className="text-muted-foreground">Personal best difficulty</p>
+              </CardContent>
+            </Card>
+          </div>
+
+          {stats?.favoriteRouteType && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Climbing Preferences</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-2">
+                  <div className="flex justify-between">
+                    <span>Favorite Route Type:</span>
+                    <Badge>{stats.favoriteRouteType}</Badge>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Current Streak:</span>
+                    <span>{stats.currentStreak} sessions</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Longest Streak:</span>
+                    <span>{stats.longestStreak} sessions</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+        </TabsContent>
+
+        <TabsContent value="goals" className="space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Target className="h-5 w-5" />
+                Set New Goal
+              </CardTitle>
+              <CardDescription>
+                Create climbing goals to track your progress
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="goalDescription">Goal Description</Label>
+                <Input
+                  id="goalDescription"
+                  value={newGoal.description}
+                  onChange={(e) => setNewGoal(prev => ({ ...prev, description: e.target.value }))}
+                  placeholder="Complete my first V4 boulder problem"
+                />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label htmlFor="goalType">Goal Type</Label>
+                  <select
+                    id="goalType"
+                    value={newGoal.goalType}
+                    onChange={(e) => setNewGoal(prev => ({ ...prev, goalType: e.target.value }))}
+                    className="w-full p-2 rounded-md border"
+                  >
+                    <option value="Grade">Grade Progression</option>
+                    <option value="Volume">Volume Goal</option>
+                    <option value="Technique">Technique Focus</option>
+                    <option value="Competition">Competition</option>
+                  </select>
+                </div>
+                <div>
+                  <Label htmlFor="deadline">Deadline (optional)</Label>
+                  <Input
+                    id="deadline"
+                    type="date"
+                    value={newGoal.deadline}
+                    onChange={(e) => setNewGoal(prev => ({ ...prev, deadline: e.target.value }))}
+                  />
+                </div>
+              </div>
+              {newGoal.goalType === "Grade" && (
+                <div>
+                  <Label htmlFor="targetGrade">Target Grade</Label>
+                  <Input
+                    id="targetGrade"
+                    value={newGoal.targetGrade}
+                    onChange={(e) => setNewGoal(prev => ({ ...prev, targetGrade: e.target.value }))}
+                    placeholder="V4, 5.11a"
+                  />
+                </div>
+              )}
+              {newGoal.goalType === "Volume" && (
+                <div>
+                  <Label htmlFor="targetCount">Target Count</Label>
+                  <Input
+                    id="targetCount"
+                    type="number"
+                    value={newGoal.targetCount}
+                    onChange={(e) => setNewGoal(prev => ({ ...prev, targetCount: parseInt(e.target.value) || 0 }))}
+                    placeholder="50 routes"
+                    min="1"
+                  />
+                </div>
+              )}
+              <Button 
+                onClick={handleAddGoal}
+                disabled={createGoalMutation.isPending || !newGoal.description}
+                className="w-full"
+              >
+                {createGoalMutation.isPending ? "Creating..." : "Create Goal"}
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle>Active Goals</CardTitle>
+            </CardHeader>
+            <CardContent>
+              {goals.length === 0 ? (
+                <p className="text-muted-foreground text-center py-8">
+                  No goals set yet. Create your first climbing goal above!
+                </p>
+              ) : (
+                <div className="space-y-4">
+                  {goals.map((goal) => (
+                    <div key={goal.id} className="border rounded-lg p-4">
+                      <div className="flex justify-between items-start">
+                        <div className="flex-1">
+                          <h4 className="font-semibold">{goal.description}</h4>
+                          <p className="text-sm text-muted-foreground">
+                            {goal.goalType} Goal
+                            {goal.deadline && ` • Due ${formatDate(goal.deadline)}`}
+                          </p>
+                          {goal.targetCount && (
+                            <div className="mt-2">
+                              <div className="flex justify-between text-sm mb-1">
+                                <span>Progress</span>
+                                <span>{goal.currentProgress} / {goal.targetCount}</span>
+                              </div>
+                              <Progress 
+                                value={(goal.currentProgress / goal.targetCount) * 100} 
+                                className="h-2"
+                              />
+                            </div>
+                          )}
+                        </div>
+                        <Badge variant={goal.completed ? "default" : "secondary"}>
+                          {goal.completed ? "Completed" : "In Progress"}
+                        </Badge>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
       
       {hasChanges && (
         <div className="fixed bottom-20 left-0 right-0 flex justify-center p-4 bg-background/80 backdrop-blur-sm z-10">

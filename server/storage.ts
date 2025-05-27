@@ -209,6 +209,103 @@ export class MemStorage implements IStorage {
     return this.communityRoutes.get(id);
   }
 
+  // Climbing history methods
+  async createClimbingSession(sessionData: InsertClimbingSession): Promise<ClimbingSession> {
+    const id = this.currentSessionId++;
+    const session: ClimbingSession = { 
+      ...sessionData, 
+      id,
+      createdAt: new Date(),
+      sessionDate: sessionData.sessionDate || new Date()
+    };
+    this.climbingSessions.set(id, session);
+    
+    // Update user stats when a session is created
+    await this.updateStatsFromSession(session);
+    
+    return session;
+  }
+
+  async getUserClimbingSessions(userId: number): Promise<ClimbingSession[]> {
+    return Array.from(this.climbingSessions.values())
+      .filter(session => session.userId === userId)
+      .sort((a, b) => new Date(b.sessionDate).getTime() - new Date(a.sessionDate).getTime());
+  }
+
+  async getUserStats(userId: number): Promise<UserStats | undefined> {
+    return this.userStatsMap.get(userId);
+  }
+
+  async updateUserStats(userId: number, stats: Partial<UserStats>): Promise<UserStats> {
+    const existingStats = this.userStatsMap.get(userId);
+    const updatedStats: UserStats = {
+      id: existingStats?.id || userId,
+      userId,
+      totalSessions: stats.totalSessions ?? existingStats?.totalSessions ?? 0,
+      totalRoutes: stats.totalRoutes ?? existingStats?.totalRoutes ?? 0,
+      highestGrade: stats.highestGrade ?? existingStats?.highestGrade ?? null,
+      favoriteRouteType: stats.favoriteRouteType ?? existingStats?.favoriteRouteType ?? null,
+      totalClimbingTime: stats.totalClimbingTime ?? existingStats?.totalClimbingTime ?? 0,
+      currentStreak: stats.currentStreak ?? existingStats?.currentStreak ?? 0,
+      longestStreak: stats.longestStreak ?? existingStats?.longestStreak ?? 0,
+      updatedAt: new Date()
+    };
+    
+    this.userStatsMap.set(userId, updatedStats);
+    return updatedStats;
+  }
+
+  async createClimbingGoal(goalData: InsertClimbingGoal): Promise<ClimbingGoal> {
+    const id = this.currentGoalId++;
+    const goal: ClimbingGoal = { 
+      ...goalData, 
+      id,
+      createdAt: new Date()
+    };
+    this.climbingGoals.set(id, goal);
+    return goal;
+  }
+
+  async getUserGoals(userId: number): Promise<ClimbingGoal[]> {
+    return Array.from(this.climbingGoals.values())
+      .filter(goal => goal.userId === userId)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  async updateGoalProgress(goalId: number, progress: number): Promise<ClimbingGoal> {
+    const goal = this.climbingGoals.get(goalId);
+    if (!goal) {
+      throw new Error("Goal not found");
+    }
+    
+    const updatedGoal: ClimbingGoal = {
+      ...goal,
+      currentProgress: progress,
+      completed: goal.targetCount ? progress >= goal.targetCount : false
+    };
+    
+    this.climbingGoals.set(goalId, updatedGoal);
+    return updatedGoal;
+  }
+
+  private async updateStatsFromSession(session: ClimbingSession): Promise<void> {
+    const currentStats = this.userStatsMap.get(session.userId);
+    
+    await this.updateUserStats(session.userId, {
+      totalSessions: (currentStats?.totalSessions || 0) + 1,
+      totalRoutes: session.completed ? (currentStats?.totalRoutes || 0) + 1 : currentStats?.totalRoutes,
+      totalClimbingTime: (currentStats?.totalClimbingTime || 0) + (session.duration || 0),
+      favoriteRouteType: session.routeType,
+      highestGrade: this.isHigherGrade(session.difficulty, currentStats?.highestGrade) ? session.difficulty : currentStats?.highestGrade
+    });
+  }
+
+  private isHigherGrade(newGrade: string, currentGrade: string | null): boolean {
+    if (!currentGrade) return true;
+    // Simple grade comparison - could be enhanced with proper grade conversion
+    return newGrade > currentGrade;
+  }
+
   private initSampleRoutes(): void {
     const sampleRoutes: Omit<ClimbingRoute, 'id'>[] = [
       {
