@@ -29,7 +29,7 @@ export default function QA() {
 
   const askQuestionMutation = useMutation({
     mutationFn: async (userQuestion: string) => {
-      return await apiRequest("/api/qa/ask", "POST", { question: userQuestion });
+      return await apiRequest("POST", "/api/qa/ask", { question: userQuestion });
     },
     onSuccess: (data: any) => {
       // Add AI response to messages
