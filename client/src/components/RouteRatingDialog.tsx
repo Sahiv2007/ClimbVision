@@ -166,8 +166,15 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
         </DialogHeader>
 
         <div className="space-y-6">
+          {/* Loading State */}
+          {isLoading && (
+            <div className="text-center py-4">
+              <p className="text-gray-500">Loading community ratings...</p>
+            </div>
+          )}
+
           {/* Current Ratings Summary */}
-          {ratingData && ratingData.averages.totalRatings > 0 && (
+          {ratingData && ratingData.averages && ratingData.averages.totalRatings > 0 && (
             <div className="bg-gray-50 p-4 rounded-lg">
               <h3 className="font-semibold mb-3 flex items-center gap-2">
                 <Users className="w-4 h-4" />
@@ -259,7 +266,7 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
           </form>
 
           {/* Recent Reviews */}
-          {ratingData && ratingData.ratings.length > 0 && (
+          {ratingData && ratingData.ratings && ratingData.ratings.length > 0 && (
             <div>
               <h3 className="font-semibold mb-3">Recent Reviews</h3>
               <div className="space-y-3 max-h-60 overflow-y-auto">
