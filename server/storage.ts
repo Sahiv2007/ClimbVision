@@ -1,4 +1,6 @@
-import { users, type User, type InsertUser, ClimbingRoute, InsertRoute, RouteRating, InsertRating, CommunityRoute, InsertCommunityRoute } from "@shared/schema";
+import { users, type User, type InsertUser, ClimbingRoute, InsertRoute, RouteRating, InsertRating, CommunityRoute, InsertCommunityRoute, climbingRoutes, routeRatings, communityRoutes } from "@shared/schema";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
 // modify the interface with any CRUD methods
 // you might need
@@ -256,4 +258,114 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// DatabaseStorage implementation
+export class DatabaseStorage implements IStorage {
+  async getUser(id: number): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(insertUser)
+      .returning();
+    return user;
+  }
+
+  async createRoute(insertRoute: InsertRoute): Promise<ClimbingRoute> {
+    const [route] = await db
+      .insert(climbingRoutes)
+      .values(insertRoute)
+      .returning();
+    return route;
+  }
+
+  async getRouteById(id: number): Promise<ClimbingRoute | undefined> {
+    const [route] = await db.select().from(climbingRoutes).where(eq(climbingRoutes.id, id));
+    return route || undefined;
+  }
+
+  async getAllRoutes(): Promise<ClimbingRoute[]> {
+    return await db.select().from(climbingRoutes).orderBy(desc(climbingRoutes.id));
+  }
+
+  async getPopularRoutes(): Promise<ClimbingRoute[]> {
+    return await db.select().from(climbingRoutes).orderBy(desc(climbingRoutes.id));
+  }
+
+  async deleteRoute(id: number): Promise<boolean> {
+    const result = await db.delete(climbingRoutes).where(eq(climbingRoutes.id, id));
+    return result.rowCount > 0;
+  }
+
+  async createRating(rating: any): Promise<RouteRating> {
+    const [newRating] = await db
+      .insert(routeRatings)
+      .values({
+        routeId: rating.routeId,
+        userId: rating.userId,
+        qualityRating: rating.qualityRating,
+        difficultyRating: rating.difficultyRating,
+        safetyRating: rating.safetyRating,
+        review: rating.review || null,
+        wouldRecommend: rating.wouldRecommend,
+        createdAt: new Date().toISOString(),
+      })
+      .returning();
+    return newRating;
+  }
+
+  async getRatingsForRoute(routeId: number): Promise<RouteRating[]> {
+    return await db.select().from(routeRatings).where(eq(routeRatings.routeId, routeId));
+  }
+
+  async getUserRatingForRoute(routeId: number, userId: number): Promise<RouteRating | undefined> {
+    const [rating] = await db.select().from(routeRatings)
+      .where(eq(routeRatings.routeId, routeId))
+      .where(eq(routeRatings.userId, userId));
+    return rating || undefined;
+  }
+
+  async getAverageRatingForRoute(routeId: number): Promise<{ averageQuality: number; averageDifficulty: number; averageSafety: number; totalRatings: number }> {
+    const ratings = await this.getRatingsForRoute(routeId);
+    if (ratings.length === 0) {
+      return { averageQuality: 0, averageDifficulty: 0, averageSafety: 0, totalRatings: 0 };
+    }
+
+    const totalQuality = ratings.reduce((sum, r) => sum + r.qualityRating, 0);
+    const totalDifficulty = ratings.reduce((sum, r) => sum + r.difficultyRating, 0);
+    const totalSafety = ratings.reduce((sum, r) => sum + r.safetyRating, 0);
+
+    return {
+      averageQuality: totalQuality / ratings.length,
+      averageDifficulty: totalDifficulty / ratings.length,
+      averageSafety: totalSafety / ratings.length,
+      totalRatings: ratings.length,
+    };
+  }
+
+  async createCommunityRoute(insertRoute: InsertCommunityRoute): Promise<CommunityRoute> {
+    const [route] = await db
+      .insert(communityRoutes)
+      .values(insertRoute)
+      .returning();
+    return route;
+  }
+
+  async getAllCommunityRoutes(): Promise<CommunityRoute[]> {
+    return await db.select().from(communityRoutes).orderBy(desc(communityRoutes.id));
+  }
+
+  async getCommunityRouteById(id: number): Promise<CommunityRoute | undefined> {
+    const [route] = await db.select().from(communityRoutes).where(eq(communityRoutes.id, id));
+    return route || undefined;
+  }
+}
+
+export const storage = new DatabaseStorage();
