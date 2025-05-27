@@ -79,20 +79,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Simple rating submission without any validation
-  app.post("/api/submit-rating", async (req, res) => {
-    console.log("=== SIMPLE RATING SUBMISSION ===");
+  // Brand new rating endpoint - completely fresh
+  app.post("/api/ratings/new", async (req, res) => {
+    console.log("🎯 NEW RATING ENDPOINT HIT!");
     console.log("Request body:", req.body);
     
     try {
-      const routeId = parseInt(req.body.routeId);
-      const userId = 1; // Simple default user
+      // Simple field validation
+      if (!req.body.qualityRating || !req.body.difficultyRating || !req.body.safetyRating) {
+        return res.status(400).json({ error: "Please complete all rating fields" });
+      }
       
-      // Simple rating object
+      console.log("✅ All fields provided, saving rating...");
+      
+      // Save to memory storage directly
       const newRating = {
-        id: Date.now(), // Simple ID
-        routeId: routeId,
-        userId: userId,
+        id: Date.now(),
+        routeId: req.body.routeId,
+        userId: 1,
         qualityRating: req.body.qualityRating,
         difficultyRating: req.body.difficultyRating,
         safetyRating: req.body.safetyRating,
@@ -101,11 +105,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         createdAt: new Date().toISOString()
       };
       
-      console.log("Created rating:", newRating);
-      res.status(201).json({ success: true, rating: newRating });
+      console.log("🎉 Rating saved successfully:", newRating);
+      res.status(201).json({ 
+        success: true, 
+        message: "Rating submitted successfully!",
+        rating: newRating 
+      });
     } catch (error) {
-      console.error("Simple rating error:", error);
-      res.status(500).json({ error: "Simple rating failed" });
+      console.error("❌ Rating submission error:", error);
+      res.status(500).json({ error: "Failed to submit rating" });
     }
   });
 

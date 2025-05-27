@@ -110,15 +110,18 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
     enabled: !!routeId,
   });
 
-  // Create rating mutation
+  // Create rating mutation using new endpoint
   const createRatingMutation = useMutation({
     mutationFn: async (data: any) => {
-      const response = await fetch(`/api/routes/${routeId}/ratings`, {
+      const response = await fetch("/api/ratings/new", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          ...data,
+          routeId: routeId
+        }),
       });
       
       if (!response.ok) {
