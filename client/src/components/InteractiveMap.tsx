@@ -214,36 +214,46 @@ const InteractiveMap = ({
         description: "Small bouldering area closer to Milwaukee with scattered glacial erratics.",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
-      // Add climbing gyms with real addresses
+      // Wisconsin climbing gyms with exact addresses
       {
         id: 101,
-        name: "Vertical Endeavors Brookfield",
-        lat: 43.0608,
-        lng: -88.1068,
-        type: "Indoor Gym", 
-        difficulty: "5.5-5.13d",
-        description: "13825 W Capitol Dr, Brookfield, WI 53005 - Large climbing gym with top rope, lead climbing, and extensive bouldering walls.",
-        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-      },
-      {
-        id: 102,
         name: "Adventure Rock Brookfield",
         lat: 43.0642,
         lng: -88.1089,
         type: "Indoor Gym",
         difficulty: "V0-V10",
-        description: "18200 W Capitol Dr, Brookfield, WI 53045 - Popular climbing gym with bouldering and rope climbing for all skill levels.",
+        description: "21250 W Capitol Dr, Brookfield, WI 53072 - Popular climbing gym with bouldering and rope climbing for all skill levels.",
         imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
-        id: 103,
-        name: "Milwaukee Boulders",
-        lat: 43.0389,
-        lng: -87.9065,
+        id: 102,
+        name: "Adventure Rock Milwaukee",
+        lat: 43.0544,
+        lng: -87.9158,
         type: "Indoor Gym",
         difficulty: "V0-V12",
-        description: "1668 N Commerce St, Milwaukee, WI 53212 - Dedicated bouldering gym with training facilities and community events.",
+        description: "2240 N Commerce St, Milwaukee, WI 53212 - Full-service climbing gym with routes for beginners to advanced climbers.",
         imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 103,
+        name: "Milwaukee Turners Climbing Gym",
+        lat: 43.0456,
+        lng: -87.9179,
+        type: "Indoor Gym",
+        difficulty: "5.5-5.12d",
+        description: "1034 N Vel R. Phillips Ave, Milwaukee, WI 53203 - Historic climbing gym with traditional and modern climbing walls.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 104,
+        name: "Apex Climbing Gym",
+        lat: 43.0117,
+        lng: -88.2342,
+        type: "Indoor Gym",
+        difficulty: "V0-V8",
+        description: "655 N Brookfield Rd, Waukesha, WI 53186 - Modern climbing facility with comprehensive training areas and community programs.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       }
     ];
 
