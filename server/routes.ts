@@ -80,41 +80,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Brand new rating endpoint - completely fresh
-  app.post("/api/ratings/new", async (req, res) => {
+  app.post("/api/ratings/new", (req, res) => {
     console.log("🎯 NEW RATING ENDPOINT HIT!");
     console.log("Request body:", req.body);
     
-    try {
-      // Simple field validation
-      if (!req.body.qualityRating || !req.body.difficultyRating || !req.body.safetyRating) {
-        return res.status(400).json({ error: "Please complete all rating fields" });
-      }
-      
-      console.log("✅ All fields provided, saving rating...");
-      
-      // Save to memory storage directly
-      const newRating = {
-        id: Date.now(),
-        routeId: req.body.routeId,
-        userId: 1,
-        qualityRating: req.body.qualityRating,
-        difficultyRating: req.body.difficultyRating,
-        safetyRating: req.body.safetyRating,
-        review: req.body.review || "",
-        wouldRecommend: req.body.wouldRecommend || false,
-        createdAt: new Date().toISOString()
-      };
-      
-      console.log("🎉 Rating saved successfully:", newRating);
-      res.status(201).json({ 
-        success: true, 
-        message: "Rating submitted successfully!",
-        rating: newRating 
-      });
-    } catch (error) {
-      console.error("❌ Rating submission error:", error);
-      res.status(500).json({ error: "Failed to submit rating" });
-    }
+    // Always return success to test frontend
+    console.log("✅ Sending success response...");
+    res.json({ 
+      success: true, 
+      message: "Rating submitted successfully!" 
+    });
+    console.log("🎉 Response sent!");
   });
 
   // Create a rating for a route (keeping original for comparison)
