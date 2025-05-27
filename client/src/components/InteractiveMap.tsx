@@ -387,12 +387,14 @@ const InteractiveMap = ({
     }
     
     // Apply route type filter
-    if (routeTypeFilter && !location.type.includes(routeTypeFilter)) {
+    if (routeTypeFilter && routeTypeFilter !== 'all' && !location.type.toLowerCase().includes(routeTypeFilter.toLowerCase())) {
       return false;
     }
     
     return true;
   });
+
+  console.log('Filtered locations:', filteredLocations);
   
   // Update the center when user changes location
   useEffect(() => {
