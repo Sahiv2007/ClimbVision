@@ -102,12 +102,18 @@ export class MemStorage implements IStorage {
   
   // Initialize with some sample routes
   // Rating-related methods
-  async createRating(insertRating: InsertRating): Promise<RouteRating> {
+  async createRating(ratingData: any): Promise<RouteRating> {
     const id = this.currentRatingId++;
     const rating: RouteRating = { 
-      ...insertRating, 
       id,
-      createdAt: new Date().toISOString()
+      routeId: ratingData.routeId,
+      userId: ratingData.userId,
+      qualityRating: ratingData.qualityRating,
+      difficultyRating: ratingData.difficultyRating,
+      safetyRating: ratingData.safetyRating,
+      review: ratingData.review || "",
+      wouldRecommend: ratingData.wouldRecommend,
+      createdAt: ratingData.createdAt || new Date().toISOString()
     };
     this.ratings.set(id, rating);
     return rating;
@@ -368,4 +374,4 @@ export class DatabaseStorage implements IStorage {
   }
 }
 
-export const storage = new DatabaseStorage();
+export const storage = new MemStorage();
