@@ -109,14 +109,15 @@ export const routeRatings = pgTable("route_ratings", {
   createdAt: text("created_at").notNull(), // ISO string
 });
 
-export const insertRatingSchema = createInsertSchema(routeRatings)
-  .omit({ id: true, createdAt: true })
-  .extend({
-    qualityRating: z.number().min(1).max(5),
-    difficultyRating: z.number().min(1).max(5),
-    safetyRating: z.number().min(1).max(5),
-    review: z.string().optional(),
-  });
+export const insertRatingSchema = z.object({
+  routeId: z.number(),
+  userId: z.number(),
+  qualityRating: z.number().min(1).max(5),
+  difficultyRating: z.number().min(1).max(5),
+  safetyRating: z.number().min(1).max(5),
+  review: z.string().optional(),
+  wouldRecommend: z.boolean(),
+});
 
 export type InsertRating = z.infer<typeof insertRatingSchema>;
 export type RouteRating = typeof routeRatings.$inferSelect;

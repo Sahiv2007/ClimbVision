@@ -140,6 +140,15 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
       setSafetyRating(0);
       setReview("");
       setWouldRecommend(false);
+      // Close dialog
+      onClose();
+    },
+    onError: (error) => {
+      toast({
+        title: "Error Submitting Rating",
+        description: "Please try again in a moment.",
+        variant: "destructive",
+      });
     },
   });
 
