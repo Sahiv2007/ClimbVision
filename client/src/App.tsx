@@ -10,6 +10,7 @@ import NotFound from "@/pages/not-found";
 import Header from "@/components/Header";
 import BottomNavBar from "@/components/BottomNavBar";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "@/components/ui/toaster";
 
 function App() {
   const [location] = useLocation();
@@ -32,6 +33,7 @@ function App() {
         </main>
         <BottomNavBar currentPath={location} />
       </div>
+      <Toaster />
     </TooltipProvider>
   );
 }

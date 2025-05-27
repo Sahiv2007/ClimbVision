@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Star, Users, Shield, Mountain } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 interface RouteRatingDialogProps {
   routeId: number | null;
@@ -101,6 +102,7 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
   const [wouldRecommend, setWouldRecommend] = useState(false);
   
   const queryClient = useQueryClient();
+  const { toast } = useToast();
 
   // Fetch existing ratings
   const { data: ratingData, isLoading } = useQuery<RatingData>({
@@ -127,6 +129,11 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/routes", routeId, "ratings"] });
+      // Show success notification
+      toast({
+        title: "Rating Submitted!",
+        description: "Thank you for sharing your feedback with the climbing community.",
+      });
       // Reset form
       setQualityRating(0);
       setDifficultyRating(0);

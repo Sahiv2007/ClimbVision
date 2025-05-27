@@ -110,7 +110,7 @@ export const routeRatings = pgTable("route_ratings", {
 });
 
 export const insertRatingSchema = createInsertSchema(routeRatings)
-  .omit({ id: true })
+  .omit({ id: true, createdAt: true })
   .extend({
     qualityRating: z.number().min(1).max(5),
     difficultyRating: z.number().min(1).max(5),

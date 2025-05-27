@@ -95,6 +95,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         ...req.body,
         routeId,
         userId,
+        createdAt: new Date().toISOString(),
       });
 
       const rating = await storage.createRating(ratingData);
