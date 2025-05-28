@@ -171,10 +171,13 @@ const UserProfile = () => {
   const handleAddGoal = () => {
     const goalData = {
       userId: 1, // Demo user ID
-      ...newGoal,
+      description: newGoal.description,
+      goalType: newGoal.goalType,
+      targetGrade: newGoal.targetGrade || null,
+      targetCount: newGoal.targetCount || null,
       completed: false,
       currentProgress: 0,
-      deadline: newGoal.deadline ? new Date(newGoal.deadline) : null
+      deadline: newGoal.deadline ? newGoal.deadline : null
     };
     console.log("Creating goal with data:", goalData);
     createGoalMutation.mutate(goalData);
