@@ -169,6 +169,7 @@ const UserProfile = () => {
   };
 
   const handleAddGoal = () => {
+    console.log("🚨 Button clicked - Creating goal");
     const goalData = {
       userId: 1, // Demo user ID
       description: newGoal.description,
@@ -177,9 +178,9 @@ const UserProfile = () => {
       targetCount: newGoal.targetCount || null,
       completed: false,
       currentProgress: 0,
-      deadline: newGoal.deadline ? newGoal.deadline : null
+      deadline: newGoal.deadline ? new Date(newGoal.deadline + "T00:00:00.000Z") : null
     };
-    console.log("Creating goal with data:", goalData);
+    console.log("Creating goal with properly formatted data:", goalData);
     createGoalMutation.mutate(goalData);
   };
 
