@@ -115,6 +115,7 @@ const UserProfile = () => {
     mutationFn: (goalData: any) => apiRequest("/api/goals", "POST", goalData),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/goals", 1] });
+      queryClient.refetchQueries({ queryKey: ["/api/goals", 1] });
       toast({ title: "Goal Created", description: "Your climbing goal has been set!" });
       setNewGoal({
         description: "",
@@ -124,6 +125,14 @@ const UserProfile = () => {
         deadline: ""
       });
     },
+    onError: (error: any) => {
+      console.error("Goal creation error:", error);
+      toast({ 
+        title: "Error Creating Goal", 
+        description: "There was a problem creating your goal. Please try again.",
+        variant: "destructive"
+      });
+    }
   });
   
   const saveProfile = () => {
@@ -160,13 +169,15 @@ const UserProfile = () => {
   };
 
   const handleAddGoal = () => {
-    createGoalMutation.mutate({
+    const goalData = {
       userId: 1, // Demo user ID
       ...newGoal,
       completed: false,
       currentProgress: 0,
       deadline: newGoal.deadline ? new Date(newGoal.deadline) : null
-    });
+    };
+    console.log("Creating goal with data:", goalData);
+    createGoalMutation.mutate(goalData);
   };
 
   const formatDate = (date: string | Date) => {
