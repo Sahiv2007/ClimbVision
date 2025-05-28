@@ -82,10 +82,15 @@ export class MemStorage implements IStorage {
     this.routes = new Map();
     this.ratings = new Map();
     this.communityRoutes = new Map();
+    this.climbingSessions = new Map();
+    this.userStatsMap = new Map();
+    this.climbingGoals = new Map();
     this.currentUserId = 1;
     this.currentRouteId = 1;
     this.currentRatingId = 1;
     this.currentCommunityRouteId = 1;
+    this.currentSessionId = 1;
+    this.currentGoalId = 1;
     
     // Add some initial sample data for the routes
     this.initSampleRoutes();
