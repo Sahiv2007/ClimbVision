@@ -93,7 +93,7 @@ const UserProfile = () => {
 
   // Mutations
   const createSessionMutation = useMutation({
-    mutationFn: (sessionData: any) => apiRequest("/api/sessions", "POST", sessionData),
+    mutationFn: (sessionData: any) => apiRequest("POST", "/api/sessions", sessionData),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/sessions", 1] });
       queryClient.invalidateQueries({ queryKey: ["/api/stats", 1] });
@@ -112,7 +112,7 @@ const UserProfile = () => {
   });
 
   const createGoalMutation = useMutation({
-    mutationFn: (goalData: any) => apiRequest("/api/goals", "POST", goalData),
+    mutationFn: (goalData: any) => apiRequest("POST", "/api/goals", goalData),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/goals", 1] });
       queryClient.refetchQueries({ queryKey: ["/api/goals", 1] });
