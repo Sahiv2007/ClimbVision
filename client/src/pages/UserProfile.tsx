@@ -97,6 +97,8 @@ const UserProfile = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/sessions", 1] });
       queryClient.invalidateQueries({ queryKey: ["/api/stats", 1] });
+      queryClient.refetchQueries({ queryKey: ["/api/sessions", 1] });
+      queryClient.refetchQueries({ queryKey: ["/api/stats", 1] });
       const { dismiss } = toast({ title: "Session Added", description: "Your climbing session has been recorded!" });
       setTimeout(() => dismiss(), 10000);
       setNewSession({

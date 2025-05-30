@@ -357,7 +357,7 @@ export class MemStorage implements IStorage {
       {
         userId: 1,
         name: "Blue Mounds - East Face",
-        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "V4",
         gradeType: "V",
         routeType: "Boulder",
