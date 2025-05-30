@@ -168,11 +168,20 @@ const UserProfile = () => {
   };
   
   const handleAddSession = () => {
-    createSessionMutation.mutate({
+    const sessionData = {
       userId: 1, // Demo user ID
-      ...newSession,
-      sessionDate: new Date()
-    });
+      routeName: newSession.routeName,
+      difficulty: newSession.difficulty,
+      routeType: newSession.routeType,
+      location: newSession.location || null,
+      completed: newSession.completed,
+      attempts: newSession.attempts,
+      notes: newSession.notes || null,
+      duration: newSession.duration || null,
+      routeId: null,
+      sessionDate: new Date().toISOString()
+    };
+    createSessionMutation.mutate(sessionData);
   };
 
   const handleAddGoal = () => {
@@ -185,9 +194,9 @@ const UserProfile = () => {
       targetCount: newGoal.targetCount || null,
       completed: false,
       currentProgress: 0,
-      deadline: newGoal.deadline ? new Date(newGoal.deadline + "T00:00:00.000Z") : null
+      deadline: newGoal.deadline || null
     };
-    console.log("Creating goal with properly formatted data:", goalData);
+    console.log("Creating goal with data:", goalData);
     createGoalMutation.mutate(goalData);
   };
 
