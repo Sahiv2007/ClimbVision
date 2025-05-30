@@ -97,7 +97,8 @@ const UserProfile = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/sessions", 1] });
       queryClient.invalidateQueries({ queryKey: ["/api/stats", 1] });
-      toast({ title: "Session Added", description: "Your climbing session has been recorded!" });
+      const { dismiss } = toast({ title: "Session Added", description: "Your climbing session has been recorded!" });
+      setTimeout(() => dismiss(), 10000);
       setNewSession({
         routeName: "",
         difficulty: "",
@@ -109,6 +110,11 @@ const UserProfile = () => {
         duration: 60
       });
     },
+    onError: (error) => {
+      console.error("Session creation error:", error);
+      const { dismiss } = toast({ title: "Error", description: "Failed to add session", variant: "destructive" });
+      setTimeout(() => dismiss(), 15000);
+    },
   });
 
   const createGoalMutation = useMutation({
@@ -116,7 +122,8 @@ const UserProfile = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/goals", 1] });
       queryClient.refetchQueries({ queryKey: ["/api/goals", 1] });
-      toast({ title: "Goal Created", description: "Your climbing goal has been set!" });
+      const { dismiss } = toast({ title: "Goal Created", description: "Your climbing goal has been set!" });
+      setTimeout(() => dismiss(), 10000);
       setNewGoal({
         description: "",
         goalType: "Grade",

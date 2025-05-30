@@ -42,7 +42,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Climbing history endpoints
   app.post("/api/sessions", async (req, res) => {
     try {
-      const validatedData = insertClimbingSessionSchema.parse(req.body);
+      // Convert sessionDate string to Date if provided
+      const requestData = { 
+        ...req.body,
+        sessionDate: req.body.sessionDate ? new Date(req.body.sessionDate) : new Date()
+      };
+      const validatedData = insertClimbingSessionSchema.parse(requestData);
       const session = await storage.createClimbingSession(validatedData);
       res.json(session);
     } catch (error: any) {
@@ -75,7 +80,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/goals", async (req, res) => {
     try {
-      const validatedData = insertClimbingGoalSchema.parse(req.body);
+      // Convert deadline string to Date if provided
+      const requestData = { 
+        ...req.body,
+        deadline: req.body.deadline ? new Date(req.body.deadline) : null
+      };
+      const validatedData = insertClimbingGoalSchema.parse(requestData);
       const goal = await storage.createClimbingGoal(validatedData);
       res.json(goal);
     } catch (error: any) {
