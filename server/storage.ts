@@ -28,9 +28,16 @@ import { eq, desc } from "drizzle-orm";
 // you might need
 
 export interface IStorage {
+  // User management
   getUser(id: number): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
+  getUserByGoogleId(googleId: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUser(id: number, updates: Partial<User>): Promise<User>;
+  verifyUserEmail(token: string): Promise<User | null>;
+  setPasswordResetToken(email: string, token: string): Promise<boolean>;
+  resetPassword(token: string, newPassword: string): Promise<boolean>;
   
   // Route-related methods
   createRoute(route: InsertRoute): Promise<ClimbingRoute>;
@@ -100,17 +107,91 @@ export class MemStorage implements IStorage {
     return this.users.get(id);
   }
 
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.email === email,
+    );
+  }
+
   async getUserByUsername(username: string): Promise<User | undefined> {
     return Array.from(this.users.values()).find(
       (user) => user.username === username,
     );
   }
 
+  async getUserByGoogleId(googleId: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.googleId === googleId,
+    );
+  }
+
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = this.currentUserId++;
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      ...insertUser, 
+      id,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    };
     this.users.set(id, user);
     return user;
+  }
+
+  async updateUser(id: number, updates: Partial<User>): Promise<User> {
+    const user = this.users.get(id);
+    if (!user) {
+      throw new Error('User not found');
+    }
+    const updatedUser = { 
+      ...user, 
+      ...updates, 
+      id,
+      updatedAt: new Date()
+    };
+    this.users.set(id, updatedUser);
+    return updatedUser;
+  }
+
+  async verifyUserEmail(token: string): Promise<User | null> {
+    for (const user of this.users.values()) {
+      if (user.verificationToken === token) {
+        const updatedUser = await this.updateUser(user.id, {
+          emailVerified: true,
+          verificationToken: null
+        });
+        return updatedUser;
+      }
+    }
+    return null;
+  }
+
+  async setPasswordResetToken(email: string, token: string): Promise<boolean> {
+    for (const user of this.users.values()) {
+      if (user.email === email) {
+        await this.updateUser(user.id, {
+          resetPasswordToken: token,
+          resetPasswordExpires: new Date(Date.now() + 3600000) // 1 hour
+        });
+        return true;
+      }
+    }
+    return false;
+  }
+
+  async resetPassword(token: string, newPassword: string): Promise<boolean> {
+    for (const user of this.users.values()) {
+      if (user.resetPasswordToken === token && 
+          user.resetPasswordExpires && 
+          user.resetPasswordExpires > new Date()) {
+        await this.updateUser(user.id, {
+          password: newPassword,
+          resetPasswordToken: null,
+          resetPasswordExpires: null
+        });
+        return true;
+      }
+    }
+    return false;
   }
   
   async createRoute(insertRoute: InsertRoute): Promise<ClimbingRoute> {

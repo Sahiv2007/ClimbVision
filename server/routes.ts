@@ -4,6 +4,10 @@ import { storage } from "./storage";
 import { analyzeClimbingRoute, generateClimbingAnswer } from "./openai";
 import { z } from "zod";
 import { insertRouteSchema, insertCommunityRouteSchema, insertClimbingSessionSchema, insertClimbingGoalSchema } from "@shared/schema";
+import authRoutes from "./authRoutes";
+import cookieParser from "cookie-parser";
+import helmet from "helmet";
+import cors from "cors";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // PRIORITY: Rating endpoint FIRST to avoid middleware conflicts
