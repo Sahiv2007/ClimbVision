@@ -1,110 +1,120 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 
-// Simple Landing Page
-function LandingPage({ onAuthenticate }: { onAuthenticate: (mode: string) => void }) {
-  return (
-    <div style={{
-      minHeight: "100vh",
-      background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      fontFamily: "system-ui, -apple-system, sans-serif"
-    }}>
-      <div style={{
-        background: "white",
-        padding: "40px",
-        borderRadius: "16px",
-        boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)",
-        maxWidth: "400px",
-        width: "90%",
-        textAlign: "center"
-      }}>
-        <h1 style={{
-          fontSize: "32px",
-          fontWeight: "bold",
-          color: "#1f2937",
-          marginBottom: "16px"
-        }}>
-          🧗 Climbing Route Analyzer
-        </h1>
-        
-        <p style={{
-          color: "#6b7280",
-          marginBottom: "32px",
-          fontSize: "16px"
-        }}>
-          AI-powered climbing route analysis and community platform
-        </p>
-        
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          <button
-            onClick={() => onAuthenticate("authenticated")}
-            style={{
-              backgroundColor: "#3b82f6",
-              color: "white",
-              padding: "12px 24px",
-              borderRadius: "8px",
-              border: "none",
-              fontSize: "16px",
-              fontWeight: "600",
-              cursor: "pointer",
-              transition: "background-color 0.2s"
-            }}
-            onMouseOver={(e) => e.currentTarget.style.backgroundColor = "#2563eb"}
-            onMouseOut={(e) => e.currentTarget.style.backgroundColor = "#3b82f6"}
-          >
-            Sign In / Sign Up
-          </button>
-          
-          <button
-            onClick={() => onAuthenticate("guest")}
-            style={{
-              backgroundColor: "#6b7280",
-              color: "white",
-              padding: "12px 24px",
-              borderRadius: "8px",
-              border: "none",
-              fontSize: "16px",
-              fontWeight: "600",
-              cursor: "pointer",
-              transition: "background-color 0.2s"
-            }}
-            onMouseOver={(e) => e.currentTarget.style.backgroundColor = "#4b5563"}
-            onMouseOut={(e) => e.currentTarget.style.backgroundColor = "#6b7280"}
-          >
-            Continue as Guest
-          </button>
-        </div>
-        
-        <div style={{
-          marginTop: "32px",
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          gap: "16px",
-          fontSize: "14px",
-          color: "#6b7280"
-        }}>
-          <div>📸 AI Route Analysis</div>
-          <div>🗺️ Route Discovery</div>
-          <div>👥 Community Features</div>
-          <div>📊 Progress Tracking</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// Main Dashboard
-function Dashboard({ authMode, onLogout }: { authMode: string; onLogout: () => void }) {
+function App() {
+  const [authMode, setAuthMode] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState("home");
 
+  useEffect(() => {
+    const savedMode = localStorage.getItem("authMode");
+    setAuthMode(savedMode);
+  }, []);
+
+  const handleAuthenticate = (mode: string) => {
+    localStorage.setItem("authMode", mode);
+    setAuthMode(mode);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("authMode");
+    setAuthMode(null);
+  };
+
+  // Landing Page
+  if (!authMode) {
+    return (
+      <div style={{
+        minHeight: "100vh",
+        background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontFamily: "system-ui, -apple-system, sans-serif"
+      }}>
+        <div style={{
+          background: "white",
+          padding: "40px",
+          borderRadius: "16px",
+          boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1)",
+          maxWidth: "400px",
+          width: "90%",
+          textAlign: "center"
+        }}>
+          <h1 style={{
+            fontSize: "32px",
+            fontWeight: "bold",
+            color: "#1f2937",
+            marginBottom: "16px"
+          }}>
+            🧗 Climbing Route Analyzer
+          </h1>
+          
+          <p style={{
+            color: "#6b7280",
+            marginBottom: "32px",
+            fontSize: "16px"
+          }}>
+            AI-powered climbing route analysis and community platform
+          </p>
+          
+          <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+            <button
+              onClick={() => handleAuthenticate("authenticated")}
+              style={{
+                backgroundColor: "#3b82f6",
+                color: "white",
+                padding: "12px 24px",
+                borderRadius: "8px",
+                border: "none",
+                fontSize: "16px",
+                fontWeight: "600",
+                cursor: "pointer"
+              }}
+            >
+              Sign In / Sign Up
+            </button>
+            
+            <button
+              onClick={() => handleAuthenticate("guest")}
+              style={{
+                backgroundColor: "#6b7280",
+                color: "white",
+                padding: "12px 24px",
+                borderRadius: "8px",
+                border: "none",
+                fontSize: "16px",
+                fontWeight: "600",
+                cursor: "pointer"
+              }}
+            >
+              Continue as Guest
+            </button>
+          </div>
+          
+          <div style={{
+            marginTop: "32px",
+            display: "grid",
+            gridTemplateColumns: "1fr 1fr",
+            gap: "16px",
+            fontSize: "14px",
+            color: "#6b7280"
+          }}>
+            <div>📸 AI Route Analysis</div>
+            <div>🗺️ Route Discovery</div>
+            <div>👥 Community Features</div>
+            <div>📊 Progress Tracking</div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Dashboard
   const menuItems = [
-    { id: "home", label: "🏠 Home", icon: "🏠" },
-    { id: "camera", label: "📸 Camera", icon: "📸" },
-    { id: "routes", label: "🗺️ Routes", icon: "🗺️" },
-    { id: "library", label: "📚 Library", icon: "📚" },
-    { id: "profile", label: "👤 Profile", icon: "👤" }
+    { id: "home", label: "🏠 Home" },
+    { id: "camera", label: "📸 Camera" },
+    { id: "routes", label: "🗺️ Routes" },
+    { id: "library", label: "📚 Library" },
+    { id: "profile", label: "👤 Profile" }
   ];
 
   const renderContent = () => {
@@ -317,18 +327,7 @@ function Dashboard({ authMode, onLogout }: { authMode: string; onLogout: () => v
                 borderRadius: "8px",
                 textAlign: "left",
                 cursor: "pointer",
-                fontSize: "16px",
-                transition: "background-color 0.2s"
-              }}
-              onMouseOver={(e) => {
-                if (currentPage !== item.id) {
-                  e.currentTarget.style.backgroundColor = "#374151";
-                }
-              }}
-              onMouseOut={(e) => {
-                if (currentPage !== item.id) {
-                  e.currentTarget.style.backgroundColor = "transparent";
-                }
+                fontSize: "16px"
               }}
             >
               {item.label}
@@ -341,7 +340,7 @@ function Dashboard({ authMode, onLogout }: { authMode: string; onLogout: () => v
             {authMode === "guest" ? "Guest User" : "Signed In"}
           </p>
           <button
-            onClick={onLogout}
+            onClick={handleLogout}
             style={{
               width: "100%",
               padding: "8px 16px",
@@ -364,32 +363,6 @@ function Dashboard({ authMode, onLogout }: { authMode: string; onLogout: () => v
       </div>
     </div>
   );
-}
-
-// Main App Component
-function App() {
-  const [authMode, setAuthMode] = useState<string | null>(null);
-
-  useEffect(() => {
-    const savedMode = localStorage.getItem("authMode");
-    setAuthMode(savedMode);
-  }, []);
-
-  const handleAuthenticate = (mode: string) => {
-    localStorage.setItem("authMode", mode);
-    setAuthMode(mode);
-  };
-
-  const handleLogout = () => {
-    localStorage.removeItem("authMode");
-    setAuthMode(null);
-  };
-
-  if (!authMode) {
-    return <LandingPage onAuthenticate={handleAuthenticate} />;
-  }
-
-  return <Dashboard authMode={authMode} onLogout={handleLogout} />;
 }
 
 export default App;
