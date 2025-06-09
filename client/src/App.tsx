@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 
 function App() {
+  // Test rendering first
+  return <h1>It works!</h1>;
+  
   const [authMode, setAuthMode] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState("home");
 
