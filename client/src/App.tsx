@@ -1,4 +1,7 @@
 import { Switch, Route, useLocation } from "wouter";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useAuth } from "@/hooks/useAuth";
+import Landing from "@/pages/Landing";
 import CameraView from "@/pages/CameraView";
 import Library from "@/pages/Library";
 import Routes from "@/pages/Routes";
@@ -10,16 +13,33 @@ import QA from "@/pages/QA";
 import NotFound from "@/pages/not-found";
 import Header from "@/components/Header";
 import BottomNavBar from "@/components/BottomNavBar";
+
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 
-function App() {
+const queryClient = new QueryClient();
+
+function AppContent() {
   const [location] = useLocation();
+  const { isAuthenticated, isLoading } = useAuth();
+
+  if (isLoading) {
+    return (
+      <div className="h-screen flex items-center justify-center">
+        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Landing />;
+  }
 
   return (
     <TooltipProvider>
       <div className="h-screen flex flex-col">
         <Header />
+
         <main className="flex-1 relative overflow-hidden bg-background text-foreground transition-colors duration-200">
           <Switch>
             <Route path="/" component={Home} />
@@ -37,6 +57,14 @@ function App() {
       </div>
       <Toaster />
     </TooltipProvider>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <AppContent />
+    </QueryClientProvider>
   );
 }
 

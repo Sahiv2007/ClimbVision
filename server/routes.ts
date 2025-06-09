@@ -10,6 +10,29 @@ import helmet from "helmet";
 import cors from "cors";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Security and middleware setup
+  app.use(helmet({
+    crossOriginEmbedderPolicy: false,
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        styleSrc: ["'self'", "'unsafe-inline'"],
+        scriptSrc: ["'self'"],
+        imgSrc: ["'self'", "data:", "https:"],
+      },
+    },
+  }));
+  
+  app.use(cors({
+    origin: process.env.CLIENT_URL || "http://localhost:5000",
+    credentials: true,
+  }));
+  
+  app.use(cookieParser());
+
+  // Authentication routes
+  app.use("/api/auth", authRoutes);
+
   // PRIORITY: Rating endpoint FIRST to avoid middleware conflicts
   app.post("/api/ratings/new", (req, res) => {
     console.log("🎯 NEW RATING ENDPOINT HIT!");
