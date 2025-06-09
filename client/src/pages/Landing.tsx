@@ -37,8 +37,9 @@ export default function Landing() {
 
   // Login mutation
   const loginMutation = useMutation({
-    mutationFn: async (data: { email: string; password: string }) => {
-      return await apiRequest("POST", "/api/auth/login", data);
+    mutationFn: async (data: { email: string; password: string }): Promise<AuthResponse> => {
+      const response = await apiRequest("POST", "/api/auth/login", data);
+      return response as unknown as AuthResponse;
     },
     onSuccess: (data: AuthResponse) => {
       localStorage.setItem("authToken", data.token);
@@ -56,8 +57,9 @@ export default function Landing() {
 
   // Register mutation
   const registerMutation = useMutation({
-    mutationFn: async (data: { email: string; password: string; name: string }) => {
-      return await apiRequest("POST", "/api/auth/register", data);
+    mutationFn: async (data: { email: string; password: string; name: string }): Promise<AuthResponse> => {
+      const response = await apiRequest("POST", "/api/auth/register", data);
+      return response as unknown as AuthResponse;
     },
     onSuccess: (data: AuthResponse) => {
       localStorage.setItem("authToken", data.token);
@@ -75,8 +77,9 @@ export default function Landing() {
 
   // Guest login mutation
   const guestMutation = useMutation({
-    mutationFn: async () => {
-      return await apiRequest("POST", "/api/auth/guest", {});
+    mutationFn: async (): Promise<AuthResponse> => {
+      const response = await apiRequest("POST", "/api/auth/guest", {});
+      return response as unknown as AuthResponse;
     },
     onSuccess: (data: AuthResponse) => {
       localStorage.setItem("authToken", data.token);
