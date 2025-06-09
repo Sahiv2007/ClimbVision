@@ -4,9 +4,11 @@ import { z } from "zod";
 
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+  email: text("email").notNull().unique(),
+  username: text("username").unique(),
+  password: text("password"), // Optional for OAuth users
   name: text("name"),
+  profileImageUrl: text("profile_image_url"),
   location: text("location"), // Zip/postal code
   city: text("city"),
   address: text("address"), // Full address
@@ -15,9 +17,44 @@ export const users = pgTable("users", {
   preferredGym: text("preferred_gym"),
   experience: text("experience").default("Beginner"),
   favoriteClimbingType: text("favorite_climbing_type").default("Bouldering"),
+  // Auth fields
+  googleId: text("google_id").unique(),
+  emailVerified: boolean("email_verified").default(false),
+  verificationToken: text("verification_token"),
+  resetPasswordToken: text("reset_password_token"),
+  resetPasswordExpires: timestamp("reset_password_expires"),
+  isGuest: boolean("is_guest").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Auth-related schemas
+export const registerSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  name: z.string().min(1, "Name is required"),
+});
+
+export const loginSchema = z.object({
+  email: z.string().email("Invalid email address"),
+  password: z.string().min(1, "Password is required"),
+});
+
+export const verifyEmailSchema = z.object({
+  token: z.string().min(1, "Verification token is required"),
+});
+
+export const resetPasswordSchema = z.object({
+  email: z.string().email("Invalid email address"),
+});
+
+export const confirmResetSchema = z.object({
+  token: z.string().min(1, "Reset token is required"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
+  email: true,
   username: true,
   password: true,
   name: true,
