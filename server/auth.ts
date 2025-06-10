@@ -8,7 +8,7 @@ const JWT_SECRET = process.env.JWT_SECRET || 'climbing-app-secret-key-change-in-
 const JWT_EXPIRES_IN = '7d';
 
 // Email configuration
-const emailTransporter = nodemailer.createTransport({
+const emailTransporter = nodemailer.createTransporter({
   host: 'smtp.gmail.com',
   port: 587,
   secure: false,
