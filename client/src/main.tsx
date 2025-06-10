@@ -416,56 +416,56 @@ function getPageContent(page) {
       return `
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 40px;">
           <!-- Quick Analysis Card -->
-          <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
+          <div style="background: linear-gradient(135deg, #161b22, #0d1117); padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); border: 1px solid #30363d;">
             <div style="display: flex; align-items: center; margin-bottom: 16px;">
-              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #2ea043, #238636); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
                 <span style="color: white; font-size: 24px;">📸</span>
               </div>
-              <h3 style="color: #2c3e50; margin: 0; font-size: 1.3rem; font-weight: 600;">AI Route Analysis</h3>
+              <h3 style="color: #58a6ff; margin: 0; font-size: 1.3rem; font-weight: 600;">AI Route Analysis</h3>
             </div>
-            <p style="color: #6c757d; margin-bottom: 24px; line-height: 1.5;">Upload photos of climbing routes for instant AI-powered analysis, difficulty assessment, and hold identification.</p>
+            <p style="color: #8b949e; margin-bottom: 24px; line-height: 1.5;">Upload photos of climbing routes for instant AI-powered analysis, difficulty assessment, and hold identification.</p>
             <button class="btn btn-primary" style="width: 100%;">Start Analysis</button>
           </div>
 
           <!-- Location Discovery Card -->
-          <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
+          <div style="background: linear-gradient(135deg, #161b22, #0d1117); padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); border: 1px solid #30363d;">
             <div style="display: flex; align-items: center; margin-bottom: 16px;">
-              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #2ecc71, #27ae60); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #58a6ff, #1f6feb); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
                 <span style="color: white; font-size: 24px;">📍</span>
               </div>
-              <h3 style="color: #2c3e50; margin: 0; font-size: 1.3rem; font-weight: 600;">Find Climbing Spots</h3>
+              <h3 style="color: #58a6ff; margin: 0; font-size: 1.3rem; font-weight: 600;">Find Climbing Spots</h3>
             </div>
-            <p style="color: #6c757d; margin-bottom: 24px; line-height: 1.5;">Discover climbing gyms and outdoor crags near you with detailed route information and community ratings.</p>
+            <p style="color: #8b949e; margin-bottom: 24px; line-height: 1.5;">Discover climbing gyms and outdoor crags near you with detailed route information and community ratings.</p>
             <button class="btn btn-success" style="width: 100%;">Explore Map</button>
           </div>
 
           <!-- Community Features Card -->
-          <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
+          <div style="background: linear-gradient(135deg, #161b22, #0d1117); padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); border: 1px solid #30363d;">
             <div style="display: flex; align-items: center; margin-bottom: 16px;">
-              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #f39c12, #e67e22); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #f85149, #da3633); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
                 <span style="color: white; font-size: 24px;">⭐</span>
               </div>
-              <h3 style="color: #2c3e50; margin: 0; font-size: 1.3rem; font-weight: 600;">Rate & Review</h3>
+              <h3 style="color: #58a6ff; margin: 0; font-size: 1.3rem; font-weight: 600;">Rate & Review</h3>
             </div>
-            <p style="color: #6c757d; margin-bottom: 24px; line-height: 1.5;">Share your climbing experiences and read reviews from the community to find the best routes.</p>
-            <button class="btn" style="width: 100%; background: linear-gradient(135deg, #f39c12, #e67e22); color: white;">View Community</button>
+            <p style="color: #8b949e; margin-bottom: 24px; line-height: 1.5;">Share your climbing experiences and read reviews from the community to find the best routes.</p>
+            <button class="btn" style="width: 100%; background: linear-gradient(135deg, #f85149, #da3633); color: white;">View Community</button>
           </div>
         </div>
 
         <!-- Recent Activity Section -->
-        <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
-          <h2 style="color: #2c3e50; margin: 0 0 24px 0; font-size: 1.5rem; font-weight: 600;">Recent Activity</h2>
+        <div style="background: linear-gradient(135deg, #161b22, #0d1117); padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.4); border: 1px solid #30363d;">
+          <h2 style="color: #58a6ff; margin: 0 0 24px 0; font-size: 1.5rem; font-weight: 600;">Recent Activity</h2>
           ${isGuest ? `
-            <div style="text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 12px; border: 2px dashed #dee2e6;">
+            <div style="text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #0d1117, #161b22); border-radius: 12px; border: 2px dashed #30363d;">
               <div style="font-size: 48px; margin-bottom: 16px;">🧗‍♀️</div>
-              <h3 style="color: #495057; margin-bottom: 12px;">Start Your Climbing Journey</h3>
-              <p style="color: #6c757d; margin-bottom: 24px;">Sign up to track your routes, save favorites, and join the climbing community.</p>
+              <h3 style="color: #e6edf3; margin-bottom: 12px;">Start Your Climbing Journey</h3>
+              <p style="color: #8b949e; margin-bottom: 24px;">Sign up to track your routes, save favorites, and join the climbing community.</p>
               <button id="exitGuestBtn" class="btn btn-primary">Create Account</button>
             </div>
           ` : `
-            <div style="text-align: center; padding: 60px 20px; color: #6c757d;">
+            <div style="text-align: center; padding: 60px 20px; color: #8b949e;">
               <div style="font-size: 48px; margin-bottom: 16px;">📊</div>
-              <h3 style="color: #495057; margin-bottom: 12px;">Ready to Climb?</h3>
+              <h3 style="color: #e6edf3; margin-bottom: 12px;">Ready to Climb?</h3>
               <p style="margin-bottom: 24px;">Upload your first climbing route to start building your profile and tracking progress.</p>
               <button class="btn btn-primary">Upload Route</button>
             </div>
