@@ -310,33 +310,33 @@ function showDashboard() {
   const userInitial = userName.charAt(0).toUpperCase();
   
   container.innerHTML = `
-    <div style="min-height: 100vh; background: #f8f9fa;">
+    <div style="min-height: 100vh; background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);">
       <!-- Header with navigation -->
-      <header style="background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 0 20px;">
+      <header style="background: linear-gradient(135deg, #161b22, #0d1117); border-bottom: 1px solid #30363d; box-shadow: 0 2px 8px rgba(0,0,0,0.3); padding: 0 20px;">
         <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px;">
           <div style="display: flex; align-items: center; gap: 40px;">
-            <h1 style="color: #2c3e50; font-size: 1.5rem; font-weight: 700; margin: 0;">Route Analyzer</h1>
+            <h1 style="color: #58a6ff; font-size: 1.5rem; font-weight: 700; margin: 0; text-shadow: 0 0 10px rgba(88, 166, 255, 0.3);">Route Analyzer</h1>
             <nav style="display: flex; gap: 30px;">
-              <a href="#" class="nav-link active" data-page="home" style="color: #3498db; text-decoration: none; font-weight: 500; padding: 8px 0; border-bottom: 2px solid #3498db;">Home</a>
-              <a href="#" class="nav-link" data-page="camera" style="color: #666; text-decoration: none; font-weight: 500; padding: 8px 0;">Camera</a>
-              <a href="#" class="nav-link" data-page="routes" style="color: #666; text-decoration: none; font-weight: 500; padding: 8px 0;">Routes</a>
-              <a href="#" class="nav-link" data-page="library" style="color: #666; text-decoration: none; font-weight: 500; padding: 8px 0;">Library</a>
-              <a href="#" class="nav-link" data-page="qa" style="color: #666; text-decoration: none; font-weight: 500; padding: 8px 0;">Q&A</a>
+              <a href="#" class="nav-link active" data-page="home" style="color: #2ea043; text-decoration: none; font-weight: 500; padding: 8px 0; border-bottom: 2px solid #2ea043;">Home</a>
+              <a href="#" class="nav-link" data-page="camera" style="color: #8b949e; text-decoration: none; font-weight: 500; padding: 8px 0;">Camera</a>
+              <a href="#" class="nav-link" data-page="routes" style="color: #8b949e; text-decoration: none; font-weight: 500; padding: 8px 0;">Routes</a>
+              <a href="#" class="nav-link" data-page="library" style="color: #8b949e; text-decoration: none; font-weight: 500; padding: 8px 0;">Library</a>
+              <a href="#" class="nav-link" data-page="qa" style="color: #8b949e; text-decoration: none; font-weight: 500; padding: 8px 0;">Q&A</a>
             </nav>
           </div>
           
           <div style="display: flex; align-items: center; gap: 15px;">
             ${isGuest ? `
-              <div style="background: #fff3cd; border: 1px solid #ffeaa7; padding: 8px 16px; border-radius: 6px; font-size: 0.9rem;">
-                <strong>Guest Mode</strong> - <button id="exitGuestBtn" style="background: none; border: none; color: #007bff; text-decoration: underline; cursor: pointer; font-size: 0.9rem;">Sign up</button> to save progress
+              <div style="background: linear-gradient(135deg, #161b22, #0d1117); border: 1px solid #f85149; padding: 8px 16px; border-radius: 6px; font-size: 0.9rem;">
+                <strong style="color: #f85149;">Guest Mode</strong> - <button id="exitGuestBtn" style="background: none; border: none; color: #58a6ff; text-decoration: underline; cursor: pointer; font-size: 0.9rem;">Sign up</button> to save progress
               </div>
             ` : `
               <div style="display: flex; align-items: center; gap: 10px;">
-                <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #3498db, #2980b9); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.9rem;">${userInitial}</div>
-                <span style="color: #555; font-weight: 500;">${userName}</span>
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #2ea043, #238636); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.9rem;">${userInitial}</div>
+                <span style="color: #e6edf3; font-weight: 500;">${userName}</span>
               </div>
             `}
-            <button id="${isGuest ? 'exitGuestBtn' : 'signoutBtn'}" style="background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; font-size: 0.9rem;">
+            <button id="${isGuest ? 'exitGuestBtn' : 'signoutBtn'}" style="background: linear-gradient(135deg, #da3633, #f85149); color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; font-size: 0.9rem;">
               ${isGuest ? 'Exit Guest' : 'Sign Out'}
             </button>
           </div>
@@ -351,25 +351,25 @@ function showDashboard() {
       </main>
 
       <!-- Bottom Navigation for mobile -->
-      <nav style="position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e0e0e0; padding: 10px 0; display: none;">
+      <nav style="position: fixed; bottom: 0; left: 0; right: 0; background: linear-gradient(135deg, #161b22, #0d1117); border-top: 1px solid #30363d; padding: 10px 0; display: none;">
         <div style="display: flex; justify-content: space-around; max-width: 500px; margin: 0 auto;">
-          <a href="#" class="mobile-nav-link" data-page="home" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #3498db; font-size: 0.8rem;">
+          <a href="#" class="mobile-nav-link" data-page="home" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #2ea043; font-size: 0.8rem;">
             <span style="font-size: 1.2rem; margin-bottom: 4px;">🏠</span>
             Home
           </a>
-          <a href="#" class="mobile-nav-link" data-page="camera" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 0.8rem;">
+          <a href="#" class="mobile-nav-link" data-page="camera" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #8b949e; font-size: 0.8rem;">
             <span style="font-size: 1.2rem; margin-bottom: 4px;">📸</span>
             Camera
           </a>
-          <a href="#" class="mobile-nav-link" data-page="routes" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 0.8rem;">
+          <a href="#" class="mobile-nav-link" data-page="routes" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #8b949e; font-size: 0.8rem;">
             <span style="font-size: 1.2rem; margin-bottom: 4px;">🧗</span>
             Routes
           </a>
-          <a href="#" class="mobile-nav-link" data-page="library" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 0.8rem;">
+          <a href="#" class="mobile-nav-link" data-page="library" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #8b949e; font-size: 0.8rem;">
             <span style="font-size: 1.2rem; margin-bottom: 4px;">📚</span>
             Library
           </a>
-          <a href="#" class="mobile-nav-link" data-page="qa" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 0.8rem;">
+          <a href="#" class="mobile-nav-link" data-page="qa" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #8b949e; font-size: 0.8rem;">
             <span style="font-size: 1.2rem; margin-bottom: 4px;">❓</span>
             Q&A
           </a>
@@ -385,16 +385,16 @@ function showDashboard() {
       }
       
       .nav-link:hover, .mobile-nav-link:hover {
-        color: #3498db !important;
+        color: #2ea043 !important;
       }
       
       .nav-link.active {
-        color: #3498db !important;
-        border-bottom: 2px solid #3498db !important;
+        color: #2ea043 !important;
+        border-bottom: 2px solid #2ea043 !important;
       }
       
       .mobile-nav-link.active {
-        color: #3498db !important;
+        color: #2ea043 !important;
       }
     </style>
   `;
