@@ -310,77 +310,93 @@ function showDashboard() {
   const userInitial = userName.charAt(0).toUpperCase();
   
   container.innerHTML = `
-    <div class="dashboard">
-      <aside class="sidebar">
-        <div class="sidebar-header">
-          <div class="sidebar-title">Route Analyzer</div>
-          <div class="sidebar-subtitle">AI-Powered Climbing</div>
-        </div>
-        
-        <nav>
-          <ul class="nav-menu">
-            <li class="nav-item">
-              <a href="#" class="nav-link active" data-page="home">
-                <span class="nav-icon">🏠</span>
-                <span>Home</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link" data-page="camera">
-                <span class="nav-icon">📸</span>
-                <span>Camera</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link" data-page="routes">
-                <span class="nav-icon">🧗</span>
-                <span>Routes</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link" data-page="library">
-                <span class="nav-icon">📚</span>
-                <span>Library</span>
-              </a>
-            </li>
-            <li class="nav-item">
-              <a href="#" class="nav-link" data-page="profile">
-                <span class="nav-icon">👤</span>
-                <span>Profile</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-        
-        <div class="sidebar-footer">
-          ${isGuest ? 
-            '<button id="exitGuestBtn" class="btn btn-secondary" style="width: 100%;">Exit Guest Mode</button>' :
-            '<button id="signoutBtn" class="btn btn-secondary" style="width: 100%;">Sign Out</button>'
-          }
-        </div>
-      </aside>
-      
-      <main class="main-content">
-        ${isGuest ? `
-          <div class="guest-header">
-            <strong>Guest Mode:</strong> You're browsing as a guest. 
-            <button id="exitGuestBtn" style="background: none; border: none; color: #007bff; text-decoration: underline; cursor: pointer;">Sign up</button> 
-            to save your progress and access all features.
+    <div style="min-height: 100vh; background: #f8f9fa;">
+      <!-- Header with navigation -->
+      <header style="background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); padding: 0 20px;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 64px;">
+          <div style="display: flex; align-items: center; gap: 40px;">
+            <h1 style="color: #2c3e50; font-size: 1.5rem; font-weight: 700; margin: 0;">Route Analyzer</h1>
+            <nav style="display: flex; gap: 30px;">
+              <a href="#" class="nav-link active" data-page="home" style="color: #3498db; text-decoration: none; font-weight: 500; padding: 8px 0; border-bottom: 2px solid #3498db;">Home</a>
+              <a href="#" class="nav-link" data-page="camera" style="color: #666; text-decoration: none; font-weight: 500; padding: 8px 0;">Camera</a>
+              <a href="#" class="nav-link" data-page="routes" style="color: #666; text-decoration: none; font-weight: 500; padding: 8px 0;">Routes</a>
+              <a href="#" class="nav-link" data-page="library" style="color: #666; text-decoration: none; font-weight: 500; padding: 8px 0;">Library</a>
+              <a href="#" class="nav-link" data-page="qa" style="color: #666; text-decoration: none; font-weight: 500; padding: 8px 0;">Q&A</a>
+            </nav>
           </div>
-        ` : ''}
-        
-        <div class="dashboard-header">
-          <h1 class="welcome-message">Welcome, ${userName}!</h1>
-          <div class="user-info">
-            <div class="user-avatar">${userInitial}</div>
+          
+          <div style="display: flex; align-items: center; gap: 15px;">
+            ${isGuest ? `
+              <div style="background: #fff3cd; border: 1px solid #ffeaa7; padding: 8px 16px; border-radius: 6px; font-size: 0.9rem;">
+                <strong>Guest Mode</strong> - <button id="exitGuestBtn" style="background: none; border: none; color: #007bff; text-decoration: underline; cursor: pointer; font-size: 0.9rem;">Sign up</button> to save progress
+              </div>
+            ` : `
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #3498db, #2980b9); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 0.9rem;">${userInitial}</div>
+                <span style="color: #555; font-weight: 500;">${userName}</span>
+              </div>
+            `}
+            <button id="${isGuest ? 'exitGuestBtn' : 'signoutBtn'}" style="background: #e74c3c; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 500; cursor: pointer; font-size: 0.9rem;">
+              ${isGuest ? 'Exit Guest' : 'Sign Out'}
+            </button>
           </div>
         </div>
-        
+      </header>
+
+      <!-- Main content -->
+      <main style="max-width: 1200px; margin: 0 auto; padding: 30px 20px;">
         <div id="pageContent">
           ${getPageContent('home')}
         </div>
       </main>
+
+      <!-- Bottom Navigation for mobile -->
+      <nav style="position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e0e0e0; padding: 10px 0; display: none;">
+        <div style="display: flex; justify-content: space-around; max-width: 500px; margin: 0 auto;">
+          <a href="#" class="mobile-nav-link" data-page="home" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #3498db; font-size: 0.8rem;">
+            <span style="font-size: 1.2rem; margin-bottom: 4px;">🏠</span>
+            Home
+          </a>
+          <a href="#" class="mobile-nav-link" data-page="camera" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 0.8rem;">
+            <span style="font-size: 1.2rem; margin-bottom: 4px;">📸</span>
+            Camera
+          </a>
+          <a href="#" class="mobile-nav-link" data-page="routes" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 0.8rem;">
+            <span style="font-size: 1.2rem; margin-bottom: 4px;">🧗</span>
+            Routes
+          </a>
+          <a href="#" class="mobile-nav-link" data-page="library" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 0.8rem;">
+            <span style="font-size: 1.2rem; margin-bottom: 4px;">📚</span>
+            Library
+          </a>
+          <a href="#" class="mobile-nav-link" data-page="qa" style="display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #666; font-size: 0.8rem;">
+            <span style="font-size: 1.2rem; margin-bottom: 4px;">❓</span>
+            Q&A
+          </a>
+        </div>
+      </nav>
     </div>
+
+    <style>
+      @media (max-width: 768px) {
+        header nav { display: none !important; }
+        nav[style*="position: fixed"] { display: block !important; }
+        main { padding-bottom: 80px !important; }
+      }
+      
+      .nav-link:hover, .mobile-nav-link:hover {
+        color: #3498db !important;
+      }
+      
+      .nav-link.active {
+        color: #3498db !important;
+        border-bottom: 2px solid #3498db !important;
+      }
+      
+      .mobile-nav-link.active {
+        color: #3498db !important;
+      }
+    </style>
   `;
 }
 
@@ -398,82 +414,317 @@ function getPageContent(page) {
   switch (page) {
     case 'home':
       return `
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
-          <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-            <h3 style="color: #2c3e50; margin-bottom: 15px;">Quick Analysis</h3>
-            <p style="color: #7f8c8d; margin-bottom: 20px;">Upload a climbing route photo for instant AI analysis</p>
-            <button class="btn btn-primary">Upload Photo</button>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-bottom: 40px;">
+          <!-- Quick Analysis Card -->
+          <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
+            <div style="display: flex; align-items: center; margin-bottom: 16px;">
+              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                <span style="color: white; font-size: 24px;">📸</span>
+              </div>
+              <h3 style="color: #2c3e50; margin: 0; font-size: 1.3rem; font-weight: 600;">AI Route Analysis</h3>
+            </div>
+            <p style="color: #6c757d; margin-bottom: 24px; line-height: 1.5;">Upload photos of climbing routes for instant AI-powered analysis, difficulty assessment, and hold identification.</p>
+            <button class="btn btn-primary" style="width: 100%;">Start Analysis</button>
           </div>
-          
-          <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-            <h3 style="color: #2c3e50; margin-bottom: 15px;">Recent Routes</h3>
-            <p style="color: #7f8c8d; margin-bottom: 20px;">View your recently analyzed climbing routes</p>
-            <button class="btn btn-secondary">Browse Routes</button>
+
+          <!-- Location Discovery Card -->
+          <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
+            <div style="display: flex; align-items: center; margin-bottom: 16px;">
+              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #2ecc71, #27ae60); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                <span style="color: white; font-size: 24px;">📍</span>
+              </div>
+              <h3 style="color: #2c3e50; margin: 0; font-size: 1.3rem; font-weight: 600;">Find Climbing Spots</h3>
+            </div>
+            <p style="color: #6c757d; margin-bottom: 24px; line-height: 1.5;">Discover climbing gyms and outdoor crags near you with detailed route information and community ratings.</p>
+            <button class="btn btn-success" style="width: 100%;">Explore Map</button>
           </div>
-          
-          <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-            <h3 style="color: #2c3e50; margin-bottom: 15px;">Find Locations</h3>
-            <p style="color: #7f8c8d; margin-bottom: 20px;">Discover climbing spots near you</p>
-            <button class="btn btn-success">Explore Map</button>
-          </div>
-        </div>
-      `;
-    case 'camera':
-      return `
-        <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); text-align: center;">
-          <h2 style="color: #2c3e50; margin-bottom: 20px;">Route Analysis Camera</h2>
-          <p style="color: #7f8c8d; margin-bottom: 30px;">Take or upload a photo of a climbing route for AI analysis</p>
-          <div style="border: 2px dashed #ddd; padding: 60px; border-radius: 12px; margin-bottom: 20px;">
-            <p style="color: #999; font-size: 1.2rem;">Camera functionality will be implemented here</p>
-          </div>
-          <div style="display: flex; gap: 15px; justify-content: center;">
-            <button class="btn btn-primary">Take Photo</button>
-            <button class="btn btn-secondary">Upload from Gallery</button>
-          </div>
-        </div>
-      `;
-    case 'routes':
-      return `
-        <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-          <h2 style="color: #2c3e50; margin-bottom: 20px;">Climbing Routes</h2>
-          <p style="color: #7f8c8d; margin-bottom: 30px;">Browse and manage your analyzed climbing routes</p>
-          <div style="text-align: center; padding: 60px; color: #999;">
-            <p style="font-size: 1.2rem;">Route library will be displayed here</p>
-            <p>Upload your first route to get started!</p>
+
+          <!-- Community Features Card -->
+          <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
+            <div style="display: flex; align-items: center; margin-bottom: 16px;">
+              <div style="width: 48px; height: 48px; background: linear-gradient(135deg, #f39c12, #e67e22); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-right: 16px;">
+                <span style="color: white; font-size: 24px;">⭐</span>
+              </div>
+              <h3 style="color: #2c3e50; margin: 0; font-size: 1.3rem; font-weight: 600;">Rate & Review</h3>
+            </div>
+            <p style="color: #6c757d; margin-bottom: 24px; line-height: 1.5;">Share your climbing experiences and read reviews from the community to find the best routes.</p>
+            <button class="btn" style="width: 100%; background: linear-gradient(135deg, #f39c12, #e67e22); color: white;">View Community</button>
           </div>
         </div>
-      `;
-    case 'library':
-      return `
-        <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-          <h2 style="color: #2c3e50; margin-bottom: 20px;">Climbing Knowledge Library</h2>
-          <p style="color: #7f8c8d; margin-bottom: 30px;">Learn about climbing techniques, grades, and terminology</p>
-          <div style="text-align: center; padding: 60px; color: #999;">
-            <p style="font-size: 1.2rem;">Educational content will be available here</p>
-            <p>Coming soon: technique guides, grade explanations, and more!</p>
-          </div>
-        </div>
-      `;
-    case 'profile':
-      return `
-        <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
-          <h2 style="color: #2c3e50; margin-bottom: 20px;">Profile & Statistics</h2>
-          <p style="color: #7f8c8d; margin-bottom: 30px;">Track your climbing progress and achievements</p>
+
+        <!-- Recent Activity Section -->
+        <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
+          <h2 style="color: #2c3e50; margin: 0 0 24px 0; font-size: 1.5rem; font-weight: 600;">Recent Activity</h2>
           ${isGuest ? `
-            <div style="text-align: center; padding: 60px; background: #f8f9fa; border-radius: 8px;">
-              <p style="font-size: 1.2rem; color: #6c757d; margin-bottom: 20px;">Create an account to track your progress!</p>
-              <button id="exitGuestBtn" class="btn btn-primary">Sign Up Now</button>
+            <div style="text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border-radius: 12px; border: 2px dashed #dee2e6;">
+              <div style="font-size: 48px; margin-bottom: 16px;">🧗‍♀️</div>
+              <h3 style="color: #495057; margin-bottom: 12px;">Start Your Climbing Journey</h3>
+              <p style="color: #6c757d; margin-bottom: 24px;">Sign up to track your routes, save favorites, and join the climbing community.</p>
+              <button id="exitGuestBtn" class="btn btn-primary">Create Account</button>
             </div>
           ` : `
-            <div style="text-align: center; padding: 60px; color: #999;">
-              <p style="font-size: 1.2rem;">Your climbing statistics will appear here</p>
-              <p>Start analyzing routes to build your profile!</p>
+            <div style="text-align: center; padding: 60px 20px; color: #6c757d;">
+              <div style="font-size: 48px; margin-bottom: 16px;">📊</div>
+              <h3 style="color: #495057; margin-bottom: 12px;">Ready to Climb?</h3>
+              <p style="margin-bottom: 24px;">Upload your first climbing route to start building your profile and tracking progress.</p>
+              <button class="btn btn-primary">Upload Route</button>
             </div>
           `}
         </div>
       `;
+
+    case 'camera':
+      return `
+        <div style="background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
+          <div style="text-align: center; margin-bottom: 40px;">
+            <h1 style="color: #2c3e50; margin: 0 0 16px 0; font-size: 2rem; font-weight: 700;">AI Route Analyzer</h1>
+            <p style="color: #6c757d; font-size: 1.1rem; margin: 0;">Upload or capture climbing route photos for intelligent analysis</p>
+          </div>
+
+          <!-- Camera/Upload Area -->
+          <div style="border: 3px dashed #dee2e6; border-radius: 16px; padding: 60px 20px; text-align: center; margin-bottom: 32px; background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
+            <div style="font-size: 64px; margin-bottom: 24px;">📸</div>
+            <h3 style="color: #495057; margin-bottom: 16px; font-size: 1.3rem;">Capture or Upload Route</h3>
+            <p style="color: #6c757d; margin-bottom: 32px; max-width: 400px; margin-left: auto; margin-right: auto;">
+              Take a photo with your device camera or upload an existing image from your gallery for AI analysis.
+            </p>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+              <button class="btn btn-primary" style="padding: 16px 32px; font-size: 1.1rem;">
+                📷 Take Photo
+              </button>
+              <button class="btn btn-secondary" style="padding: 16px 32px; font-size: 1.1rem;">
+                📁 Upload from Gallery
+              </button>
+            </div>
+          </div>
+
+          <!-- Analysis Features -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+            <div style="padding: 24px; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #3498db;">
+              <h4 style="color: #2c3e50; margin: 0 0 12px 0;">🎯 Hold Detection</h4>
+              <p style="color: #6c757d; margin: 0; font-size: 0.95rem;">AI identifies climbing holds and maps the optimal sequence for your route.</p>
+            </div>
+            <div style="padding: 24px; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #27ae60;">
+              <h4 style="color: #2c3e50; margin: 0 0 12px 0;">📊 Difficulty Rating</h4>
+              <p style="color: #6c757d; margin: 0; font-size: 0.95rem;">Get accurate grade estimates using advanced computer vision analysis.</p>
+            </div>
+            <div style="padding: 24px; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #f39c12;">
+              <h4 style="color: #2c3e50; margin: 0 0 12px 0;">💡 Technique Tips</h4>
+              <p style="color: #6c757d; margin: 0; font-size: 0.95rem;">Receive personalized climbing technique recommendations and beta suggestions.</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+    case 'routes':
+      return `
+        <div>
+          <!-- Header -->
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px;">
+            <div>
+              <h1 style="color: #2c3e50; margin: 0 0 8px 0; font-size: 2rem; font-weight: 700;">Climbing Routes</h1>
+              <p style="color: #6c757d; margin: 0;">Discover and explore climbing routes from around the world</p>
+            </div>
+            <button class="btn btn-primary" style="padding: 12px 24px;">Add New Route</button>
+          </div>
+
+          <!-- Filters -->
+          <div style="background: white; padding: 24px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 32px;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; align-items: end;">
+              <div>
+                <label style="display: block; color: #495057; font-weight: 500; margin-bottom: 8px;">Difficulty</label>
+                <select style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px; background: white;">
+                  <option>All Grades</option>
+                  <option>V0-V2 (Beginner)</option>
+                  <option>V3-V5 (Intermediate)</option>
+                  <option>V6-V8 (Advanced)</option>
+                  <option>V9+ (Expert)</option>
+                </select>
+              </div>
+              <div>
+                <label style="display: block; color: #495057; font-weight: 500; margin-bottom: 8px;">Route Type</label>
+                <select style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px; background: white;">
+                  <option>All Types</option>
+                  <option>Bouldering</option>
+                  <option>Sport Climbing</option>
+                  <option>Traditional</option>
+                  <option>Indoor</option>
+                </select>
+              </div>
+              <div>
+                <label style="display: block; color: #495057; font-weight: 500; margin-bottom: 8px;">Location</label>
+                <input type="text" placeholder="Search locations..." style="width: 100%; padding: 10px; border: 2px solid #e1e5e9; border-radius: 8px;">
+              </div>
+              <button class="btn btn-primary">Search Routes</button>
+            </div>
+          </div>
+
+          <!-- Route Grid -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px;">
+            ${Array.from({length: 6}, (_, i) => `
+              <div style="background: white; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9; transition: transform 0.2s ease;">
+                <div style="height: 200px; background: linear-gradient(135deg, #667eea, #764ba2); position: relative; display: flex; align-items: center; justify-content: center;">
+                  <span style="color: white; font-size: 48px;">🧗‍${i % 2 ? '♂️' : '♀️'}</span>
+                  <div style="position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.9); padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; font-weight: 600; color: #2c3e50;">
+                    V${3 + (i % 4)}
+                  </div>
+                </div>
+                <div style="padding: 20px;">
+                  <h3 style="color: #2c3e50; margin: 0 0 8px 0; font-size: 1.2rem;">Route ${i + 1}</h3>
+                  <p style="color: #6c757d; margin: 0 0 12px 0; font-size: 0.9rem;">Sample climbing route description with technique notes and beta information.</p>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <span style="color: #f39c12;">⭐</span>
+                      <span style="color: #495057; font-size: 0.9rem;">4.${2 + (i % 6)}/5</span>
+                    </div>
+                    <span style="color: #6c757d; font-size: 0.85rem;">📍 Location ${i + 1}</span>
+                  </div>
+                  <button class="btn btn-primary" style="width: 100%; font-size: 0.9rem;">View Details</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+    case 'library':
+      return `
+        <div>
+          <!-- Header -->
+          <div style="text-align: center; margin-bottom: 48px;">
+            <h1 style="color: #2c3e50; margin: 0 0 16px 0; font-size: 2.5rem; font-weight: 700;">Climbing Knowledge Library</h1>
+            <p style="color: #6c757d; font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+              Master climbing techniques, understand grading systems, and learn essential terminology from our comprehensive guide.
+            </p>
+          </div>
+
+          <!-- Categories -->
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 48px;">
+            <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9; text-align: center;">
+              <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #3498db, #2980b9); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
+                <span style="color: white; font-size: 28px;">🧗‍♂️</span>
+              </div>
+              <h3 style="color: #2c3e50; margin: 0 0 12px 0; font-size: 1.3rem;">Techniques</h3>
+              <p style="color: #6c757d; margin: 0 0 20px 0;">Learn fundamental and advanced climbing movements, body positioning, and efficiency techniques.</p>
+              <button class="btn btn-primary" style="width: 100%;">Explore Techniques</button>
+            </div>
+
+            <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9; text-align: center;">
+              <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #27ae60, #229954); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
+                <span style="color: white; font-size: 28px;">📊</span>
+              </div>
+              <h3 style="color: #2c3e50; margin: 0 0 12px 0; font-size: 1.3rem;">Grading Systems</h3>
+              <p style="color: #6c757d; margin: 0 0 20px 0;">Understand V-scale, YDS, French, and other international climbing grade systems.</p>
+              <button class="btn btn-success" style="width: 100%;">Learn Grades</button>
+            </div>
+
+            <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9; text-align: center;">
+              <div style="width: 64px; height: 64px; background: linear-gradient(135deg, #f39c12, #e67e22); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
+                <span style="color: white; font-size: 28px;">📚</span>
+              </div>
+              <h3 style="color: #2c3e50; margin: 0 0 12px 0; font-size: 1.3rem;">Terminology</h3>
+              <p style="color: #6c757d; margin: 0 0 20px 0;">Master climbing vocabulary, from basic terms to advanced technical language.</p>
+              <button class="btn" style="width: 100%; background: linear-gradient(135deg, #f39c12, #e67e22); color: white;">Browse Terms</button>
+            </div>
+          </div>
+
+          <!-- Featured Content -->
+          <div style="background: white; padding: 40px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
+            <h2 style="color: #2c3e50; margin: 0 0 24px 0; font-size: 1.8rem; font-weight: 600;">Featured Learning Paths</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+              <div style="padding: 24px; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #3498db;">
+                <h4 style="color: #2c3e50; margin: 0 0 8px 0;">Beginner's Guide</h4>
+                <p style="color: #6c757d; margin: 0 0 12px 0; font-size: 0.9rem;">Start your climbing journey with essential techniques and safety knowledge.</p>
+                <a href="#" style="color: #3498db; text-decoration: none; font-weight: 500;">Start Learning →</a>
+              </div>
+              <div style="padding: 24px; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #27ae60;">
+                <h4 style="color: #2c3e50; margin: 0 0 8px 0;">Advanced Beta Reading</h4>
+                <p style="color: #6c757d; margin: 0 0 12px 0; font-size: 0.9rem;">Master the art of reading routes and understanding movement sequences.</p>
+                <a href="#" style="color: #27ae60; text-decoration: none; font-weight: 500;">Continue →</a>
+              </div>
+              <div style="padding: 24px; background: #f8f9fa; border-radius: 12px; border-left: 4px solid #f39c12;">
+                <h4 style="color: #2c3e50; margin: 0 0 8px 0;">Training Methods</h4>
+                <p style="color: #6c757d; margin: 0 0 12px 0; font-size: 0.9rem;">Develop strength, endurance, and technique through structured training.</p>
+                <a href="#" style="color: #f39c12; text-decoration: none; font-weight: 500;">Explore →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+    case 'qa':
+      return `
+        <div>
+          <!-- Header -->
+          <div style="text-align: center; margin-bottom: 40px;">
+            <h1 style="color: #2c3e50; margin: 0 0 16px 0; font-size: 2.5rem; font-weight: 700;">Climbing Q&A Assistant</h1>
+            <p style="color: #6c757d; font-size: 1.1rem;">Ask our AI assistant any climbing-related questions and get expert guidance</p>
+          </div>
+
+          <!-- Question Input -->
+          <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9; margin-bottom: 32px;">
+            <div style="display: flex; gap: 16px; align-items: end;">
+              <div style="flex: 1;">
+                <label style="display: block; color: #495057; font-weight: 500; margin-bottom: 8px;">Ask a Question</label>
+                <textarea 
+                  placeholder="e.g., How do I improve my footwork on overhangs? What's the difference between V4 and V5 routes?"
+                  style="width: 100%; padding: 16px; border: 2px solid #e1e5e9; border-radius: 12px; font-size: 1rem; min-height: 80px; resize: vertical; font-family: inherit;"
+                ></textarea>
+              </div>
+              <button class="btn btn-primary" style="padding: 16px 32px; font-size: 1rem; white-space: nowrap;">
+                Ask AI
+              </button>
+            </div>
+          </div>
+
+          <!-- Popular Questions -->
+          <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9; margin-bottom: 32px;">
+            <h2 style="color: #2c3e50; margin: 0 0 24px 0; font-size: 1.5rem; font-weight: 600;">Popular Questions</h2>
+            <div style="display: grid; gap: 16px;">
+              ${[
+                { q: "How do I progress from V3 to V4 bouldering?", category: "Training" },
+                { q: "What's the best way to read a climbing route?", category: "Technique" },
+                { q: "How should I warm up before climbing?", category: "Safety" },
+                { q: "What gear do I need for outdoor climbing?", category: "Equipment" },
+                { q: "How do I improve my grip strength?", category: "Training" },
+                { q: "What's the difference between static and dynamic moves?", category: "Technique" }
+              ].map((item, i) => `
+                <div style="padding: 20px; border: 1px solid #e1e5e9; border-radius: 12px; cursor: pointer; transition: all 0.2s ease;" onmouseover="this.style.borderColor='#3498db'; this.style.backgroundColor='#f8f9fa'" onmouseout="this.style.borderColor='#e1e5e9'; this.style.backgroundColor='white'">
+                  <div style="display: flex; justify-content: between; align-items: start; gap: 12px;">
+                    <div style="flex: 1;">
+                      <h4 style="color: #2c3e50; margin: 0 0 8px 0; font-size: 1.1rem;">${item.q}</h4>
+                      <span style="background: #e9ecef; color: #495057; padding: 4px 8px; border-radius: 6px; font-size: 0.8rem; font-weight: 500;">${item.category}</span>
+                    </div>
+                    <span style="color: #3498db; font-size: 1.2rem;">→</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Chat History -->
+          <div style="background: white; padding: 32px; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border: 1px solid #e1e5e9;">
+            <h2 style="color: #2c3e50; margin: 0 0 24px 0; font-size: 1.5rem; font-weight: 600;">Recent Conversations</h2>
+            ${isGuest ? `
+              <div style="text-align: center; padding: 40px 20px; background: #f8f9fa; border-radius: 12px; border: 2px dashed #dee2e6;">
+                <div style="font-size: 48px; margin-bottom: 16px;">💬</div>
+                <h3 style="color: #495057; margin-bottom: 12px;">Save Your Conversations</h3>
+                <p style="color: #6c757d; margin-bottom: 20px;">Sign up to keep track of your Q&A history and get personalized recommendations.</p>
+                <button id="exitGuestBtn" class="btn btn-primary">Create Account</button>
+              </div>
+            ` : `
+              <div style="text-align: center; padding: 40px 20px; color: #6c757d;">
+                <div style="font-size: 48px; margin-bottom: 16px;">🤖</div>
+                <h3 style="color: #495057; margin-bottom: 12px;">Start a Conversation</h3>
+                <p style="margin-bottom: 20px;">Ask your first question to begin building your climbing knowledge base.</p>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
     default:
-      return '<p>Page not found</p>';
+      return '<div style="text-align: center; padding: 60px; color: #6c757d;"><h2>Page not found</h2></div>';
   }
 }
 
