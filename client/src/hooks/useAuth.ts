@@ -12,13 +12,12 @@ interface User {
 }
 
 export function useAuth() {
-  const [isGuest, setIsGuest] = useState(false);
-
-  // Check if user is a guest on mount
-  useEffect(() => {
-    const guestStatus = localStorage.getItem("isGuest");
-    setIsGuest(guestStatus === "true");
-  }, []);
+  const [isGuest, setIsGuest] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem("isGuest") === "true";
+    }
+    return false;
+  });
 
   const { data: user, isLoading, error } = useQuery({
     queryKey: ["/api/auth/me"],
@@ -70,7 +69,7 @@ export function useAuth() {
     localStorage.removeItem("authToken");
     localStorage.removeItem("isGuest");
     setIsGuest(false);
-    window.location.href = "/";
+    window.location.reload();
   };
 
   const isAuthenticated = !!user && !isLoading;

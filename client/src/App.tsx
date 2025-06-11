@@ -49,6 +49,7 @@ function AppContent({ location }: { location: string }) {
     return <Landing />;
   }
 
+  // Show main app for authenticated users or guests
   return (
     <div className="h-screen flex flex-col">
       <Header />

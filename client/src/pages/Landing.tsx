@@ -48,11 +48,12 @@ const Landing = () => {
     },
     onSuccess: (data: any) => {
       localStorage.setItem("authToken", data.token);
+      localStorage.removeItem("isGuest"); // Clear guest mode when logging in
       toast({
         title: "Welcome back!",
         description: "Successfully logged in to Climb Vision.",
       });
-      setLocation("/home");
+      setLocation("/");
     },
     onError: (error: any) => {
       toast({
