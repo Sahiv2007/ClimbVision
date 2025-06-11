@@ -1,0 +1,85 @@
+Full Prompt for Replit AI
+“Please read the entire request carefully and plan your solution before writing any code. I need you to think through each step and be precise.
+
+Project Theme:
+
+Brand: Climbing Vision
+
+Look & Feel: Dark gradient background (black → deep purple), vibrant green accent for text/buttons, clean modern UI, simple green mountain icon in the top-left.
+
+1. Landing Page
+
+Single-screen layout (no vertical scrolling) with generous spacing.
+
+Prominent title + tagline (“Rock Climbing Route Analyzer” / “AI-powered climbing analysis”).
+
+Green mountain icon top-left.
+
+Three main buttons, equally styled:
+
+Sign In
+
+Sign Up
+
+Continue as Guest (slightly smaller or outlined)
+
+Below buttons: a row of 3–4 feature icons/text (e.g. “📷 Photo Grading”, “🧭 Route Discovery”, etc.).
+
+2. Authentication Flows
+
+Sign In:
+
+Offer both Google Sign-In and Email/Password.
+
+Use Firebase Auth for both.
+
+On success, show a toast (“Welcome, [Name]!”) and then redirect to /dashboard.html.
+
+Sign Up:
+
+Email/Password signup with email verification code via Firebase.
+
+On success, toast (“Account created!”) + redirect to dashboard.
+
+Continue as Guest:
+
+Immediately redirect to /dashboard.html.
+
+In guest mode, store { mode: "guest" } in localStorage.
+
+3. Dashboard & Header
+
+On /dashboard.html, implement a simple header bar:
+
+Logo/mountain icon top-left.
+
+If guest, show “Sign In / Sign Up to save progress” button top-right.
+
+If authenticated, show “Logout” button top-right.
+
+Logout must clear Firebase session/localStorage and return to the landing page.
+
+4. Google Popup
+
+Fix any “Illegal URL for new iframe” or 404 errors.
+
+Ensure clicking Google Sign-In opens the correct Firebase popup.
+
+Handle edge cases: popup blocked, user cancels, errors → show clear error toast.
+
+5. Layout Details
+
+Use responsive CSS so everything fits on one viewport height at all desktop/mobile widths.
+
+Balance spacing: not too cramped, not requiring scroll, center vertically/horizontally.
+
+6. Code & Setup Instructions
+
+Show me exactly which files to create/edit (index.html, main.js, dashboard.html, dashboard.js, styles.css).
+
+Include Firebase config snippet and instructions for Replit Secrets.
+
+Provide comments in code explaining each section.
+
+Think through each step before coding, test every button flow, and be careful to match the theme and behaviors exactly.
+
