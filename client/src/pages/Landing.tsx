@@ -137,7 +137,7 @@ const Landing = () => {
       title: "Exploring as Guest",
       description: "You can sign up anytime to save your progress!",
     });
-    setLocation("/home");
+    setLocation("/");
   };
 
   const handleGoogleAuth = () => {

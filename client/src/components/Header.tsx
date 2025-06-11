@@ -1,15 +1,32 @@
-import { User, Settings as SettingsIcon } from "lucide-react";
+import { User, Settings as SettingsIcon, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import ClimbingTerminologyDialog from "./ClimbingTerminologyDialog";
+import { useAuth } from "@/hooks/useAuth";
 
 const Header = () => {
+  const { isGuest, logout } = useAuth();
+
   return (
     <header className="bg-white dark:bg-gray-800 shadow-sm border-b dark:border-gray-700 p-4 flex justify-between items-center z-20">
       <Link href="/">
-        <h1 className="text-xl font-bold text-primary cursor-pointer">ClimbVision</h1>
+        <h1 className="text-xl font-bold text-primary cursor-pointer">Climb Vision</h1>
       </Link>
       <div className="flex items-center space-x-2">
+        {isGuest && (
+          <Button 
+            onClick={() => {
+              localStorage.removeItem("isGuest");
+              logout();
+            }}
+            variant="outline" 
+            size="sm"
+            className="flex items-center gap-1 text-sm bg-blue-50 text-blue-700 hover:bg-blue-100 border-blue-200"
+          >
+            <LogIn className="h-4 w-4" />
+            Sign in to save progress
+          </Button>
+        )}
         <ClimbingTerminologyDialog />
         <Link href="/profile">
           <Button variant="ghost" size="icon" className="rounded-full bg-gray-100 dark:bg-gray-700">

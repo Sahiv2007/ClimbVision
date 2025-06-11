@@ -15,8 +15,9 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
-import { Save, User, MapPin, Compass, Building, TrendingUp, Target, Calendar, Clock, Award, Mountain } from "lucide-react";
+import { Save, User, MapPin, Compass, Building, TrendingUp, Target, Calendar, Clock, Award, Mountain, LogOut } from "lucide-react";
 import { useLocation } from "wouter";
+import { useAuth } from "@/hooks/useAuth";
 import type { ClimbingSession, UserStats, ClimbingGoal } from "@shared/schema";
 
 interface UserProfileData {
@@ -77,6 +78,7 @@ const UserProfile = () => {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
+  const { logout, isGuest } = useAuth();
 
   // Queries for climbing history data (using userId 1 for demo)
   const { data: sessions = [] } = useQuery<ClimbingSession[]>({
@@ -217,11 +219,22 @@ const UserProfile = () => {
     <div className="main-content p-4 pb-20">
       <div className="flex items-center justify-between mb-6">
         <h2 className="text-2xl font-bold">My Profile</h2>
-        {hasChanges && (
-          <Button onClick={saveProfile} className="flex items-center gap-2">
-            <Save className="h-4 w-4" /> Save Changes
-          </Button>
-        )}
+        <div className="flex items-center gap-2">
+          {hasChanges && (
+            <Button onClick={saveProfile} className="flex items-center gap-2">
+              <Save className="h-4 w-4" /> Save Changes
+            </Button>
+          )}
+          {!isGuest && (
+            <Button 
+              variant="outline" 
+              onClick={logout} 
+              className="flex items-center gap-2 text-red-600 hover:text-red-700 hover:bg-red-50"
+            >
+              <LogOut className="h-4 w-4" /> Logout
+            </Button>
+          )}
+        </div>
       </div>
 
       <Tabs defaultValue="profile" className="space-y-4">
