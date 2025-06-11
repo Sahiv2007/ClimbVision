@@ -146,7 +146,38 @@ const Landing = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative">
+      {/* Mountain illustration in top left */}
+      <div className="absolute top-0 left-0 p-6">
+        <svg 
+          width="120" 
+          height="80" 
+          viewBox="0 0 120 80" 
+          className="opacity-80"
+        >
+          {/* Back mountain */}
+          <path 
+            d="M0 80 L30 25 L60 50 L90 20 L120 40 L120 80 Z" 
+            fill="url(#mountainGradient1)" 
+          />
+          {/* Front mountain */}
+          <path 
+            d="M0 80 L25 35 L50 55 L75 30 L100 50 L100 80 Z" 
+            fill="url(#mountainGradient2)" 
+          />
+          <defs>
+            <linearGradient id="mountainGradient1" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#34d399" />
+              <stop offset="100%" stopColor="#059669" />
+            </linearGradient>
+            <linearGradient id="mountainGradient2" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#10b981" />
+              <stop offset="100%" stopColor="#047857" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      
       {/* Main Landing Content */}
       <div className="container mx-auto px-4 py-16 flex flex-col items-center justify-center min-h-screen">
         {/* Hero Section */}
