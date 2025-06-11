@@ -160,31 +160,35 @@ const Landing = () => {
       {/* Main Content - Single Screen Layout */}
       <div className="flex flex-col items-center justify-center min-h-screen px-6 py-16">
         {/* Hero Section */}
-        <div className="text-center max-w-4xl mx-auto mb-12">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent">
-            Climbing Vision
+        <div className="text-center max-w-4xl mx-auto">
+          <h1 className="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent">
+            Climb Vision
           </h1>
           
-          <h2 className="text-2xl md:text-3xl text-white mb-8 font-light">
-            Rock Climbing Route Analyzer
-          </h2>
+          <p className="text-lg text-gray-300 italic mb-6">
+            "The summit is a mindset."
+          </p>
           
-          <p className="text-lg md:text-xl text-gray-300 mb-12 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-white mb-4 font-medium">
             AI-powered climbing analysis that transforms how you approach every route
+          </p>
+          
+          <p className="text-md text-gray-400 mb-12 max-w-2xl mx-auto">
+            Upload photos, get instant route grades, and discover holds with cutting-edge computer vision
           </p>
 
           {/* Main Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+          <div className="flex gap-4 justify-center items-center mb-16">
             <Button 
               onClick={() => setShowSignIn(true)}
-              className="bg-green-500 hover:bg-green-600 text-white px-8 py-3 text-lg font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-green-500/25 min-w-32"
+              className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 text-md rounded-md transition-all duration-300"
             >
-              Sign In
+              Login
             </Button>
             
             <Button 
               onClick={() => setShowSignUp(true)}
-              className="bg-green-500 hover:bg-green-600 text-white px-8 py-3 text-lg font-semibold rounded-lg transition-all duration-300 shadow-lg hover:shadow-green-500/25 min-w-32"
+              className="bg-green-500 hover:bg-green-600 text-white px-6 py-2 text-md rounded-md transition-all duration-300"
             >
               Sign Up
             </Button>
@@ -192,40 +196,55 @@ const Landing = () => {
             <Button 
               onClick={handleContinueAsGuest}
               variant="outline"
-              className="border-green-400 text-green-400 hover:bg-green-400 hover:text-black px-6 py-3 text-md rounded-lg transition-all duration-300 min-w-32"
+              className="border-green-400 text-green-400 hover:bg-green-400 hover:text-black px-6 py-2 text-md rounded-md transition-all duration-300"
             >
-              Continue as Guest
+              View as Guest
             </Button>
           </div>
 
-          {/* Feature Icons Row */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-green-500/20 p-4 rounded-full mb-3">
-                <Camera className="w-6 h-6 text-green-400" />
+          {/* Powered by AI Section */}
+          <div className="mb-12">
+            <h2 className="text-xl font-bold text-green-400 mb-8">
+              Powered by AI
+            </h2>
+            
+            {/* Feature Grid - 2 rows, 3 columns */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+              <div className="flex items-center text-left space-x-3">
+                <Camera className="w-5 h-5 text-green-400 flex-shrink-0" />
+                <span className="text-sm text-white">Photo-based route grading</span>
               </div>
-              <span className="text-sm text-gray-300">📷 Photo Grading</span>
-            </div>
 
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-green-500/20 p-4 rounded-full mb-3">
-                <Compass className="w-6 h-6 text-green-400" />
+              <div className="flex items-center text-left space-x-3">
+                <Target className="w-5 h-5 text-green-400 flex-shrink-0" />
+                <span className="text-sm text-white">AI hold detection</span>
               </div>
-              <span className="text-sm text-gray-300">🧭 Route Discovery</span>
-            </div>
 
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-green-500/20 p-4 rounded-full mb-3">
-                <Target className="w-6 h-6 text-green-400" />
+              <div className="flex items-center text-left space-x-3">
+                <Brain className="w-5 h-5 text-green-400 flex-shrink-0" />
+                <span className="text-sm text-white">Smart difficulty analysis</span>
               </div>
-              <span className="text-sm text-gray-300">🎯 Hold Detection</span>
-            </div>
 
-            <div className="flex flex-col items-center text-center">
-              <div className="bg-green-500/20 p-4 rounded-full mb-3">
-                <Brain className="w-6 h-6 text-green-400" />
+              <div className="flex items-center text-left space-x-3">
+                <svg className="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
+                </svg>
+                <span className="text-sm text-white">Real-time feedback</span>
               </div>
-              <span className="text-sm text-gray-300">🧠 AI Analysis</span>
+
+              <div className="flex items-center text-left space-x-3">
+                <svg className="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
+                </svg>
+                <span className="text-sm text-white">Community insights</span>
+              </div>
+
+              <div className="flex items-center text-left space-x-3">
+                <svg className="w-5 h-5 text-green-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M12 7a1 1 0 110-2h5a1 1 0 011 1v5a1 1 0 11-2 0V8.414l-4.293 4.293a1 1 0 01-1.414 0L8 10.414l-4.293 4.293a1 1 0 01-1.414-1.414l5-5a1 1 0 011.414 0L11 10.586 14.586 7H12z" clipRule="evenodd" />
+                </svg>
+                <span className="text-sm text-white">Route recommendations</span>
+              </div>
             </div>
           </div>
         </div>
