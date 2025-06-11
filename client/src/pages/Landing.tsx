@@ -16,7 +16,6 @@ import {
   X,
   Mail,
   Lock,
-  User,
   Eye,
   EyeOff
 } from "lucide-react";
@@ -149,7 +148,7 @@ const Landing = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-purple-900 to-black text-white overflow-hidden">
+    <div className="min-h-screen bg-black text-white overflow-hidden">
       {/* Header with Mountain Icon */}
       <header className="absolute top-0 left-0 p-6 z-10">
         <div className="flex items-center space-x-3">

@@ -51,7 +51,7 @@ function AppContent({ location }: { location: string }) {
 
   // Show main app for authenticated users or guests
   return (
-    <div className="h-screen flex flex-col bg-gradient-to-br from-black via-purple-900 to-black">
+    <div className="h-screen flex flex-col bg-black">
       <Header />
       <main className="flex-1 relative overflow-hidden text-white transition-colors duration-200">
         <Switch>
