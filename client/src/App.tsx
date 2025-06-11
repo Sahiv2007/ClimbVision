@@ -51,9 +51,9 @@ function AppContent({ location }: { location: string }) {
 
   // Show main app for authenticated users or guests
   return (
-    <div className="h-screen flex flex-col bg-black">
+    <div className="h-screen flex flex-col">
       <Header />
-      <main className="flex-1 relative overflow-hidden text-white transition-colors duration-200">
+      <main className="flex-1 relative overflow-hidden bg-background text-foreground transition-colors duration-200">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/camera" component={CameraView} />

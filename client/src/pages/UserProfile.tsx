@@ -78,24 +78,7 @@ const UserProfile = () => {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const queryClient = useQueryClient();
-  const { user, logout, isGuest } = useAuth();
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-      toast({
-        title: "Logged Out",
-        description: "Successfully logged out of your account.",
-      });
-      setLocation("/");
-    } catch (error) {
-      toast({
-        title: "Logout Error",
-        description: "Failed to log out. Please try again.",
-        variant: "destructive",
-      });
-    }
-  };
+  const { logout, isGuest } = useAuth();
 
   // Queries for climbing history data (using userId 1 for demo)
   const { data: sessions = [] } = useQuery<ClimbingSession[]>({
@@ -245,7 +228,7 @@ const UserProfile = () => {
           {!isGuest && (
             <Button 
               variant="outline" 
-              onClick={handleLogout} 
+              onClick={logout} 
               className="flex items-center gap-2 text-red-600 hover:text-red-700 hover:bg-red-50"
             >
               <LogOut className="h-4 w-4" /> Logout
@@ -263,35 +246,6 @@ const UserProfile = () => {
         </TabsList>
 
         <TabsContent value="profile" className="space-y-4">
-          {/* Firebase User Information Display */}
-          {user && !isGuest && (
-            <Card>
-              <CardHeader>
-                <CardTitle>Account Information</CardTitle>
-                <CardDescription>
-                  Your Firebase authentication details
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center space-x-4">
-                  {user.profileImageUrl && (
-                    <img 
-                      src={user.profileImageUrl} 
-                      alt={user.name} 
-                      className="w-16 h-16 rounded-full"
-                    />
-                  )}
-                  <div>
-                    <h3 className="text-lg font-semibold">{user.name}</h3>
-                    <p className="text-gray-600">{user.email}</p>
-                    <Badge variant={user.emailVerified ? "default" : "secondary"}>
-                      {user.emailVerified ? "Email Verified" : "Email Not Verified"}
-                    </Badge>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
 
       <Card>
         <CardHeader>
@@ -306,17 +260,13 @@ const UserProfile = () => {
             <div className="relative">
               <Input 
                 id="name"
-                value={user && !isGuest ? user.name : profileData.name}
+                value={profileData.name}
                 onChange={(e) => updateField("name", e.target.value)}
                 className="hover:border-primary/50 focus:border-primary"
                 placeholder="Enter your name"
-                disabled={Boolean(user && !user.isGuest)}
               />
               <User className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" />
             </div>
-            {user && !isGuest && (
-              <p className="text-sm text-gray-500">Name is managed by your Google account</p>
-            )}
           </div>
         </CardContent>
       </Card>

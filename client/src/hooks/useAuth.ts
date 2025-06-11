@@ -1,8 +1,9 @@
+import { useQuery } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { useState, useEffect } from "react";
-import { onAuthStateChange, logoutUser, type User as FirebaseUser } from "@/lib/firebase";
 
 interface User {
-  id: string;
+  id: number;
   email: string;
   name: string;
   profileImageUrl?: string;
@@ -11,8 +12,6 @@ interface User {
 }
 
 export function useAuth() {
-  const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [isGuest, setIsGuest] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem("isGuest") === "true";
@@ -20,63 +19,67 @@ export function useAuth() {
     return false;
   });
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChange((firebaseUser: FirebaseUser | null) => {
-      if (firebaseUser) {
-        // User is signed in with Firebase
-        setUser({
-          id: firebaseUser.uid,
-          email: firebaseUser.email || "",
-          name: firebaseUser.displayName || "User",
-          profileImageUrl: firebaseUser.photoURL || undefined,
-          isGuest: false,
-          emailVerified: firebaseUser.emailVerified,
-        });
-        setIsGuest(false);
-        localStorage.removeItem("isGuest");
-      } else if (isGuest) {
-        // User is in guest mode
-        setUser({
-          id: "guest",
+  const { data: user, isLoading, error } = useQuery({
+    queryKey: ["/api/auth/me"],
+    queryFn: async () => {
+      const token = localStorage.getItem("authToken");
+      if (!token && !isGuest) {
+        return null;
+      }
+      
+      if (isGuest) {
+        return {
+          id: 0,
           email: "guest@climbvision.com",
           name: "Guest User",
           isGuest: true,
           emailVerified: true,
-        });
-      } else {
-        // No user signed in
-        setUser(null);
+        };
       }
-      setIsLoading(false);
-    });
 
-    return () => unsubscribe();
-  }, [isGuest]);
+      try {
+        const response = await fetch("/api/auth/me", {
+          method: "GET",
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+          credentials: "include",
+        });
 
-  const logout = async () => {
-    try {
-      await logoutUser();
-      setIsGuest(false);
-      setUser(null);
-    } catch (error) {
-      console.error("Logout error:", error);
-    }
-  };
+        if (!response.ok) {
+          if (response.status === 401) {
+            localStorage.removeItem("authToken");
+            return null;
+          }
+          throw new Error(`${response.status}: ${response.statusText}`);
+        }
 
-  const setGuestMode = () => {
-    setIsGuest(true);
-    localStorage.setItem("isGuest", "true");
+        const data = await response.json();
+        return data.user;
+      } catch (err: any) {
+        localStorage.removeItem("authToken");
+        return null;
+      }
+    },
+    retry: false,
+    enabled: true,
+  });
+
+  const logout = () => {
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("isGuest");
+    setIsGuest(false);
+    window.location.reload();
   };
 
   const isAuthenticated = !!user && !isLoading;
 
   return {
-    user,
+    user: user as User | null,
     isLoading,
     isAuthenticated,
     isGuest,
     logout,
-    setGuestMode,
-    error: null,
+    error,
   };
 }
