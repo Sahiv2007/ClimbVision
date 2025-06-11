@@ -29,8 +29,15 @@ import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
+  getUserById(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  getUserByVerificationToken(token: string): Promise<User | undefined>;
+  getUserByResetToken(token: string): Promise<User | undefined>;
+  createUser(user: any): Promise<User>;
+  verifyUserEmail(userId: number): Promise<void>;
+  setPasswordResetToken(userId: number, token: string, expires: Date): Promise<void>;
+  resetUserPassword(userId: number, hashedPassword: string): Promise<void>;
   
   // Route-related methods
   createRoute(route: InsertRoute): Promise<ClimbingRoute>;
@@ -100,17 +107,93 @@ export class MemStorage implements IStorage {
     return this.users.get(id);
   }
 
+  async getUserById(id: number): Promise<User | undefined> {
+    return this.users.get(id);
+  }
+
   async getUserByUsername(username: string): Promise<User | undefined> {
     return Array.from(this.users.values()).find(
       (user) => user.username === username,
     );
   }
 
-  async createUser(insertUser: InsertUser): Promise<User> {
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.email === email,
+    );
+  }
+
+  async getUserByVerificationToken(token: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.verificationToken === token,
+    );
+  }
+
+  async getUserByResetToken(token: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(
+      (user) => user.resetPasswordToken === token,
+    );
+  }
+
+  async createUser(userData: any): Promise<User> {
     const id = this.currentUserId++;
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      id,
+      email: userData.email,
+      username: userData.username || null,
+      password: userData.password || null,
+      name: userData.name || null,
+      profileImageUrl: userData.profileImageUrl || null,
+      location: userData.location || null,
+      city: userData.city || null,
+      address: userData.address || null,
+      latitude: userData.latitude || null,
+      longitude: userData.longitude || null,
+      preferredGym: userData.preferredGym || null,
+      experience: userData.experience || "Beginner",
+      favoriteClimbingType: userData.favoriteClimbingType || "Bouldering",
+      googleId: userData.googleId || null,
+      emailVerified: userData.emailVerified || false,
+      verificationToken: userData.verificationToken || null,
+      resetPasswordToken: userData.resetPasswordToken || null,
+      resetPasswordExpires: userData.resetPasswordExpires || null,
+      isGuest: userData.isGuest || false,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
     this.users.set(id, user);
     return user;
+  }
+
+  async verifyUserEmail(userId: number): Promise<void> {
+    const user = this.users.get(userId);
+    if (user) {
+      user.emailVerified = true;
+      user.verificationToken = null;
+      user.updatedAt = new Date();
+      this.users.set(userId, user);
+    }
+  }
+
+  async setPasswordResetToken(userId: number, token: string, expires: Date): Promise<void> {
+    const user = this.users.get(userId);
+    if (user) {
+      user.resetPasswordToken = token;
+      user.resetPasswordExpires = expires;
+      user.updatedAt = new Date();
+      this.users.set(userId, user);
+    }
+  }
+
+  async resetUserPassword(userId: number, hashedPassword: string): Promise<void> {
+    const user = this.users.get(userId);
+    if (user) {
+      user.password = hashedPassword;
+      user.resetPasswordToken = null;
+      user.resetPasswordExpires = null;
+      user.updatedAt = new Date();
+      this.users.set(userId, user);
+    }
   }
   
   async createRoute(insertRoute: InsertRoute): Promise<ClimbingRoute> {

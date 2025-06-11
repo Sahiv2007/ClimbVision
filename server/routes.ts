@@ -4,8 +4,11 @@ import { storage } from "./storage";
 import { analyzeClimbingRoute, generateClimbingAnswer } from "./openai";
 import { z } from "zod";
 import { insertRouteSchema, insertCommunityRouteSchema, insertClimbingSessionSchema, insertClimbingGoalSchema } from "@shared/schema";
+import { authRoutes } from "./authRoutes";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Authentication routes
+  app.use('/api/auth', authRoutes);
   // PRIORITY: Rating endpoint FIRST to avoid middleware conflicts
   app.post("/api/ratings/new", (req, res) => {
     console.log("🎯 NEW RATING ENDPOINT HIT!");
