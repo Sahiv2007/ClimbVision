@@ -310,7 +310,7 @@ const UserProfile = () => {
                 onChange={(e) => updateField("name", e.target.value)}
                 className="hover:border-primary/50 focus:border-primary"
                 placeholder="Enter your name"
-                disabled={user && !isGuest}
+                disabled={Boolean(user && !user.isGuest)}
               />
               <User className="absolute right-3 top-2.5 h-5 w-5 text-gray-400" />
             </div>
