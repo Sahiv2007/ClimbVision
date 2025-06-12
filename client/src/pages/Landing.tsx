@@ -261,28 +261,46 @@ const Landing = () => {
           </div>
 
           {/* Powered by AI Section */}
-          <div className="mb-16">
-            <h2 className="text-2xl md:text-3xl font-bold text-emerald-400 mb-12">
+          <div className="mb-12">
+            <h2 className="text-2xl md:text-3xl font-bold text-emerald-400 mb-8">
               Powered by AI
             </h2>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              <div className="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
-                <Camera className="h-12 w-12 text-emerald-400 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Photo Analysis</h3>
-                <p className="text-slate-400">Upload any climbing wall photo and get instant route identification and difficulty assessment</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+              <div className="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
+                <Camera className="h-10 w-10 text-emerald-400 mx-auto mb-3" />
+                <h3 className="text-lg font-semibold mb-2">Photo-Based Route Grading</h3>
+                <p className="text-slate-400 text-sm">Upload climbing wall photos for instant AI-powered route difficulty analysis</p>
               </div>
               
-              <div className="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
-                <Target className="h-12 w-12 text-emerald-400 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Hold Detection</h3>
-                <p className="text-slate-400">Advanced computer vision identifies each hold and suggests optimal climbing sequences</p>
+              <div className="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
+                <Target className="h-10 w-10 text-emerald-400 mx-auto mb-3" />
+                <h3 className="text-lg font-semibold mb-2">AI Hold Detection</h3>
+                <p className="text-slate-400 text-sm">Advanced computer vision identifies climbing holds and optimal hand placements</p>
               </div>
               
-              <div className="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
-                <Brain className="h-12 w-12 text-emerald-400 mx-auto mb-4" />
-                <h3 className="text-xl font-semibold mb-3">Smart Insights</h3>
-                <p className="text-slate-400">Get personalized tips, technique suggestions, and route beta from our AI climbing coach</p>
+              <div className="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
+                <Brain className="h-10 w-10 text-emerald-400 mx-auto mb-3" />
+                <h3 className="text-lg font-semibold mb-2">Smart Difficulty Analysis</h3>
+                <p className="text-slate-400 text-sm">Intelligent grading system using V-scale and YDS climbing standards</p>
+              </div>
+              
+              <div className="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
+                <Zap className="h-10 w-10 text-emerald-400 mx-auto mb-3" />
+                <h3 className="text-lg font-semibold mb-2">Real-Time Feedback</h3>
+                <p className="text-slate-400 text-sm">Instant climbing technique suggestions and movement optimization tips</p>
+              </div>
+              
+              <div className="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
+                <Users className="h-10 w-10 text-emerald-400 mx-auto mb-3" />
+                <h3 className="text-lg font-semibold mb-2">Community Insights</h3>
+                <p className="text-slate-400 text-sm">Share routes, rate climbs, and learn from the climbing community</p>
+              </div>
+              
+              <div className="bg-slate-800/50 p-5 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
+                <TrendingUp className="h-10 w-10 text-emerald-400 mx-auto mb-3" />
+                <h3 className="text-lg font-semibold mb-2">Route Recommendations</h3>
+                <p className="text-slate-400 text-sm">Personalized route suggestions based on your skill level and progress</p>
               </div>
             </div>
           </div>

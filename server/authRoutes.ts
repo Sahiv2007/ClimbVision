@@ -3,6 +3,7 @@ import { z } from "zod";
 import { storage } from "./storage";
 import { 
   generateToken, 
+  verifyToken,
   hashPassword, 
   comparePassword, 
   generateVerificationToken,
@@ -81,6 +82,10 @@ authRoutes.post("/login", async (req, res) => {
     }
 
     // Verify password
+    if (!user.password) {
+      return res.status(401).json({ error: "Invalid email or password" });
+    }
+    
     const isValidPassword = await comparePassword(password, user.password);
     if (!isValidPassword) {
       return res.status(401).json({ error: "Invalid email or password" });
@@ -110,15 +115,22 @@ authRoutes.post("/login", async (req, res) => {
 });
 
 // Get current user endpoint
-authRoutes.get("/me", authMiddleware, async (req: AuthenticatedRequest, res) => {
+authRoutes.get("/me", async (req: AuthenticatedRequest, res) => {
   try {
-    if (!req.user) {
-      return res.status(401).json({ error: "User not found" });
+    const token = req.header('Authorization')?.replace('Bearer ', '');
+    
+    if (!token) {
+      return res.status(401).json({ error: "No token provided" });
     }
 
-    const user = await storage.getUserById(req.user.id);
+    const decoded = verifyToken(token);
+    if (!decoded || !decoded.userId) {
+      return res.status(401).json({ error: "Invalid token" });
+    }
+
+    const user = await storage.getUserById(decoded.userId);
     if (!user) {
-      return res.status(404).json({ error: "User not found" });
+      return res.status(401).json({ error: "User not found" });
     }
 
     res.json({
