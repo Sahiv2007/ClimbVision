@@ -86,7 +86,7 @@ authRoutes.post("/login", async (req, res) => {
       return res.status(401).json({ error: "Invalid email or password" });
     }
     
-    const isValidPassword = await comparePassword(password, user.password);
+    const isValidPassword = await comparePassword(password, user.password as string);
     if (!isValidPassword) {
       return res.status(401).json({ error: "Invalid email or password" });
     }
