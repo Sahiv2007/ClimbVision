@@ -77,11 +77,11 @@ export default function QA() {
     <div className="h-full flex flex-col p-4 max-w-4xl mx-auto">
       <div className="mb-6">
         <h1 className="text-3xl font-bold mb-2 flex items-center gap-2">
-          <MessageCircle className="w-8 h-8 text-blue-600" />
-          Climbing Q&A
+          <Bot className="w-8 h-8 text-primary" />
+          ClimbBot
         </h1>
         <p className="text-muted-foreground">
-          Ask me anything about climbing, workouts, techniques, or how to use this app!
+          Your AI climbing coach - get real-time advice on techniques, route beta, training, and more!
         </p>
       </div>
 

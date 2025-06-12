@@ -170,6 +170,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // API route to update route name
+  app.patch("/api/routes/:id", async (req, res) => {
+    try {
+      const routeId = parseInt(req.params.id);
+      const { name } = req.body;
+      
+      if (!name || typeof name !== 'string') {
+        return res.status(400).json({ message: "Valid route name is required" });
+      }
+      
+      const route = await storage.getRouteById(routeId);
+      if (!route) {
+        return res.status(404).json({ message: "Route not found" });
+      }
+      
+      // Update the route name (this would need to be implemented in storage)
+      const updatedRoute = { ...route, name };
+      // For now, we'll just return the updated route
+      // In a real implementation, you'd save it to the database
+      
+      return res.json(updatedRoute);
+    } catch (error) {
+      console.error("Error updating route:", error);
+      return res.status(500).json({ message: "Failed to update route" });
+    }
+  });
+
   // API route to get popular routes nearby (mock data for now)
   app.get("/api/routes/popular", async (req, res) => {
     try {
