@@ -170,6 +170,67 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // User profile endpoints
+  app.get("/api/user/profile", async (req, res) => {
+    try {
+      const token = req.header('Authorization')?.replace('Bearer ', '');
+      if (!token) {
+        return res.status(401).json({ error: "No token provided" });
+      }
+
+      const decoded = verifyToken(token);
+      const user = await storage.getUser(decoded.userId);
+      
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      res.json({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        location: user.location,
+        city: user.city,
+        address: user.address,
+        latitude: user.latitude,
+        longitude: user.longitude,
+        preferredGym: user.preferredGym,
+        experience: user.experience,
+        favoriteClimbingType: user.favoriteClimbingType,
+      });
+    } catch (error) {
+      console.error("Error fetching user profile:", error);
+      res.status(500).json({ error: "Failed to fetch profile" });
+    }
+  });
+
+  app.patch("/api/user/profile", async (req, res) => {
+    try {
+      const token = req.header('Authorization')?.replace('Bearer ', '');
+      if (!token) {
+        return res.status(401).json({ error: "No token provided" });
+      }
+
+      const decoded = verifyToken(token);
+      const user = await storage.getUser(decoded.userId);
+      
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      // Update user profile fields
+      const updatedUser = await storage.updateUserProfile(decoded.userId, req.body);
+      
+      res.json({
+        message: "Profile updated successfully",
+        user: updatedUser
+      });
+    } catch (error) {
+      console.error("Error updating user profile:", error);
+      res.status(500).json({ error: "Failed to update profile" });
+    }
+  });
+
   // API route to update route name
   app.patch("/api/routes/:id", async (req, res) => {
     try {

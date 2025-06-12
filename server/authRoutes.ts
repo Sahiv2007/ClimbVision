@@ -8,10 +8,11 @@ import {
   comparePassword, 
   generateVerificationToken,
   sendVerificationEmail,
+  sendPasswordResetEmail,
   authMiddleware,
   type AuthenticatedRequest
 } from "./auth";
-import { registerSchema, loginSchema } from "@shared/schema";
+import { registerSchema, loginSchema, resetPasswordSchema, confirmResetSchema } from "@shared/schema";
 
 export const authRoutes = Router();
 
@@ -238,6 +239,73 @@ authRoutes.post("/firebase-login", async (req, res) => {
     });
   } catch (error) {
     console.error("Firebase login error:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// Forgot password endpoint
+authRoutes.post("/forgot-password", async (req, res) => {
+  try {
+    const { email } = resetPasswordSchema.parse(req.body);
+
+    const user = await storage.getUserByEmail(email);
+    if (!user) {
+      // Don't reveal if user exists or not for security
+      return res.json({ message: "If an account with that email exists, a reset code has been sent." });
+    }
+
+    // Generate reset token
+    const resetToken = generateVerificationToken();
+    const resetExpires = new Date(Date.now() + 60 * 60 * 1000); // 1 hour from now
+
+    // Store reset token
+    await storage.setPasswordResetToken(user.id, resetToken, resetExpires);
+
+    // Send reset email
+    try {
+      await sendPasswordResetEmail(email, resetToken);
+    } catch (emailError) {
+      console.error("Failed to send reset email:", emailError);
+      return res.status(500).json({ error: "Failed to send reset email" });
+    }
+
+    res.json({ message: "If an account with that email exists, a reset code has been sent." });
+  } catch (error) {
+    console.error("Forgot password error:", error);
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({ error: "Invalid email address", details: error.errors });
+    }
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
+// Reset password endpoint
+authRoutes.post("/reset-password", async (req, res) => {
+  try {
+    const { token, password } = confirmResetSchema.parse(req.body);
+
+    const user = await storage.getUserByResetToken(token);
+    if (!user) {
+      return res.status(400).json({ error: "Invalid or expired reset token" });
+    }
+
+    // Check if token is expired
+    if (user.resetPasswordExpires && new Date() > user.resetPasswordExpires) {
+      return res.status(400).json({ error: "Reset token has expired" });
+    }
+
+    // Hash new password
+    const hashedPassword = await hashPassword(password);
+
+    // Update password and clear reset token
+    await storage.resetUserPassword(user.id, hashedPassword);
+
+    res.json({ message: "Password has been reset successfully" });
+  } catch (error) {
+    console.error("Reset password error:", error);
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({ error: "Invalid input data", details: error.errors });
+    }
     res.status(500).json({ error: "Internal server error" });
   }
 });
