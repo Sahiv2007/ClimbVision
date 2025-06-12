@@ -32,7 +32,7 @@ const ProfileCompletionPrompt = ({ userProfile, isVisible, onDismiss }: ProfileC
   return (
     <div className="fixed bottom-20 left-4 right-4 z-40 md:left-auto md:right-4 md:w-80">
       <Card className="bg-primary text-primary-foreground shadow-lg">
-        <CardContent className="p-4">
+        <CardContent className="p-4 bg-[#374151]">
           <div className="flex items-start gap-3">
             <User className="h-5 w-5 mt-0.5 flex-shrink-0" />
             <div className="flex-1 min-w-0">
