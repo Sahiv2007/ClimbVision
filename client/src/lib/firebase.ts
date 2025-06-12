@@ -1,7 +1,7 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'firebase/auth';
 
-// Firebase configuration
+// Firebase configuration using Replit Secrets
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -10,6 +10,11 @@ const firebaseConfig = {
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
+
+// Check if Firebase is properly configured
+if (!firebaseConfig.apiKey) {
+  console.error('Firebase configuration missing. Please add your Firebase keys to Replit Secrets.');
+}
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);

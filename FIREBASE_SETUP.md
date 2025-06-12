@@ -28,20 +28,24 @@ This guide will help you set up Google authentication using Firebase for your Cl
 4. Register your app with a nickname (e.g., "climb-vision-web")
 5. Copy the Firebase configuration object
 
-## Step 4: Configure Environment Variables
+## Step 4: Configure Replit Secrets
 
-1. Create a `.env` file in your project root (copy from `.env.example`)
-2. Fill in your Firebase configuration values:
-
-```bash
-# Firebase Configuration
-VITE_FIREBASE_API_KEY=AIzaSyC...
-VITE_FIREBASE_AUTH_DOMAIN=your-project-id.firebaseapp.com
-VITE_FIREBASE_PROJECT_ID=your-project-id
-VITE_FIREBASE_STORAGE_BUCKET=your-project-id.appspot.com
-VITE_FIREBASE_MESSAGING_SENDER_ID=123456789
-VITE_FIREBASE_APP_ID=1:123456789:web:abc123
-```
+1. Open your Replit project and click the **Secrets (🔒)** icon in the left sidebar
+2. Click **Add new secret**, then enter each key/value **without quotes**:
+   - Key: `VITE_FIREBASE_API_KEY`  
+     Value: `AIzaSyC...` (your apiKey from Firebase)
+   - Key: `VITE_FIREBASE_AUTH_DOMAIN`  
+     Value: `your-project-id.firebaseapp.com`
+   - Key: `VITE_FIREBASE_PROJECT_ID`  
+     Value: `your-project-id`
+   - Key: `VITE_FIREBASE_STORAGE_BUCKET`  
+     Value: `your-project-id.appspot.com`
+   - Key: `VITE_FIREBASE_MESSAGING_SENDER_ID`  
+     Value: `123456789`
+   - Key: `VITE_FIREBASE_APP_ID`  
+     Value: `1:123456789:web:abc123`
+3. After entering each one, click **Save**
+4. **Stop** and then **Start** your Replit project to make the new keys available
 
 ## Step 5: Configure Authorized Domains
 
