@@ -15,32 +15,26 @@ import {
   Zap, 
   Users, 
   TrendingUp,
-  Eye,
   Mail,
   Lock,
   User,
-  X
+  X,
+  Eye,
+  EyeOff
 } from "lucide-react";
 
 const Landing = () => {
   const [showLogin, setShowLogin] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
   // Login form state
-  const [loginData, setLoginData] = useState({
-    email: "",
-    password: ""
-  });
+  const [loginData, setLoginData] = useState({ email: "", password: "" });
 
   // Sign up form state
-  const [signUpData, setSignUpData] = useState({
-    email: "",
-    password: "",
-    name: "",
-    confirmPassword: ""
-  });
+  const [signUpData, setSignUpData] = useState({ email: "", password: "", name: "", confirmPassword: "" });
 
   // Login mutation
   const loginMutation = useMutation({
@@ -49,7 +43,7 @@ const Landing = () => {
     },
     onSuccess: (data: any) => {
       localStorage.setItem("authToken", data.token);
-      localStorage.removeItem("isGuest"); // Clear guest mode when logging in
+      localStorage.removeItem("isGuest");
       toast({
         title: "Welcome back!",
         description: "Successfully logged in to Climb Vision.",
@@ -260,47 +254,22 @@ const Landing = () => {
             </h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              {/* Feature Cards */}
-              <div className="flex flex-col items-center text-center p-6">
-                <div className="bg-slate-800/50 p-4 rounded-full mb-4">
-                  <Camera className="w-8 h-8 text-emerald-400" />
-                </div>
-                <h3 className="text-lg font-semibold text-slate-200 mb-2">Photo-based route grading</h3>
+              <div className="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
+                <Camera className="h-12 w-12 text-emerald-400 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Photo Analysis</h3>
+                <p className="text-slate-400">Upload any climbing wall photo and get instant route identification and difficulty assessment</p>
               </div>
-
-              <div className="flex flex-col items-center text-center p-6">
-                <div className="bg-slate-800/50 p-4 rounded-full mb-4">
-                  <Target className="w-8 h-8 text-emerald-400" />
-                </div>
-                <h3 className="text-lg font-semibold text-slate-200 mb-2">AI hold detection</h3>
+              
+              <div className="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
+                <Target className="h-12 w-12 text-emerald-400 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Hold Detection</h3>
+                <p className="text-slate-400">Advanced computer vision identifies each hold and suggests optimal climbing sequences</p>
               </div>
-
-              <div className="flex flex-col items-center text-center p-6">
-                <div className="bg-slate-800/50 p-4 rounded-full mb-4">
-                  <Brain className="w-8 h-8 text-emerald-400" />
-                </div>
-                <h3 className="text-lg font-semibold text-slate-200 mb-2">Smart difficulty analysis</h3>
-              </div>
-
-              <div className="flex flex-col items-center text-center p-6">
-                <div className="bg-slate-800/50 p-4 rounded-full mb-4">
-                  <Zap className="w-8 h-8 text-emerald-400" />
-                </div>
-                <h3 className="text-lg font-semibold text-slate-200 mb-2">Real-time feedback</h3>
-              </div>
-
-              <div className="flex flex-col items-center text-center p-6">
-                <div className="bg-slate-800/50 p-4 rounded-full mb-4">
-                  <Users className="w-8 h-8 text-emerald-400" />
-                </div>
-                <h3 className="text-lg font-semibold text-slate-200 mb-2">Community insights</h3>
-              </div>
-
-              <div className="flex flex-col items-center text-center p-6">
-                <div className="bg-slate-800/50 p-4 rounded-full mb-4">
-                  <TrendingUp className="w-8 h-8 text-emerald-400" />
-                </div>
-                <h3 className="text-lg font-semibold text-slate-200 mb-2">Route recommendations</h3>
+              
+              <div className="bg-slate-800/50 p-6 rounded-xl border border-slate-700 hover:border-emerald-500/50 transition-all duration-300">
+                <Brain className="h-12 w-12 text-emerald-400 mx-auto mb-4" />
+                <h3 className="text-xl font-semibold mb-3">Smart Insights</h3>
+                <p className="text-slate-400">Get personalized tips, technique suggestions, and route beta from our AI climbing coach</p>
               </div>
             </div>
           </div>
@@ -311,26 +280,25 @@ const Landing = () => {
       {showLogin && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
           <Card className="w-full max-w-md bg-slate-800 border-slate-700">
-            <CardHeader className="relative">
-              <Button
-                onClick={() => setShowLogin(false)}
-                variant="ghost"
-                size="sm"
-                className="absolute right-2 top-2 text-slate-400 hover:text-white"
-              >
-                <X className="w-4 h-4" />
-              </Button>
-              <CardTitle className="text-2xl text-center text-white">Welcome Back</CardTitle>
-              <CardDescription className="text-center text-slate-400">
-                Sign in to your Climb Vision account
-              </CardDescription>
+            <CardHeader className="text-center">
+              <CardTitle className="text-2xl font-bold text-white">Welcome Back</CardTitle>
+              <CardDescription className="text-slate-400">Sign in to your Climb Vision account</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+              <Button 
+                onClick={() => setShowLogin(false)}
+                variant="ghost" 
+                size="icon"
+                className="absolute top-4 right-4 text-slate-400 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+
               <form onSubmit={handleLogin} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="email" className="text-slate-200">Email</Label>
+                  <Label htmlFor="email" className="text-slate-300">Email</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                    <Mail className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
                     <Input
                       id="email"
                       type="email"
@@ -342,20 +310,27 @@ const Landing = () => {
                     />
                   </div>
                 </div>
-                
+
                 <div className="space-y-2">
-                  <Label htmlFor="password" className="text-slate-200">Password</Label>
+                  <Label htmlFor="password" className="text-slate-300">Password</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                    <Lock className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
                     <Input
                       id="password"
-                      type="password"
+                      type={showPassword ? "text" : "password"}
                       placeholder="••••••••"
                       value={loginData.password}
                       onChange={(e) => setLoginData(prev => ({ ...prev, password: e.target.value }))}
-                      className="pl-10 bg-slate-700 border-slate-600 text-white placeholder-slate-400"
+                      className="pl-10 pr-10 bg-slate-700 border-slate-600 text-white placeholder-slate-400"
                       required
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-2.5 text-slate-400 hover:text-white"
+                    >
+                      {showPassword ? <EyeOff className="h-5 w-5" /> : <Eye className="h-5 w-5" />}
+                    </button>
                   </div>
                 </div>
 
@@ -411,30 +386,29 @@ const Landing = () => {
       {showSignUp && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
           <Card className="w-full max-w-md bg-slate-800 border-slate-700">
-            <CardHeader className="relative">
-              <Button
-                onClick={() => setShowSignUp(false)}
-                variant="ghost"
-                size="sm"
-                className="absolute right-2 top-2 text-slate-400 hover:text-white"
-              >
-                <X className="w-4 h-4" />
-              </Button>
-              <CardTitle className="text-2xl text-center text-white">Join Climb Vision</CardTitle>
-              <CardDescription className="text-center text-slate-400">
-                Create your account to start analyzing routes
-              </CardDescription>
+            <CardHeader className="text-center">
+              <CardTitle className="text-2xl font-bold text-white">Join Climb Vision</CardTitle>
+              <CardDescription className="text-slate-400">Create your account to get started</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
+              <Button 
+                onClick={() => setShowSignUp(false)}
+                variant="ghost" 
+                size="icon"
+                className="absolute top-4 right-4 text-slate-400 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+
               <form onSubmit={handleSignUp} className="space-y-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name" className="text-slate-200">Full Name</Label>
+                  <Label htmlFor="name" className="text-slate-300">Full Name</Label>
                   <div className="relative">
-                    <User className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                    <User className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
                     <Input
                       id="name"
                       type="text"
-                      placeholder="Your name"
+                      placeholder="Your Name"
                       value={signUpData.name}
                       onChange={(e) => setSignUpData(prev => ({ ...prev, name: e.target.value }))}
                       className="pl-10 bg-slate-700 border-slate-600 text-white placeholder-slate-400"
@@ -444,11 +418,11 @@ const Landing = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="signup-email" className="text-slate-200">Email</Label>
+                  <Label htmlFor="email" className="text-slate-300">Email</Label>
                   <div className="relative">
-                    <Mail className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                    <Mail className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
                     <Input
-                      id="signup-email"
+                      id="email"
                       type="email"
                       placeholder="your@email.com"
                       value={signUpData.email}
@@ -458,13 +432,13 @@ const Landing = () => {
                     />
                   </div>
                 </div>
-                
+
                 <div className="space-y-2">
-                  <Label htmlFor="signup-password" className="text-slate-200">Password</Label>
+                  <Label htmlFor="password" className="text-slate-300">Password</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                    <Lock className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
                     <Input
-                      id="signup-password"
+                      id="password"
                       type="password"
                       placeholder="••••••••"
                       value={signUpData.password}
@@ -476,11 +450,11 @@ const Landing = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="confirm-password" className="text-slate-200">Confirm Password</Label>
+                  <Label htmlFor="confirmPassword" className="text-slate-300">Confirm Password</Label>
                   <div className="relative">
-                    <Lock className="absolute left-3 top-3 w-4 h-4 text-slate-400" />
+                    <Lock className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
                     <Input
-                      id="confirm-password"
+                      id="confirmPassword"
                       type="password"
                       placeholder="••••••••"
                       value={signUpData.confirmPassword}
