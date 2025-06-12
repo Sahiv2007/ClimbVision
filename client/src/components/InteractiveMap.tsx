@@ -102,7 +102,7 @@ const InteractiveMap = ({
         type: "Trad & Sport",
         difficulty: "5.3-5.12d",
         description: "Wisconsin's premier climbing destination with 500-foot quartzite bluffs and over 1,600 routes.",
-        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 10,
@@ -112,7 +112,7 @@ const InteractiveMap = ({
         type: "Trad & Sport",
         difficulty: "5.4-5.11c",
         description: "Classic quartzite climbing on the west side of Devil's Lake with routes like Congratulations and Angel's Crack.",
-        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 11,
@@ -122,7 +122,7 @@ const InteractiveMap = ({
         type: "Trad",
         difficulty: "5.5-5.10d",
         description: "South shore climbing area with excellent traditional routes on solid quartzite.",
-        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 12,
@@ -142,7 +142,7 @@ const InteractiveMap = ({
         type: "Bouldering",
         difficulty: "V0-V8",
         description: "Quartzite bouldering with excellent problems and beautiful prairie views.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 3,
