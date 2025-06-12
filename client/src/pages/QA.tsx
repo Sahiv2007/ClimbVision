@@ -19,9 +19,9 @@ export default function QA() {
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState<QAMessage[]>([
     {
-      id: "welcome",
+      id: "welcome", 
       type: "ai",
-      content: "Hi! I'm your climbing assistant. Ask me anything about climbing techniques, workout planning, route analysis, app features, or general climbing advice!",
+      content: "👋 Hi there! I'm ClimbBot, your AI climbing coach and route advisor. I can help you with climbing techniques, route beta, training advice, gear recommendations, and anything else about climbing. What would you like to know?",
       timestamp: new Date()
     }
   ]);
