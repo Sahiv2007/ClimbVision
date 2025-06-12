@@ -10,12 +10,21 @@ import { Button } from "@/components/ui/button";
 import { Camera, Upload, User, MapPin, Target } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
+import { useQuery } from "@tanstack/react-query";
 import CameraComponent from "@/components/Camera";
+import ProfileCompletionPrompt from "@/components/ProfileCompletionPrompt";
 
 const Home = () => {
   const [showCamera, setShowCamera] = useState(false);
+  const [showPrompt, setShowPrompt] = useState(false);
   const [, setLocation] = useLocation();
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
+
+  // Load user profile data
+  const { data: userProfile } = useQuery({
+    queryKey: ['/api/user/profile'],
+    enabled: isAuthenticated && !!user,
+  });
   
   const handleCameraCapture = (imageSrc: string) => {
     // Navigate to camera view with the captured image
@@ -154,6 +163,13 @@ const Home = () => {
           </Card>
         </Link>
       </div>
+
+      {/* Profile Completion Prompt */}
+      <ProfileCompletionPrompt 
+        userProfile={userProfile}
+        isVisible={isAuthenticated && !showPrompt}
+        onDismiss={() => setShowPrompt(true)}
+      />
     </div>
   );
 };

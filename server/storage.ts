@@ -195,6 +195,23 @@ export class MemStorage implements IStorage {
       this.users.set(userId, user);
     }
   }
+
+  async updateUserProfile(userId: number, profileData: any): Promise<User> {
+    const user = this.users.get(userId);
+    if (!user) {
+      throw new Error("User not found");
+    }
+
+    // Update only the fields that are provided
+    const updatedUser = {
+      ...user,
+      ...profileData,
+      updatedAt: new Date(),
+    };
+
+    this.users.set(userId, updatedUser);
+    return updatedUser;
+  }
   
   async createRoute(insertRoute: InsertRoute): Promise<ClimbingRoute> {
     const id = this.currentRouteId++;

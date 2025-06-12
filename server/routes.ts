@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { analyzeClimbingRoute, generateClimbingAnswer } from "./openai";
+import { verifyToken } from "./auth";
 import { z } from "zod";
 import { insertRouteSchema, insertCommunityRouteSchema, insertClimbingSessionSchema, insertClimbingGoalSchema } from "@shared/schema";
 import { authRoutes } from "./authRoutes";
