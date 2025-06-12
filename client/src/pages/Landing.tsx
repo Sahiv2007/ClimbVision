@@ -7,6 +7,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useLocation } from "wouter";
+import { signInWithGoogle } from "@/lib/firebase";
 import { 
   Camera, 
   Target, 
@@ -141,8 +142,37 @@ const Landing = () => {
     setLocation("/");
   };
 
-  const handleGoogleAuth = () => {
-    window.location.href = "/api/auth/google";
+  const handleGoogleAuth = async () => {
+    try {
+      const user = await signInWithGoogle();
+      
+      // Send Firebase user data to your backend for authentication
+      const response = await apiRequest("POST", "/api/auth/firebase-login", {
+        uid: user.uid,
+        email: user.email,
+        name: user.displayName,
+        photoURL: user.photoURL,
+        firebaseToken: await user.getIdToken()
+      });
+
+      // Store the token and redirect
+      localStorage.setItem("authToken", response.token);
+      localStorage.removeItem("isGuest");
+      
+      toast({
+        title: "Welcome!",
+        description: `Successfully logged in with Google as ${user.displayName}`,
+      });
+      
+      setLocation("/");
+    } catch (error: any) {
+      console.error("Google sign-in error:", error);
+      toast({
+        title: "Google Login Failed",
+        description: error.message || "Failed to sign in with Google",
+        variant: "destructive",
+      });
+    }
   };
 
   return (

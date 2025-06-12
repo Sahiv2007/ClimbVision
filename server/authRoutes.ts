@@ -185,6 +185,51 @@ authRoutes.post("/verify-email", async (req, res) => {
   }
 });
 
+// Firebase Google login endpoint
+authRoutes.post("/firebase-login", async (req, res) => {
+  try {
+    const { uid, email, name, photoURL, firebaseToken } = req.body;
+
+    if (!uid || !email || !firebaseToken) {
+      return res.status(400).json({ error: "Missing required Firebase data" });
+    }
+
+    // Check if user exists, create if not
+    let user = await storage.getUserByEmail(email);
+    
+    if (!user) {
+      // Create new user from Firebase data
+      user = await storage.createUser({
+        email,
+        name: name || "Firebase User",
+        password: "", // No password needed for Firebase users
+        isGuest: false,
+        emailVerified: true, // Firebase handles email verification
+        verificationToken: null,
+      });
+    }
+
+    // Generate JWT token for our app
+    const token = generateToken(user.id);
+
+    res.json({
+      message: "Firebase login successful",
+      token,
+      user: {
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        profileImageUrl: photoURL,
+        isGuest: false,
+        emailVerified: true,
+      },
+    });
+  } catch (error) {
+    console.error("Firebase login error:", error);
+    res.status(500).json({ error: "Internal server error" });
+  }
+});
+
 // Logout endpoint (optional, mainly for clearing any server-side sessions)
 authRoutes.post("/logout", (req, res) => {
   res.json({ message: "Logged out successfully" });
