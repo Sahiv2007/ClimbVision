@@ -7,6 +7,9 @@ import RouteCanvas from "@/components/RouteCanvas";
 import { AnalysisResponse } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { Button } from "@/components/ui/button";
+import { ArrowLeft } from "lucide-react";
+import { useLocation } from "wouter";
 
 const CameraView = () => {
   const [capturedImage, setCapturedImage] = useState<string | null>(null);
@@ -15,6 +18,7 @@ const CameraView = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [analysisProgress, setAnalysisProgress] = useState(0);
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
   
   // Keep track of container size for canvas overlay
   useEffect(() => {
@@ -93,9 +97,31 @@ const CameraView = () => {
     analyzeMutation.reset();
     setAnalysisProgress(0);
   };
+
+  const handleBackToHome = () => {
+    setCapturedImage(null);
+    analyzeMutation.reset();
+    setAnalysisProgress(0);
+    setLocation("/");
+  };
   
   return (
     <div className="main-content relative h-full w-full" ref={containerRef}>
+      {/* Back Button - Always visible when photo is captured or analyzing */}
+      {capturedImage && (
+        <div className="absolute top-4 left-4 z-50">
+          <Button
+            onClick={handleBackToHome}
+            variant="outline"
+            size="sm"
+            className="bg-white/90 backdrop-blur-sm hover:bg-white"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back
+          </Button>
+        </div>
+      )}
+
       {capturedImage ? (
         <div className="h-full">
           <img 

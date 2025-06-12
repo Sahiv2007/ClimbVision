@@ -399,7 +399,7 @@ export class MemStorage implements IStorage {
       {
         userId: 1,
         name: "Devil's Lake - Balanced Rock",
-        image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "5.7",
         gradeType: "YDS",
         routeType: "Trad",
@@ -419,7 +419,7 @@ export class MemStorage implements IStorage {
       {
         userId: 1,
         name: "Holy Hill Boulders",
-        image: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "V3",
         gradeType: "V",
         routeType: "Boulder",
@@ -440,7 +440,7 @@ export class MemStorage implements IStorage {
       {
         userId: 1,
         name: "Blue Mounds - East Face",
-        image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "V4",
         gradeType: "V",
         routeType: "Boulder",
@@ -460,7 +460,7 @@ export class MemStorage implements IStorage {
       {
         userId: 1,
         name: "Sunset Crack",
-        image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        image: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "5.11a",
         gradeType: "YDS",
         routeType: "Trad",

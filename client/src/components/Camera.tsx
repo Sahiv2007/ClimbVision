@@ -1,7 +1,8 @@
 import { useCallback, useRef, useState, useEffect } from "react";
 import Webcam from "react-webcam";
-import { Camera, FlashlightOff, Zap, Image } from "lucide-react";
+import { Camera, FlashlightOff, Zap, Image, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLocation } from "wouter";
 
 interface CameraComponentProps {
   onCapture: (imageSrc: string) => void;
@@ -14,6 +15,7 @@ const CameraComponent = ({ onCapture, onOpenGallery }: CameraComponentProps) => 
   const [hasFlash, setHasFlash] = useState(false);
   const [isFrontCamera, setIsFrontCamera] = useState(false);
   const [facingMode, setFacingMode] = useState<"user" | "environment">("environment");
+  const [, setLocation] = useLocation();
 
   useEffect(() => {
     // Check if device has flash
@@ -56,6 +58,10 @@ const CameraComponent = ({ onCapture, onOpenGallery }: CameraComponentProps) => 
     }
   }, [onCapture]);
 
+  const handleBackToHome = () => {
+    setLocation("/");
+  };
+
   return (
     <div className="relative h-full">
       <Webcam
@@ -69,6 +75,19 @@ const CameraComponent = ({ onCapture, onOpenGallery }: CameraComponentProps) => 
         }}
         className="h-full w-full object-cover"
       />
+
+      {/* Back Button */}
+      <div className="absolute top-4 left-4 z-50">
+        <Button
+          onClick={handleBackToHome}
+          variant="outline"
+          size="sm"
+          className="bg-white/90 backdrop-blur-sm hover:bg-white"
+        >
+          <ArrowLeft className="h-4 w-4 mr-2" />
+          Back
+        </Button>
+      </div>
 
       <div className="absolute bottom-28 inset-x-0 flex justify-center items-center space-x-6 z-30 px-4">
         <Button 
