@@ -48,7 +48,8 @@ const Landing = () => {
         title: "Welcome back!",
         description: "Successfully logged in to Climb Vision.",
       });
-      setLocation("/");
+      setShowLogin(false);
+      window.location.href = "/";
     },
     onError: (error: any) => {
       toast({
@@ -129,11 +130,12 @@ const Landing = () => {
 
   const handleViewAsGuest = () => {
     localStorage.setItem("isGuest", "true");
+    localStorage.removeItem("authToken");
     toast({
       title: "Exploring as Guest",
       description: "You can sign up anytime to save your progress!",
     });
-    setLocation("/");
+    window.location.href = "/";
   };
 
   const handleGoogleAuth = async () => {
@@ -158,12 +160,23 @@ const Landing = () => {
         description: `Successfully logged in with Google as ${user.displayName}`,
       });
       
-      setLocation("/");
+      // Close modals and redirect
+      setShowLogin(false);
+      setShowSignUp(false);
+      window.location.href = "/";
     } catch (error: any) {
       console.error("Google sign-in error:", error);
+      let errorMessage = "Failed to sign in with Google";
+      
+      if (error.code === "auth/unauthorized-domain") {
+        errorMessage = "Please add your current domain to Firebase authorized domains in the Firebase Console under Authentication > Settings > Authorized domains";
+      } else if (error.code === "auth/popup-closed-by-user") {
+        errorMessage = "Sign-in cancelled";
+      }
+      
       toast({
         title: "Google Login Failed",
-        description: error.message || "Failed to sign in with Google",
+        description: errorMessage,
         variant: "destructive",
       });
     }
@@ -278,7 +291,14 @@ const Landing = () => {
 
       {/* Login Modal */}
       {showLogin && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
+        <div 
+          className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setShowLogin(false);
+            }
+          }}
+        >
           <Card className="w-full max-w-md bg-slate-800 border-slate-700">
             <CardHeader className="text-center">
               <CardTitle className="text-2xl font-bold text-white">Welcome Back</CardTitle>
@@ -384,7 +404,14 @@ const Landing = () => {
 
       {/* Sign Up Modal */}
       {showSignUp && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50">
+        <div 
+          className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setShowSignUp(false);
+            }
+          }}
+        >
           <Card className="w-full max-w-md bg-slate-800 border-slate-700">
             <CardHeader className="text-center">
               <CardTitle className="text-2xl font-bold text-white">Join Climb Vision</CardTitle>
