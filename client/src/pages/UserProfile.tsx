@@ -98,15 +98,15 @@ const UserProfile = () => {
   useEffect(() => {
     if (userProfile && isAuthenticated) {
       setProfileData({
-        name: userProfile.name || "",
-        location: userProfile.location || "",
-        city: userProfile.city || "",
-        address: userProfile.address || "",
-        latitude: userProfile.latitude || "",
-        longitude: userProfile.longitude || "",
-        preferredGym: userProfile.preferredGym || "",
-        experience: userProfile.experience || "Beginner",
-        favoriteClimbingType: userProfile.favoriteClimbingType || "Bouldering"
+        name: (userProfile as any).name || "",
+        location: (userProfile as any).location || "",
+        city: (userProfile as any).city || "",
+        address: (userProfile as any).address || "",
+        latitude: (userProfile as any).latitude || "",
+        longitude: (userProfile as any).longitude || "",
+        preferredGym: (userProfile as any).preferredGym || "",
+        experience: (userProfile as any).experience || "Beginner",
+        favoriteClimbingType: (userProfile as any).favoriteClimbingType || "Bouldering"
       });
     } else if (!isAuthenticated) {
       // Reset to default for guests
@@ -574,7 +574,7 @@ const UserProfile = () => {
                   <CardTitle className="text-lg">Hardest Grade</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">{stats?.hardestGrade || "N/A"}</div>
+                  <div className="text-2xl font-bold">{stats?.highestGrade || "N/A"}</div>
                 </CardContent>
               </Card>
               
