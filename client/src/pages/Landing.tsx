@@ -26,6 +26,8 @@ import {
 const Landing = () => {
   const [showLogin, setShowLogin] = useState(false);
   const [showSignUp, setShowSignUp] = useState(false);
+  const [showForgotPassword, setShowForgotPassword] = useState(false);
+  const [showResetPassword, setShowResetPassword] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [, setLocation] = useLocation();
   const { toast } = useToast();
@@ -35,6 +37,14 @@ const Landing = () => {
 
   // Sign up form state
   const [signUpData, setSignUpData] = useState({ email: "", password: "", name: "", confirmPassword: "" });
+
+  // Forgot password state
+  const [forgotPasswordEmail, setForgotPasswordEmail] = useState("");
+  const [resetPasswordData, setResetPasswordData] = useState({ 
+    token: "", 
+    password: "", 
+    confirmPassword: "" 
+  });
 
   // Login mutation
   const loginMutation = useMutation({
@@ -77,6 +87,51 @@ const Landing = () => {
       toast({
         title: "Registration Failed",
         description: error.message || "Failed to create account",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Forgot password mutation
+  const forgotPasswordMutation = useMutation({
+    mutationFn: async (email: string) => {
+      return await apiRequest("POST", "/api/auth/forgot-password", { email });
+    },
+    onSuccess: () => {
+      toast({
+        title: "Reset Email Sent",
+        description: "Check your email for password reset instructions.",
+      });
+      setShowForgotPassword(false);
+      setShowResetPassword(true);
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Reset Failed",
+        description: error.message || "Failed to send reset email",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Reset password mutation
+  const resetPasswordMutation = useMutation({
+    mutationFn: async (data: { token: string; password: string }) => {
+      return await apiRequest("POST", "/api/auth/reset-password", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Password Reset!",
+        description: "Your password has been successfully reset. Please log in.",
+      });
+      setShowResetPassword(false);
+      setShowLogin(true);
+      setResetPasswordData({ token: "", password: "", confirmPassword: "" });
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Reset Failed",
+        description: error.message || "Failed to reset password",
         variant: "destructive",
       });
     },
@@ -125,6 +180,51 @@ const Landing = () => {
       email: signUpData.email,
       password: signUpData.password,
       name: signUpData.name,
+    });
+  };
+
+  const handleForgotPassword = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!forgotPasswordEmail) {
+      toast({
+        title: "Email Required",
+        description: "Please enter your email address",
+        variant: "destructive",
+      });
+      return;
+    }
+    forgotPasswordMutation.mutate(forgotPasswordEmail);
+  };
+
+  const handleResetPassword = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!resetPasswordData.token || !resetPasswordData.password) {
+      toast({
+        title: "Missing Information",
+        description: "Please fill in all fields",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (resetPasswordData.password !== resetPasswordData.confirmPassword) {
+      toast({
+        title: "Password Mismatch",
+        description: "Passwords do not match",
+        variant: "destructive",
+      });
+      return;
+    }
+    if (resetPasswordData.password.length < 6) {
+      toast({
+        title: "Password Too Short",
+        description: "Password must be at least 6 characters",
+        variant: "destructive",
+      });
+      return;
+    }
+    resetPasswordMutation.mutate({
+      token: resetPasswordData.token,
+      password: resetPasswordData.password,
     });
   };
 
@@ -404,7 +504,16 @@ const Landing = () => {
                 Continue with Google
               </Button>
 
-              <div className="text-center">
+              <div className="text-center space-y-2">
+                <button
+                  onClick={() => {
+                    setShowLogin(false);
+                    setShowForgotPassword(true);
+                  }}
+                  className="text-sm text-slate-400 hover:text-slate-300 block w-full"
+                >
+                  Forgot your password?
+                </button>
                 <button
                   onClick={() => {
                     setShowLogin(false);
@@ -413,6 +522,173 @@ const Landing = () => {
                   className="text-sm text-emerald-400 hover:text-emerald-300"
                 >
                   Don't have an account? Sign up
+                </button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Forgot Password Modal */}
+      {showForgotPassword && (
+        <div 
+          className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setShowForgotPassword(false);
+            }
+          }}
+        >
+          <Card className="w-full max-w-md bg-slate-800 border-slate-700">
+            <CardHeader className="text-center">
+              <CardTitle className="text-2xl font-bold text-white">Reset Password</CardTitle>
+              <CardDescription className="text-slate-400">
+                Enter your email address and we'll send you a reset code
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Button 
+                onClick={() => setShowForgotPassword(false)}
+                variant="ghost" 
+                size="icon"
+                className="absolute top-4 right-4 text-slate-400 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+
+              <form onSubmit={handleForgotPassword} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="forgot-email" className="text-slate-300">Email</Label>
+                  <div className="relative">
+                    <Mail className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
+                    <Input
+                      id="forgot-email"
+                      type="email"
+                      placeholder="your@email.com"
+                      value={forgotPasswordEmail}
+                      onChange={(e) => setForgotPasswordEmail(e.target.value)}
+                      className="pl-10 bg-slate-700 border-slate-600 text-white placeholder-slate-400"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <Button 
+                  type="submit" 
+                  className="w-full bg-emerald-600 hover:bg-emerald-700"
+                  disabled={forgotPasswordMutation.isPending}
+                >
+                  {forgotPasswordMutation.isPending ? "Sending..." : "Send Reset Code"}
+                </Button>
+              </form>
+
+              <div className="text-center">
+                <button
+                  onClick={() => {
+                    setShowForgotPassword(false);
+                    setShowLogin(true);
+                  }}
+                  className="text-sm text-emerald-400 hover:text-emerald-300"
+                >
+                  Back to Sign In
+                </button>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      {/* Reset Password Modal */}
+      {showResetPassword && (
+        <div 
+          className="fixed inset-0 bg-black/80 flex items-center justify-center p-4 z-50"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              setShowResetPassword(false);
+            }
+          }}
+        >
+          <Card className="w-full max-w-md bg-slate-800 border-slate-700">
+            <CardHeader className="text-center">
+              <CardTitle className="text-2xl font-bold text-white">Enter Reset Code</CardTitle>
+              <CardDescription className="text-slate-400">
+                Enter the code from your email and create a new password
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Button 
+                onClick={() => setShowResetPassword(false)}
+                variant="ghost" 
+                size="icon"
+                className="absolute top-4 right-4 text-slate-400 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+
+              <form onSubmit={handleResetPassword} className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="reset-token" className="text-slate-300">Reset Code</Label>
+                  <Input
+                    id="reset-token"
+                    type="text"
+                    placeholder="Enter the code from your email"
+                    value={resetPasswordData.token}
+                    onChange={(e) => setResetPasswordData(prev => ({ ...prev, token: e.target.value }))}
+                    className="bg-slate-700 border-slate-600 text-white placeholder-slate-400"
+                    required
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="new-password" className="text-slate-300">New Password</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
+                    <Input
+                      id="new-password"
+                      type="password"
+                      placeholder="••••••••"
+                      value={resetPasswordData.password}
+                      onChange={(e) => setResetPasswordData(prev => ({ ...prev, password: e.target.value }))}
+                      className="pl-10 bg-slate-700 border-slate-600 text-white placeholder-slate-400"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="confirm-new-password" className="text-slate-300">Confirm New Password</Label>
+                  <div className="relative">
+                    <Lock className="absolute left-3 top-2.5 h-5 w-5 text-slate-400" />
+                    <Input
+                      id="confirm-new-password"
+                      type="password"
+                      placeholder="••••••••"
+                      value={resetPasswordData.confirmPassword}
+                      onChange={(e) => setResetPasswordData(prev => ({ ...prev, confirmPassword: e.target.value }))}
+                      className="pl-10 bg-slate-700 border-slate-600 text-white placeholder-slate-400"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <Button 
+                  type="submit" 
+                  className="w-full bg-emerald-600 hover:bg-emerald-700"
+                  disabled={resetPasswordMutation.isPending}
+                >
+                  {resetPasswordMutation.isPending ? "Resetting..." : "Reset Password"}
+                </Button>
+              </form>
+
+              <div className="text-center">
+                <button
+                  onClick={() => {
+                    setShowResetPassword(false);
+                    setShowForgotPassword(true);
+                  }}
+                  className="text-sm text-emerald-400 hover:text-emerald-300"
+                >
+                  Didn't receive code? Send again
                 </button>
               </div>
             </CardContent>
