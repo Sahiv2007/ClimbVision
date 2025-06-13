@@ -47,6 +47,8 @@ const Routes = () => {
   const [activeTab, setActiveTab] = useState<"nearby" | "dream">("nearby");
   const [dreamRoutes, setDreamRoutes] = useState<any[]>([]);
   const [userCoordinates, setUserCoordinates] = useState<[number, number] | null>(null);
+  const [showSearchDropdown, setShowSearchDropdown] = useState(false);
+  const [searchSuggestions, setSearchSuggestions] = useState<string[]>([]);
   const { toast } = useToast();
   
   // Load user profile and dream routes
@@ -289,9 +291,31 @@ const Routes = () => {
     return false;
   };
   
+  // Generate search suggestions based on input
+  const generateSearchSuggestions = (query: string) => {
+    if (query.length === 0) {
+      setSearchSuggestions([]);
+      setShowSearchDropdown(false);
+      return;
+    }
+    
+    const suggestions = wisconsinClimbingAreas
+      .filter(area => 
+        area.name.toLowerCase().includes(query.toLowerCase()) ||
+        area.type.toLowerCase().includes(query.toLowerCase()) ||
+        area.difficulty.toLowerCase().includes(query.toLowerCase())
+      )
+      .map(area => area.name)
+      .slice(0, 8); // Limit to 8 suggestions
+    
+    setSearchSuggestions(suggestions);
+    setShowSearchDropdown(suggestions.length > 0);
+  };
+
   // Handle search with map location update
   const handleSearch = (query: string) => {
     setSearchQuery(query);
+    generateSearchSuggestions(query);
     
     if (query.length > 2) {
       // Search Wisconsin climbing areas
@@ -302,11 +326,20 @@ const Routes = () => {
       if (matchingArea) {
         // Update map location to the found climbing area
         setUserCoordinates([matchingArea.lat, matchingArea.lng]);
-        toast({
-          title: "Location Found!",
-          description: `Map updated to show ${matchingArea.name}`,
-        });
       }
+    }
+  };
+
+  // Handle suggestion selection
+  const handleSuggestionSelect = (suggestion: string) => {
+    setSearchQuery(suggestion);
+    setShowSearchDropdown(false);
+    setSearchSuggestions([]);
+    
+    // Find the selected area and update map
+    const selectedArea = wisconsinClimbingAreas.find(area => area.name === suggestion);
+    if (selectedArea) {
+      setUserCoordinates([selectedArea.lat, selectedArea.lng]);
     }
   };
 
@@ -357,8 +390,33 @@ const Routes = () => {
               className="w-full pl-10 pr-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-700 border-gray-200 dark:border-gray-600"
               value={searchQuery}
               onChange={(e) => handleSearch(e.target.value)}
+              onFocus={() => {
+                if (searchQuery.length > 0) {
+                  generateSearchSuggestions(searchQuery);
+                }
+              }}
+              onBlur={() => {
+                // Delay hiding dropdown to allow for clicks
+                setTimeout(() => setShowSearchDropdown(false), 200);
+              }}
             />
             <Search className="absolute left-3 top-2.5 h-5 w-5 text-gray-400 dark:text-gray-300" />
+            
+            {/* Autocomplete dropdown */}
+            {showSearchDropdown && searchSuggestions.length > 0 && (
+              <div className="absolute top-full left-0 right-0 z-50 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-md shadow-lg max-h-60 overflow-y-auto">
+                {searchSuggestions.map((suggestion, index) => (
+                  <button
+                    key={index}
+                    className="w-full text-left px-4 py-2 hover:bg-gray-100 dark:hover:bg-gray-700 flex items-center space-x-2 border-b border-gray-100 dark:border-gray-700 last:border-b-0"
+                    onClick={() => handleSuggestionSelect(suggestion)}
+                  >
+                    <MapPin className="h-4 w-4 text-gray-400" />
+                    <span className="text-sm">{suggestion}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
           <Button 
             className={`bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-600 p-2 rounded-lg ${showFilters ? 'bg-primary/20 dark:bg-primary/20' : ''}`}
