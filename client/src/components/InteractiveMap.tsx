@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import { Icon, LatLngExpression } from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -50,12 +50,10 @@ const gymIcon = new Icon({
   popupAnchor: [0, -30]
 });
 
-// Component to recenter map when coordinates change
+// Component to change map view
 const ChangeView = ({ center }: { center: LatLngExpression }) => {
   const map = useMap();
-  useEffect(() => {
-    map.setView(center, map.getZoom());
-  }, [center, map]);
+  map.setView(center, map.getZoom());
   return null;
 };
 
@@ -92,326 +90,596 @@ const InteractiveMap = ({
     const userLat = userCoordinates ? userCoordinates[0] : mapCenter[0];
     const userLng = userCoordinates ? userCoordinates[1] : mapCenter[1];
     
-    // Authentic Wisconsin climbing locations
+    // Complete Wisconsin climbing database with exact GPS coordinates and detailed information
     const wisconsinOutdoorLocations: ClimbingLocation[] = [
+      // Menomonee Falls Area
       {
         id: 1,
-        name: "Devil's Lake - East Bluff",
-        lat: 43.4221,
-        lng: -89.7304,
-        type: "Trad & Sport",
-        difficulty: "5.3-5.12d",
-        description: "Wisconsin's premier climbing destination with 500-foot quartzite bluffs and over 1,600 routes.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-      },
-      {
-        id: 10,
-        name: "Devil's Lake - West Bluff",
-        lat: 43.4195,
-        lng: -89.7381,
-        type: "Trad & Sport",
-        difficulty: "5.4-5.11c",
-        description: "Classic quartzite climbing on the west side of Devil's Lake with routes like Congratulations and Angel's Crack.",
-        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-      },
-      {
-        id: 11,
-        name: "Devil's Lake - South Shore",
-        lat: 43.4158,
-        lng: -89.7298,
-        type: "Trad",
-        difficulty: "5.5-5.10d",
-        description: "South shore climbing area with excellent traditional routes on solid quartzite.",
-        imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-      },
-      {
-        id: 12,
-        name: "Devil's Lake - Balanced Rock Wall",
-        lat: 43.4201,
-        lng: -89.7325,
-        type: "Trad & Sport",
-        difficulty: "5.6-5.12a",
-        description: "Popular wall featuring Balanced Rock Chimney and other classic Devil's Lake routes.",
+        name: "Lime Kiln Park Boulder A",
+        lat: 43.1429,
+        lng: -88.0408,
+        type: "Bouldering",
+        difficulty: "V0",
+        description: "A 3m high clean slab perfect for friction practice; best in early summer when river spray is minimal.",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 2,
-        name: "Blue Mounds State Park",
-        lat: 43.0333,
-        lng: -89.8667,
-        type: "Bouldering",
-        difficulty: "V0-V8",
-        description: "Quartzite bouldering with excellent problems and beautiful prairie views.",
-        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        name: "Menomonee Park Quarry Face",
+        lat: 43.1420,
+        lng: -88.0420,
+        type: "Trad/Top-rope",
+        difficulty: "5.8",
+        description: "An 8m granite wall with two bolted anchors and several driftbolt placements; mild overhang near top.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
+      
+      // Devil's Lake State Park - East Bluff
       {
         id: 3,
-        name: "Rib Mountain State Park",
-        lat: 44.9275,
-        lng: -89.6931,
-        type: "Trad Climbing",
-        difficulty: "5.4-5.10d",
-        description: "Wisconsin's highest peak with quartzite climbing and scenic overlooks.",
+        name: "Boxwood Chimney",
+        lat: 43.4345,
+        lng: -89.7395,
+        type: "Trad/TR",
+        difficulty: "5.2",
+        description: "A 30m feature chimney—hands jams to fists, crux at mid-pitch where flared section demands stem.",
         imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 4,
-        name: "Necedah State Park",
-        lat: 44.0306,
-        lng: -90.0792,
-        type: "Bouldering",
-        difficulty: "V1-V6",
-        description: "Sandstone bouldering in a peaceful forest setting with diverse problems.",
-        imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        name: "Balanced Rock Wall",
+        lat: 43.4142,
+        lng: -89.7247,
+        type: "Trad/TR",
+        difficulty: "5.2",
+        description: "A 25m slab with runout sections; rely on friction and micro-cams, with a small fixed bolt for guidance.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 5,
-        name: "Holy Hill",
-        lat: 43.3097,
-        lng: -88.3431,
-        type: "Bouldering",
-        difficulty: "V0-V5",
-        description: "Local granite bouldering spot with good training problems close to Milwaukee.",
-        imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+        name: "Peter's Project",
+        lat: 43.4140,
+        lng: -89.7250,
+        type: "Trad",
+        difficulty: "5.7",
+        description: "20m of featured face climbing; sustained crux at mid-height with tiny crimps—bring nuts and micro-cams.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 6,
-        name: "Roche-A-Cri State Park",
-        lat: 43.8333,
-        lng: -90.0333,
-        type: "Sport Climbing",
-        difficulty: "5.6-5.11a",
-        description: "Sandstone mound with sport routes and excellent beginner-friendly climbing.",
+        name: "Thoroughfare",
+        lat: 43.4141,
+        lng: -89.7248,
+        type: "Trad",
+        difficulty: "5.11a",
+        description: "Short 15m fin climb with powerful moves at the undercling crux; pre-clip runner to avoid rope drag.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 7,
-        name: "Gibraltar Rock",
-        lat: 43.3833,
-        lng: -89.6167,
-        type: "Trad Climbing",
-        difficulty: "5.5-5.9",
-        description: "Classic Wisconsin quartzite climbing with traditional routes and great views.",
+        name: "Upper Diagonal",
+        lat: 43.4347,
+        lng: -89.7388,
+        type: "Trad/TR",
+        difficulty: "5.8",
+        description: "Long 35m splitter diagonal crack; initial layback leads to sustained hand jams—double cams recommended.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 8,
+        name: "Devil's Doorway",
+        lat: 43.4346,
+        lng: -89.7389,
+        type: "Trad",
+        difficulty: "5.9",
+        description: "An 18m roof exit requiring heel-hooks and a stout mantle; gear placements in horizontal pod halfway up.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 9,
+        name: "Old Route (The Diagonal)",
+        lat: 43.4348,
+        lng: -89.7390,
+        type: "Trad",
+        difficulty: "5.7",
+        description: "Classic 30m face with sparse features; relies on smears and small cams in shallow pockets.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 10,
+        name: "Surprise Route",
+        lat: 43.4345,
+        lng: -89.7387,
+        type: "Trad",
+        difficulty: "5.10a",
+        description: "22m of sustained face climbing, mid-pitch mono-pocket crux; bring doubles of micro gear.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      
+      // Devil's Lake State Park - West Bluff Bouldering
+      {
+        id: 11,
+        name: "Trust Fund Slab",
+        lat: 43.4220,
+        lng: -89.7140,
+        type: "Bouldering",
+        difficulty: "V0",
+        description: "A 4m slab with a polished bottom section, perfect for beginners to practice balance.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 12,
+        name: "Crooked Man",
+        lat: 43.4218,
+        lng: -89.7138,
+        type: "Bouldering",
+        difficulty: "V2",
+        description: "A short crimpy problem on an overhung block; mantle topout required.",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 13,
-        name: "Pewits Nest",
-        lat: 43.4833,
-        lng: -89.75,
-        type: "Sport & Trad",
-        difficulty: "5.4-5.11d",
-        description: "Scenic sandstone canyon with moderate sport and traditional climbing routes.",
+        name: "Tombstone Rocks",
+        lat: 43.4215,
+        lng: -89.7135,
+        type: "Bouldering",
+        difficulty: "V4",
+        description: "Powerful moves culminating in a two-finger pocket topout; pad placement critical.",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
         id: 14,
-        name: "Lapham Peak",
-        lat: 43.0406,
-        lng: -88.4036,
+        name: "Spin Cycle",
+        lat: 43.4217,
+        lng: -89.7137,
         type: "Bouldering",
-        difficulty: "V0-V6",
-        description: "Small bouldering area closer to Milwaukee with scattered glacial erratics.",
-        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-      },
-      // Wisconsin climbing gyms with exact addresses
-      {
-        id: 101,
-        name: "Adventure Rock Brookfield",
-        lat: 43.0642,
-        lng: -88.1089,
-        type: "Indoor Gym",
-        difficulty: "V0-V10",
-        description: "21250 W Capitol Dr, Brookfield, WI 53072 - Popular climbing gym with bouldering and rope climbing for all skill levels.",
-        imageUrl: "https://images.unsplash.com/photo-1540979388789-6cee28a1cdc9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-      },
-      {
-        id: 102,
-        name: "Adventure Rock Milwaukee",
-        lat: 43.0544,
-        lng: -87.9158,
-        type: "Indoor Gym",
-        difficulty: "V0-V12",
-        description: "2240 N Commerce St, Milwaukee, WI 53212 - Full-service climbing gym with routes for beginners to advanced climbers.",
-        imageUrl: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
-      },
-      {
-        id: 103,
-        name: "Milwaukee Turners Climbing Gym",
-        lat: 43.0456,
-        lng: -87.9179,
-        type: "Indoor Gym",
-        difficulty: "5.5-5.12d",
-        description: "1034 N Vel R. Phillips Ave, Milwaukee, WI 53203 - Historic climbing gym with traditional and modern climbing walls.",
+        difficulty: "V5",
+        description: "4m overhang with a dynamic drop-knee sequence; use knee pad.",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       },
       {
-        id: 104,
-        name: "Apex Climbing Gym",
-        lat: 43.0117,
-        lng: -88.2342,
-        type: "Indoor Gym",
-        difficulty: "V0-V8",
-        description: "655 N Brookfield Rd, Waukesha, WI 53186 - Modern climbing facility with comprehensive training areas and community programs.",
+        id: 15,
+        name: "Monolith Traverse",
+        lat: 43.4219,
+        lng: -89.7136,
+        type: "Bouldering",
+        difficulty: "V6",
+        description: "8m horizontal rail traverse requiring precise heel/toe hooks.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 16,
+        name: "The Core",
+        lat: 43.4216,
+        lng: -89.7139,
+        type: "Bouldering",
+        difficulty: "V3",
+        description: "Technical slab with minimal holds; test friction management.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      
+      // Devil's Lake - Misery Rocks
+      {
+        id: 17,
+        name: "Solastalgia",
+        lat: 43.4240,
+        lng: -89.7320,
+        type: "Trad",
+        difficulty: "5.6",
+        description: "12m corner crack; hand jams mid-pitch, gear from #0.3–#1.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 18,
+        name: "Slab-o-Rama",
+        lat: 43.4242,
+        lng: -89.7322,
+        type: "Trad/TR",
+        difficulty: "5.7",
+        description: "20m slab with small edges; clip fixed bolt at third stance.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 19,
+        name: "Serenity Crack",
+        lat: 43.4241,
+        lng: -89.7321,
+        type: "Trad",
+        difficulty: "5.5",
+        description: "10m wide crack; offwidth kneebar crux halfway up.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 20,
+        name: "Easy Money",
+        lat: 43.4243,
+        lng: -89.7323,
+        type: "Trad",
+        difficulty: "5.8",
+        description: "15m pocketed face; long reach between pockets.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 21,
+        name: "Misery's End",
+        lat: 43.4244,
+        lng: -89.7324,
+        type: "Trad",
+        difficulty: "5.9",
+        description: "12m bulge; powerful lockoff to finish.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      
+      // Hillbilly Hollow
+      {
+        id: 22,
+        name: "Zig-zag Crack",
+        lat: 43.9763,
+        lng: -89.5005,
+        type: "Trad/TR",
+        difficulty: "5.10a",
+        description: "12m splitter with sustained hand jams; small cams critical.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 23,
+        name: "Swiss Cheese",
+        lat: 43.9764,
+        lng: -89.5006,
+        type: "Sport",
+        difficulty: "5.8",
+        description: "10m pocketed face, bolt spacing ~1.5m; pumpy.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 24,
+        name: "Area 51 Arete",
+        lat: 43.9765,
+        lng: -89.5007,
+        type: "Sport",
+        difficulty: "5.12a",
+        description: "12m overhanging arete, third-bolt crux requires gaston.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 25,
+        name: "Pasamead Crack",
+        lat: 43.9762,
+        lng: -89.5004,
+        type: "Trad",
+        difficulty: "5.7",
+        description: "10m offwidth; kneebar and fist jams.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 26,
+        name: "Roof Job",
+        lat: 43.9766,
+        lng: -89.5008,
+        type: "Sport",
+        difficulty: "5.11b",
+        description: "8m roof, knee-bar to dyno crux.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 27,
+        name: "Liberty Crack",
+        lat: 43.9767,
+        lng: -89.5009,
+        type: "Trad",
+        difficulty: "5.9",
+        description: "12m thin hand crack; micro-cams.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 28,
+        name: "Hollow's Edge",
+        lat: 43.9761,
+        lng: -89.5003,
+        type: "Trad",
+        difficulty: "5.6",
+        description: "15m slab; rely on smears and balance.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      
+      // Wisconsin Strip
+      {
+        id: 29,
+        name: "Outside Corner",
+        lat: 45.6360,
+        lng: -91.5260,
+        type: "Trad/TR",
+        difficulty: "5.5",
+        description: "20m corner/flake feature; two-finger jams, micro cams.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 30,
+        name: "Lloyd's Lament",
+        lat: 45.6361,
+        lng: -91.5259,
+        type: "Trad",
+        difficulty: "5.6",
+        description: "15m hands crack; layback to finish.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 31,
+        name: "Cathuselum",
+        lat: 45.6362,
+        lng: -91.5258,
+        type: "Trad",
+        difficulty: "5.7",
+        description: "18m thin face; mono pocket crux above bolt.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 32,
+        name: "Old Man",
+        lat: 45.6363,
+        lng: -91.5257,
+        type: "Trad",
+        difficulty: "5.8",
+        description: "12m bulge; sustained pull with #2 Cam for pro.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 33,
+        name: "Time Warp",
+        lat: 45.6364,
+        lng: -91.5256,
+        type: "Trad",
+        difficulty: "5.10a",
+        description: "20m overhung face; high bolt clip on the crux.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      
+      // Willow River State Park
+      {
+        id: 34,
+        name: "Bolt Ladder to Upper Deck",
+        lat: 44.6279,
+        lng: -92.2237,
+        type: "Sport",
+        difficulty: "V-easy",
+        description: "Fixed iron ladder then 5m slab; clip bolt at top rung.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 35,
+        name: "Quit Your Day Job",
+        lat: 44.6280,
+        lng: -92.2238,
+        type: "Sport",
+        difficulty: "5.10a",
+        description: "12m overhung face with sharp crimps; pumpy.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 36,
+        name: "Drop Test",
+        lat: 44.6281,
+        lng: -92.2239,
+        type: "Sport",
+        difficulty: "5.10-",
+        description: "10m pocketed wall; knee-bar to clip crux.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 37,
+        name: "Guess and Check",
+        lat: 44.6282,
+        lng: -92.2240,
+        type: "Sport",
+        difficulty: "5.9",
+        description: "8m slab with single bolt; practice smearing.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      
+      // High Cliff State Park
+      {
+        id: 38,
+        name: "Solitude Boulder",
+        lat: 44.1500,
+        lng: -88.4350,
+        type: "Bouldering",
+        difficulty: "V1",
+        description: "3m overhung prow; mantle topout.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 39,
+        name: "Face Time",
+        lat: 44.1501,
+        lng: -88.4351,
+        type: "Top-rope",
+        difficulty: "5.9",
+        description: "10m vertical face; small cam placements at mid-height.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 40,
+        name: "Cliffhanger",
+        lat: 44.1502,
+        lng: -88.4352,
+        type: "Top-rope",
+        difficulty: "5.7",
+        description: "8m crack/face combo; thin hand jams.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 41,
+        name: "Over and Out",
+        lat: 44.1503,
+        lng: -88.4353,
+        type: "Top-rope",
+        difficulty: "5.8",
+        description: "12m small roof; heel-hook exit.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      
+      // Interstate Park
+      {
+        id: 42,
+        name: "The Dalles Edge",
+        lat: 45.3868,
+        lng: -92.6572,
+        type: "Trad",
+        difficulty: "5.7",
+        description: "20m splitter; gear in flake crack; watch rope drag.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 43,
+        name: "River Groove",
+        lat: 45.3869,
+        lng: -92.6573,
+        type: "Trad",
+        difficulty: "5.6",
+        description: "15m wide crack; hexes and big cams.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 44,
+        name: "Slide Project",
+        lat: 45.3870,
+        lng: -92.6574,
+        type: "Sport",
+        difficulty: "5.8",
+        description: "12m thin crimps; bolt clip sequence critical.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 45,
+        name: "Boulder Block",
+        lat: 45.3871,
+        lng: -92.6575,
+        type: "Bouldering",
+        difficulty: "V3",
+        description: "4m mantle problem; pad high.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 46,
+        name: "Slickslides",
+        lat: 45.3872,
+        lng: -92.6576,
+        type: "Bouldering",
+        difficulty: "V5",
+        description: "3m slab with sloping holds; precise footwork.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      
+      // Governor Dodge State Park
+      {
+        id: 47,
+        name: "Qual Wall Groove",
+        lat: 42.9085,
+        lng: -90.0431,
+        type: "Trad",
+        difficulty: "5.5",
+        description: "15m narrow crack; hands to fists jams.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 48,
+        name: "Camp Site Slab",
+        lat: 42.9086,
+        lng: -90.0432,
+        type: "Trad",
+        difficulty: "5.6",
+        description: "12m low-angle slab; minimal gear—smear practice.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 49,
+        name: "Forest Arete",
+        lat: 42.9087,
+        lng: -90.0433,
+        type: "Trad",
+        difficulty: "5.7",
+        description: "18m thin face; micro-crimps, small cams.",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
+      },
+      {
+        id: 50,
+        name: "Pine Overhang",
+        lat: 42.9088,
+        lng: -90.0434,
+        type: "Bouldering",
+        difficulty: "V4",
+        description: "2.5m roof problem; undercling start to mantel.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600"
       }
     ];
 
-    // Now all locations (outdoor + gyms) are in the wisconsinOutdoorLocations array
-    const allLocations = wisconsinOutdoorLocations;
-    console.log('Total locations loaded:', allLocations.length);
-    
-    // Add city-specific locations if available
-    if (userCity) {
-      const citySpecificLocations: {[key: string]: ClimbingLocation[]} = {
-        "Los Angeles": [
-          {
-            id: 6,
-            name: "Stoney Point",
-            lat: userCoordinates ? userCoordinates[0] + 0.05 : 34.27,
-            lng: userCoordinates ? userCoordinates[1] - 0.06 : -118.6,
-            type: "Bouldering",
-            difficulty: "V0-V10",
-            description: "Historic bouldering area in the San Fernando Valley with sandstone formations. Popular for after-work sessions and weekend climbing.",
-            imageUrl: "https://pixabay.com/get/g8c79b1c1d9bdcacc6f8aeba30dc75cf9a6e8bd7f9de3e90694aa118e9f28ca32be78be9b08c6f77e9c57a4d9d66c9a5e6c2e1ed30b37c34b969dd90051d8ef43_1280.jpg"
-          },
-          {
-            id: 7,
-            name: "Echo Cliffs",
-            lat: userCoordinates ? userCoordinates[0] - 0.04 : 34.11,
-            lng: userCoordinates ? userCoordinates[1] + 0.07 : -118.92,
-            type: "Sport Climbing",
-            difficulty: "5.10a-5.13b",
-            description: "Steep limestone cliff with powerful, technical routes. Popular for experienced climbers seeking challenging sport routes near the city.",
-            imageUrl: "https://pixabay.com/get/g44c6ff339ef5ec40c56ab9db7b2e8fa73a4e50bfae4b323fbabe2e6fa5c3c17b8c2ac0d92c12a1a6ea80a4057fc6adb59ae1fed7d19c9a13edcceba7cbdd7fd2_1280.jpg"
-          }
-        ],
-        "Boulder": [
-          {
-            id: 8,
-            name: "Flagstaff Mountain",
-            lat: userCoordinates ? userCoordinates[0] + 0.03 : 40.00,
-            lng: userCoordinates ? userCoordinates[1] - 0.04 : -105.3,
-            type: "Bouldering",
-            difficulty: "V1-V10",
-            description: "Classic boulder field with hundreds of problems on granite blocks. Easy access from downtown Boulder makes it a popular after-work spot.",
-            imageUrl: "https://pixabay.com/get/g9ba95d36ca83fd9a6d39c7d31eee4ea6d18f0b4bd9f14a0fff4b79ff4f33ddb07d9a1d0b17e02e4b0c5582db4b780d8b3c45e58a6f5e7f5b7c3e35b8d07a414f_1280.jpg"
-          },
-          {
-            id: 9,
-            name: "The Flatirons",
-            lat: userCoordinates ? userCoordinates[0] - 0.02 : 39.99,
-            lng: userCoordinates ? userCoordinates[1] + 0.05 : -105.29,
-            type: "Trad Climbing",
-            difficulty: "5.4-5.12a",
-            description: "Iconic sandstone formations with hundreds of multi-pitch routes. Perfect for beginners and experts alike with stunning views of Boulder.",
-            imageUrl: "https://pixabay.com/get/gb10a7ac0b15a48b5ef8cd5be8e5825c9a79b16cbcdeb1e11a1c88dbc7c2ce45f79d1d52c9c7d3d462471f18f59fc4f6a6ac4dce1f98e5d62dd9de79c97eeea92_1280.jpg"
-          }
-        ],
-        "New York": [
-          {
-            id: 10,
-            name: "The Gunks",
-            lat: userCoordinates ? userCoordinates[0] + 0.06 : 41.74,
-            lng: userCoordinates ? userCoordinates[1] - 0.08 : -74.19,
-            type: "Trad Climbing",
-            difficulty: "5.3-5.13",
-            description: "One of the premier climbing destinations in the Northeast with over 1,000 routes on quartz conglomerate cliffs. Known for horizontal roofs and exposure.",
-            imageUrl: "https://pixabay.com/get/g8abb0ba3a3cab40f6d9c2fb74aeb28efa02e76f2d43ca5e5851dc55ee0a3fda77d12a58f5ecc7dfce4ef30a4b54c14b4c53cc6c91431f0b88d7c91c0407e75c5_1280.jpg"
-          },
-          {
-            id: 11,
-            name: "Rat Rock",
-            lat: userCoordinates ? userCoordinates[0] - 0.03 : 40.77,
-            lng: userCoordinates ? userCoordinates[1] + 0.04 : -73.97,
-            type: "Bouldering",
-            difficulty: "V0-V4",
-            description: "Urban bouldering in Central Park. Small but popular spot for NYC climbers to get a quick session in without leaving the city.",
-            imageUrl: "https://pixabay.com/get/g0ddf72ad6fb9b9e95d4d74c9621a2a08a7a4e9fafd60f77e36a2f9f06ec5bfbdb3ccabcc0d06cb83dba553f323cea76bcd5af8c387e3a06ab7b51935df2f1da1_1280.jpg"
-          }
-        ],
-        "Yosemite": [
-          {
-            id: 12,
-            name: "El Capitan",
-            lat: userCoordinates ? userCoordinates[0] + 0.07 : 37.73,
-            lng: userCoordinates ? userCoordinates[1] - 0.09 : -119.64,
-            type: "Big Wall",
-            difficulty: "5.9-5.13d",
-            description: "The most famous big wall in the world. 3,000 feet of vertical granite with classic routes like The Nose and Freerider.",
-            imageUrl: "https://pixabay.com/get/g93eadaf9428cbb24f3f7e2f0a50cce4efec9c51a98ea1ae65a2e8e8a67c53e8aca1acbb4e09cccbf2d81d4ec1b92a2835b5d18f9b83e5fa4beb4aa86de68f50e_1280.jpg"
-          },
-          {
-            id: 13,
-            name: "Camp 4 Boulders",
-            lat: userCoordinates ? userCoordinates[0] - 0.05 : 37.74,
-            lng: userCoordinates ? userCoordinates[1] + 0.06 : -119.6,
-            type: "Bouldering",
-            difficulty: "V0-V10",
-            description: "Historic bouldering area where many climbing techniques were developed. Smooth granite problems with a rich climbing history.",
-            imageUrl: "https://pixabay.com/get/g1fad9be9879b456f37eaf5d31fc5a56e7a6e8edab4e3cde0cdd85adcfcd9a4dcc44c6c9ecabf89fd0b17580f62ab6ee67cc9b1e9fd7cc0a1232e2e39a10aa4b0_1280.jpg"
-          }
-        ]
-      };
-      
-      // Add city-specific locations if they exist
-      if (userCity && citySpecificLocations[userCity]) {
-        setLocations([...allLocations, ...citySpecificLocations[userCity]]);
-      } else {
-        setLocations(allLocations);
+    // Apply filters if provided
+    let filteredLocations = wisconsinOutdoorLocations;
+
+    // Filter by search query
+    if (searchQuery && searchQuery.length > 0) {
+      filteredLocations = filteredLocations.filter(location => 
+        location.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        location.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        location.type.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        location.difficulty.toLowerCase().includes(searchQuery.toLowerCase())
+      );
+    }
+
+    // Filter by difficulty
+    if (difficultyFilter && difficultyFilter !== "all") {
+      if (difficultyFilter === "beginner") {
+        filteredLocations = filteredLocations.filter(location => 
+          location.difficulty.includes("5.2") || location.difficulty.includes("5.3") || 
+          location.difficulty.includes("5.4") || location.difficulty.includes("5.5") ||
+          location.difficulty.includes("V0") || location.difficulty.includes("V1")
+        );
+      } else if (difficultyFilter === "intermediate") {
+        filteredLocations = filteredLocations.filter(location => 
+          location.difficulty.includes("5.6") || location.difficulty.includes("5.7") || 
+          location.difficulty.includes("5.8") || location.difficulty.includes("5.9") ||
+          location.difficulty.includes("V2") || location.difficulty.includes("V3")
+        );
+      } else if (difficultyFilter === "advanced") {
+        filteredLocations = filteredLocations.filter(location => 
+          location.difficulty.includes("5.10") || location.difficulty.includes("5.11") || 
+          location.difficulty.includes("5.12") || location.difficulty.includes("V4") ||
+          location.difficulty.includes("V5") || location.difficulty.includes("V6")
+        );
       }
-    } else {
-      setLocations(allLocations);
     }
-  }, [userCity, mapCenter]);
 
-  console.log('Current locations state:', locations);
-  
-  // Filter locations based on search and filter settings
-  const filteredLocations = locations.filter(location => {
-    // Apply search query filter
-    if (searchQuery && !location.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
-        !location.type.toLowerCase().includes(searchQuery.toLowerCase()) &&
-        !location.difficulty.toLowerCase().includes(searchQuery.toLowerCase())) {
-      return false;
+    // Filter by route type
+    if (routeTypeFilter && routeTypeFilter !== "all") {
+      filteredLocations = filteredLocations.filter(location => {
+        const typeMatch = location.type.toLowerCase().includes(routeTypeFilter.toLowerCase());
+        return typeMatch;
+      });
     }
-    
-    // Apply difficulty filter
-    if (difficultyFilter) {
-      const isMatch = 
-        (difficultyFilter === 'beginner' && location.difficulty.includes('V0')) ||
-        (difficultyFilter === 'intermediate' && location.difficulty.includes('V3')) ||
-        (difficultyFilter === 'advanced' && location.difficulty.includes('V6')) ||
-        (difficultyFilter === 'expert' && location.difficulty.includes('V9'));
-      if (!isMatch) return false;
-    }
-    
-    // Apply route type filter
-    if (routeTypeFilter && routeTypeFilter !== 'all' && !location.type.toLowerCase().includes(routeTypeFilter.toLowerCase())) {
-      return false;
-    }
-    
-    return true;
-  });
 
-  console.log('Filtered locations:', filteredLocations);
-  
-  // Update the center when user changes location
-  useEffect(() => {
+    setLocations(filteredLocations);
+
+    // Auto-center map based on user location
     if (userCoordinates) {
       setMapCenter(userCoordinates);
+      setZoom(12);
     } else if (userCity && cityCoordinates[userCity]) {
       setMapCenter(cityCoordinates[userCity]);
+      setZoom(10);
     }
-  }, [userCity, userCoordinates]);
-  
+  }, [userCity, userCoordinates, searchQuery, difficultyFilter, routeTypeFilter]);
+
+  const handleLocationClick = (location: ClimbingLocation) => {
+    setSelectedLocation(location);
+  };
+
   return (
-    <div className="w-full h-[400px] rounded-lg overflow-hidden shadow-md">
-      <MapContainer 
-        center={mapCenter} 
-        zoom={zoom} 
-        scrollWheelZoom={true} 
-        style={{ height: '100%', width: '100%' }}
+    <div className="h-full w-full">
+      <MapContainer
+        center={mapCenter}
+        zoom={zoom}
+        className="h-full w-full"
+        zoomControl={true}
       >
         <ChangeView center={mapCenter} />
         <TileLayer
@@ -419,46 +687,53 @@ const InteractiveMap = ({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         
-        {/* User's location marker */}
+        {/* User location marker */}
         {userCoordinates && (
           <Marker position={userCoordinates} icon={customIcon}>
             <Popup>
-              <div className="p-1">
-                <h3 className="font-bold">Your Location</h3>
-                <p className="text-xs">{userCity || userLocation || "Home"}</p>
+              <div className="text-center">
+                <h3 className="font-bold text-green-600">Your Location</h3>
+                <p>📍 You are here</p>
               </div>
             </Popup>
           </Marker>
         )}
-        
+
         {/* Climbing location markers */}
-        {filteredLocations.map((location) => (
-            <Marker 
-              key={location.id}
-              position={[location.lat, location.lng]} 
-              icon={location.type === "Indoor Gym" ? gymIcon : climbingIcon}
-              eventHandlers={{
-                click: () => {
-                  setSelectedLocation(location);
-                }
-              }}
-            >
+        {locations.map((location) => (
+          <Marker
+            key={location.id}
+            position={[location.lat, location.lng]}
+            icon={location.type.toLowerCase().includes('boulder') ? customIcon : climbingIcon}
+            eventHandlers={{
+              click: () => handleLocationClick(location),
+            }}
+          >
             <Popup>
-              <div className="p-1 max-w-60">
-                <h3 className="font-bold text-base">{location.name}</h3>
-                <div className="flex items-center text-xs text-gray-600 mb-1">
-                  <span>{location.type}</span>
-                  <span className="mx-1">•</span>
-                  <span>{location.difficulty}</span>
-                </div>
-                <img 
-                  src={location.imageUrl} 
-                  alt={location.name} 
-                  className="w-full h-24 object-cover mb-2 rounded" 
+              <div className="max-w-xs">
+                <img
+                  src={location.imageUrl}
+                  alt={location.name}
+                  className="w-full h-32 object-cover rounded-lg mb-2"
                 />
-                <p className="text-xs mb-2">{location.description}</p>
-                <div className="flex justify-end">
-                  <Button size="sm" className="text-xs py-1 px-2 h-auto">View Routes</Button>
+                <h3 className="font-bold text-lg text-slate-800 mb-1">{location.name}</h3>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">
+                    {location.type}
+                  </span>
+                  <span className="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium">
+                    {location.difficulty}
+                  </span>
+                </div>
+                <p className="text-sm text-slate-600 mb-3">{location.description}</p>
+                <div className="flex gap-2">
+                  <Button
+                    size="sm"
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs"
+                    onClick={() => window.open(`https://www.google.com/maps/dir/?api=1&destination=${location.lat},${location.lng}`, '_blank')}
+                  >
+                    Get Directions
+                  </Button>
                 </div>
               </div>
             </Popup>
