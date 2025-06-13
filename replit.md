@@ -135,6 +135,7 @@ Climb Vision is a full-stack web application that uses AI to analyze climbing ro
   - Implemented different icon types: outdoor routes, bouldering, and gym markers
   - Enhanced search with autocomplete dropdown functionality
   - Added gym filter option to route type filters
+  - Updated MapView.tsx with distinct gym icons for better visual differentiation on map
 
 ## Changelog
 - June 13, 2025. Initial setup

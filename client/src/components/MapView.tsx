@@ -45,13 +45,26 @@ const customIcon = new Icon({
   shadowSize: [41, 41]
 });
 
-// Primary marker icon for climbing locations
+// Primary marker icon for outdoor climbing locations
 const climbingIcon = new Icon({
   iconUrl: "https://cdn-icons-png.flaticon.com/512/9485/9485378.png", 
   iconSize: [30, 30],
   iconAnchor: [15, 30],
   popupAnchor: [0, -30]
 });
+
+// Gym marker icon for indoor climbing facilities
+const gymIcon = new Icon({
+  iconUrl: "https://cdn-icons-png.flaticon.com/512/684/684262.png", 
+  iconSize: [32, 32],
+  iconAnchor: [16, 32],
+  popupAnchor: [0, -32]
+});
+
+// Function to get the appropriate icon based on location category
+const getLocationIcon = (location: ClimbingLocation) => {
+  return location.category === 'gym' ? gymIcon : climbingIcon;
+};
 
 const MapView = ({ 
   userCity, 
@@ -854,7 +867,7 @@ const MapView = ({
           <Marker 
             key={location.id}
             position={[location.lat, location.lng]} 
-            icon={climbingIcon}
+            icon={getLocationIcon(location)}
           >
             <Popup>
               <div className="p-1 max-w-60">
