@@ -277,15 +277,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const sessionData = {
-        ...req.body,
         userId: decoded.userId,
+        routeName: req.body.routeName || "",
+        difficulty: req.body.difficulty || "",
+        routeType: req.body.routeType || "Boulder",
+        location: req.body.location || null,
+        completed: req.body.completed !== undefined ? req.body.completed : true,
+        attempts: req.body.attempts || 1,
+        notes: req.body.notes || null,
+        duration: req.body.duration || null,
+        routeId: req.body.routeId || null,
+        sessionDate: req.body.sessionDate ? new Date(req.body.sessionDate) : new Date(),
       };
 
       const session = await storage.createClimbingSession(sessionData);
       res.json(session);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error creating session:", error);
-      res.status(500).json({ error: "Failed to create session" });
+      res.status(400).json({ error: error.message || "Failed to create session" });
     }
   });
 
@@ -344,15 +353,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const goalData = {
-        ...req.body,
         userId: decoded.userId,
+        description: req.body.description || "",
+        goalType: req.body.goalType || "Grade",
+        targetGrade: req.body.targetGrade || null,
+        targetCount: req.body.targetCount || null,
+        currentProgress: req.body.currentProgress || 0,
+        deadline: req.body.deadline ? new Date(req.body.deadline) : null,
+        completed: req.body.completed !== undefined ? req.body.completed : false,
       };
 
       const goal = await storage.createClimbingGoal(goalData);
       res.json(goal);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error creating goal:", error);
-      res.status(500).json({ error: "Failed to create goal" });
+      res.status(400).json({ error: error.message || "Failed to create goal" });
     }
   });
 

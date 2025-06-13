@@ -73,21 +73,26 @@ export function useAuth() {
   const logout = () => {
     localStorage.removeItem('authToken');
     localStorage.removeItem('isGuest');
+    sessionStorage.removeItem('profilePromptDismissed');
     setUser(null);
     setIsAuthenticated(false);
+    // Force redirect to login screen
+    window.location.href = '/';
   };
 
   const setGuestMode = () => {
-    localStorage.setItem('isGuest', 'true');
     localStorage.removeItem('authToken');
+    localStorage.setItem('isGuest', 'true');
     setUser({ id: 0, email: '', name: 'Guest User', isGuest: true });
     setIsAuthenticated(false);
+    setIsLoading(false);
   };
 
   return {
     user,
     isLoading,
     isAuthenticated,
+    isGuest: user?.isGuest || localStorage.getItem('isGuest') === 'true',
     login,
     logout,
     setGuestMode,

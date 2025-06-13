@@ -46,9 +46,8 @@ const Routes = () => {
   const [routeTypeFilter, setRouteTypeFilter] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<"nearby" | "dream">("nearby");
   const [dreamRoutes, setDreamRoutes] = useState<any[]>([]);
-  const { toast } = useToast();
-  
   const [userCoordinates, setUserCoordinates] = useState<[number, number] | null>(null);
+  const { toast } = useToast();
   
   // Load user profile and dream routes
   useEffect(() => {
