@@ -127,6 +127,15 @@ Climb Vision is a full-stack web application that uses AI to analyze climbing ro
 - OpenAI API key for AI functionality
 - Email credentials for SMTP service
 
+## Recent Changes
+- **June 13, 2025**: Complete map system overhaul with 58 climbing locations
+  - Removed all existing markers and rebuilt clean map infrastructure
+  - Added 50 authentic Wisconsin outdoor climbing routes with exact GPS coordinates
+  - Added 8 climbing gyms across Wisconsin with distinct markers
+  - Implemented different icon types: outdoor routes, bouldering, and gym markers
+  - Enhanced search with autocomplete dropdown functionality
+  - Added gym filter option to route type filters
+
 ## Changelog
 - June 13, 2025. Initial setup
 

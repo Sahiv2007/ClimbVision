@@ -458,6 +458,7 @@ const Routes = () => {
                   <option value="Trad">Trad Climbing</option>
                   <option value="Top Rope">Top Rope</option>
                   <option value="Multi-pitch">Multi-pitch</option>
+                  <option value="gym">Climbing Gyms</option>
                 </select>
               </div>
             </div>
