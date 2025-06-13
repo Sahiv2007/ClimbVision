@@ -17,12 +17,11 @@ const ProfileCompletionPrompt = ({ userProfile, isVisible, onDismiss }: ProfileC
 
   // Check if profile has missing critical information
   const missingFields = [];
-  if (!userProfile?.name) missingFields.push("name");
+  if (!userProfile?.firstName && !userProfile?.lastName && !userProfile?.nickname) missingFields.push("name");
   if (!userProfile?.location && !userProfile?.city) missingFields.push("location");
-  if (!userProfile?.address) missingFields.push("address");
 
-  // Don't show if profile is complete
-  if (missingFields.length === 0) return null;
+  // Don't show if profile is complete or user is not authenticated
+  if (missingFields.length === 0 || !userProfile) return null;
 
   const handleCompleteProfile = () => {
     onDismiss();

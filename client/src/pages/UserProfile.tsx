@@ -21,7 +21,9 @@ import { useAuth } from "@/hooks/useAuth";
 import type { ClimbingSession, UserStats, ClimbingGoal } from "@shared/schema";
 
 interface UserProfileData {
-  name: string;
+  firstName: string;
+  lastName: string;
+  nickname: string;
   location: string;
   city: string;
   address: string;
@@ -33,7 +35,9 @@ interface UserProfileData {
 }
 
 const DEFAULT_PROFILE: UserProfileData = {
-  name: "",
+  firstName: "",
+  lastName: "",
+  nickname: "",
   location: "",
   city: "",
   address: "",
@@ -98,7 +102,9 @@ const UserProfile = () => {
   useEffect(() => {
     if (userProfile && isAuthenticated) {
       setProfileData({
-        name: (userProfile as any).name || "",
+        firstName: (userProfile as any).firstName || "",
+        lastName: (userProfile as any).lastName || "",
+        nickname: (userProfile as any).nickname || "",
         location: (userProfile as any).location || "",
         city: (userProfile as any).city || "",
         address: (userProfile as any).address || "",
@@ -359,12 +365,32 @@ const UserProfile = () => {
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="name">Full Name</Label>
+                  <Label htmlFor="firstName">First Name</Label>
                   <Input
-                    id="name"
-                    value={profileData.name}
-                    onChange={(e) => handleInputChange('name', e.target.value)}
-                    placeholder="Enter your name"
+                    id="firstName"
+                    value={profileData.firstName}
+                    onChange={(e) => handleInputChange('firstName', e.target.value)}
+                    placeholder="Enter your first name"
+                    disabled={isGuest}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="lastName">Last Name</Label>
+                  <Input
+                    id="lastName"
+                    value={profileData.lastName}
+                    onChange={(e) => handleInputChange('lastName', e.target.value)}
+                    placeholder="Enter your last name"
+                    disabled={isGuest}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="nickname">Nickname</Label>
+                  <Input
+                    id="nickname"
+                    value={profileData.nickname}
+                    onChange={(e) => handleInputChange('nickname', e.target.value)}
+                    placeholder="What should we call you?"
                     disabled={isGuest}
                   />
                 </div>
