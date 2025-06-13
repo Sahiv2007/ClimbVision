@@ -44,8 +44,7 @@ const ProfileCompletionPrompt = ({ userProfile, isVisible, onDismiss }: ProfileC
                 <Button
                   onClick={handleCompleteProfile}
                   size="sm"
-                  variant="secondary"
-                  className="text-xs h-7"
+                  className="text-xs h-7 bg-[#248a5e]"
                 >
                   Complete Profile
                 </Button>

@@ -21,7 +21,7 @@ const Header = () => {
             }}
             variant="outline" 
             size="sm"
-            className="flex items-center gap-1 text-sm bg-blue-50 text-blue-700 hover:bg-blue-100 border-blue-200"
+            className="flex items-center gap-1 text-sm hover:bg-blue-100 border-blue-200 bg-[#24a86a] pl-[12px] pr-[12px] text-[#e7ebef]"
           >
             <LogIn className="h-4 w-4" />
             Sign in to save progress

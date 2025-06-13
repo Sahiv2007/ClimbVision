@@ -1,85 +1,95 @@
-import { useQuery } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
-import { useState, useEffect } from "react";
+import { useState, useEffect } from 'react';
 
 interface User {
   id: number;
   email: string;
   name: string;
-  profileImageUrl?: string;
-  isGuest: boolean;
-  emailVerified: boolean;
+  firstName?: string;
+  lastName?: string;
+  nickname?: string;
+  isGuest?: boolean;
 }
 
 export function useAuth() {
-  const [isGuest, setIsGuest] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem("isGuest") === "true";
-    }
-    return false;
-  });
+  const [user, setUser] = useState<User | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
 
-  const { data: user, isLoading, error } = useQuery({
-    queryKey: ["/api/auth/me"],
-    queryFn: async () => {
-      const token = localStorage.getItem("authToken");
-      if (!token && !isGuest) {
-        return null;
-      }
+  useEffect(() => {
+    const checkAuth = async () => {
+      const token = localStorage.getItem('authToken');
+      const isGuest = localStorage.getItem('isGuest') === 'true';
       
       if (isGuest) {
-        return {
-          id: 0,
-          email: "guest@climbvision.com",
-          name: "Guest User",
-          isGuest: true,
-          emailVerified: true,
-        };
+        setUser({ id: 0, email: '', name: 'Guest User', isGuest: true });
+        setIsAuthenticated(false);
+        setIsLoading(false);
+        return;
+      }
+
+      if (!token) {
+        setUser(null);
+        setIsAuthenticated(false);
+        setIsLoading(false);
+        return;
       }
 
       try {
-        const response = await fetch("/api/auth/me", {
-          method: "GET",
+        const response = await fetch('/api/auth/me', {
           headers: {
-            Authorization: `Bearer ${token}`,
+            'Authorization': `Bearer ${token}`,
           },
-          credentials: "include",
         });
 
-        if (!response.ok) {
-          if (response.status === 401) {
-            localStorage.removeItem("authToken");
-            return null;
-          }
-          throw new Error(`${response.status}: ${response.statusText}`);
+        if (response.ok) {
+          const userData = await response.json();
+          setUser(userData);
+          setIsAuthenticated(true);
+        } else {
+          localStorage.removeItem('authToken');
+          setUser(null);
+          setIsAuthenticated(false);
         }
-
-        const data = await response.json();
-        return data.user;
-      } catch (err: any) {
-        localStorage.removeItem("authToken");
-        return null;
+      } catch (error) {
+        console.error('Auth check failed:', error);
+        localStorage.removeItem('authToken');
+        setUser(null);
+        setIsAuthenticated(false);
+      } finally {
+        setIsLoading(false);
       }
-    },
-    retry: false,
-    enabled: true,
-  });
+    };
 
-  const logout = () => {
-    localStorage.removeItem("authToken");
-    localStorage.removeItem("isGuest");
-    setIsGuest(false);
-    window.location.reload();
+    checkAuth();
+  }, []);
+
+  const login = (token: string, userData: User) => {
+    localStorage.setItem('authToken', token);
+    localStorage.removeItem('isGuest');
+    setUser(userData);
+    setIsAuthenticated(true);
   };
 
-  const isAuthenticated = !!user && !isLoading;
+  const logout = () => {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('isGuest');
+    setUser(null);
+    setIsAuthenticated(false);
+  };
+
+  const setGuestMode = () => {
+    localStorage.setItem('isGuest', 'true');
+    localStorage.removeItem('authToken');
+    setUser({ id: 0, email: '', name: 'Guest User', isGuest: true });
+    setIsAuthenticated(false);
+  };
 
   return {
-    user: user as User | null,
+    user,
     isLoading,
     isAuthenticated,
-    isGuest,
+    login,
     logout,
-    error,
+    setGuestMode,
   };
 }

@@ -7,7 +7,10 @@ export const users = pgTable("users", {
   email: text("email").notNull().unique(),
   username: text("username").unique(),
   password: text("password"), // Optional for OAuth users
-  name: text("name"),
+  firstName: text("first_name"),
+  lastName: text("last_name"),
+  nickname: text("nickname"),
+  name: text("name"), // Keep for backwards compatibility
   profileImageUrl: text("profile_image_url"),
   location: text("location"), // Zip/postal code
   city: text("city"),
