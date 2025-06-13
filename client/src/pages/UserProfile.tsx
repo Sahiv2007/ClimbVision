@@ -274,6 +274,7 @@ const UserProfile = () => {
   const handleLogout = () => {
     localStorage.removeItem("authToken");
     localStorage.removeItem("isGuest");
+    sessionStorage.removeItem("profilePromptDismissed");
     toast({
       title: "Logged Out",
       description: "You have been successfully logged out.",

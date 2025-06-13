@@ -45,8 +45,7 @@ const CameraView = () => {
       
       try {
         const response = await apiRequest("POST", "/api/analyze", { image: imageData });
-        const data = await response.json();
-        return data as AnalysisResponse;
+        return response as AnalysisResponse;
       } finally {
         clearInterval(progressInterval);
         setAnalysisProgress(100);

@@ -16,7 +16,9 @@ import ProfileCompletionPrompt from "@/components/ProfileCompletionPrompt";
 
 const Home = () => {
   const [showCamera, setShowCamera] = useState(false);
-  const [showPrompt, setShowPrompt] = useState(false);
+  const [promptDismissed, setPromptDismissed] = useState(() => {
+    return sessionStorage.getItem('profilePromptDismissed') === 'true';
+  });
   const [, setLocation] = useLocation();
   const { user, isAuthenticated } = useAuth();
 
@@ -25,6 +27,11 @@ const Home = () => {
     queryKey: ['/api/user/profile'],
     enabled: isAuthenticated && !!user,
   });
+
+  const handlePromptDismiss = () => {
+    setPromptDismissed(true);
+    sessionStorage.setItem('profilePromptDismissed', 'true');
+  };
   
   const handleCameraCapture = (imageSrc: string) => {
     // Navigate to camera view with the captured image
@@ -72,7 +79,9 @@ const Home = () => {
             </div>
             <div className="flex-1">
               <h2 className="text-xl font-bold">
-                {user?.name ? `Welcome back, ${user.name}!` : 'Welcome to ClimbVision!'}
+                {isAuthenticated && userProfile ? 
+                  `Welcome back, ${userProfile.nickname || userProfile.firstName || 'Climber'}!` : 
+                  'Welcome to ClimbVision!'}
               </h2>
               <p className="text-gray-500 dark:text-gray-400">
                 {user?.isGuest ? 'Exploring as guest' : 'Ready to analyze some routes?'}
@@ -167,8 +176,8 @@ const Home = () => {
       {/* Profile Completion Prompt */}
       <ProfileCompletionPrompt 
         userProfile={userProfile}
-        isVisible={isAuthenticated && !showPrompt}
-        onDismiss={() => setShowPrompt(true)}
+        isVisible={isAuthenticated && !promptDismissed}
+        onDismiss={handlePromptDismiss}
       />
     </div>
   );

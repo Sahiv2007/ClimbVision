@@ -192,6 +192,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json({
         id: user.id,
+        firstName: user.firstName,
+        lastName: user.lastName,
+        nickname: user.nickname,
         name: user.name,
         email: user.email,
         location: user.location,
