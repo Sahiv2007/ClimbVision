@@ -658,6 +658,8 @@ const InteractiveMap = ({
     }
 
     setLocations(filteredLocations);
+    console.log('InteractiveMap: Setting locations count:', filteredLocations.length);
+    console.log('InteractiveMap: Sample locations:', filteredLocations.slice(0, 3));
 
     // Auto-center map based on user location
     if (userCoordinates) {
@@ -700,45 +702,48 @@ const InteractiveMap = ({
         )}
 
         {/* Climbing location markers */}
-        {locations.map((location) => (
-          <Marker
-            key={location.id}
-            position={[location.lat, location.lng]}
-            icon={location.type.toLowerCase().includes('boulder') ? customIcon : climbingIcon}
-            eventHandlers={{
-              click: () => handleLocationClick(location),
-            }}
-          >
-            <Popup>
-              <div className="max-w-xs">
-                <img
-                  src={location.imageUrl}
-                  alt={location.name}
-                  className="w-full h-32 object-cover rounded-lg mb-2"
-                />
-                <h3 className="font-bold text-lg text-slate-800 mb-1">{location.name}</h3>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">
-                    {location.type}
-                  </span>
-                  <span className="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium">
-                    {location.difficulty}
-                  </span>
+        {locations.map((location) => {
+          console.log('Rendering marker for:', location.name, 'at', location.lat, location.lng);
+          return (
+            <Marker
+              key={location.id}
+              position={[location.lat, location.lng]}
+              icon={location.type.toLowerCase().includes('boulder') ? customIcon : climbingIcon}
+              eventHandlers={{
+                click: () => handleLocationClick(location),
+              }}
+            >
+              <Popup>
+                <div className="max-w-xs">
+                  <img
+                    src={location.imageUrl}
+                    alt={location.name}
+                    className="w-full h-32 object-cover rounded-lg mb-2"
+                  />
+                  <h3 className="font-bold text-lg text-slate-800 mb-1">{location.name}</h3>
+                  <div className="flex items-center gap-2 mb-2">
+                    <span className="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">
+                      {location.type}
+                    </span>
+                    <span className="bg-orange-100 text-orange-800 px-2 py-1 rounded-full text-xs font-medium">
+                      {location.difficulty}
+                    </span>
+                  </div>
+                  <p className="text-sm text-slate-600 mb-3">{location.description}</p>
+                  <div className="flex gap-2">
+                    <Button
+                      size="sm"
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs"
+                      onClick={() => window.open(`https://www.google.com/maps/dir/?api=1&destination=${location.lat},${location.lng}`, '_blank')}
+                    >
+                      Get Directions
+                    </Button>
+                  </div>
                 </div>
-                <p className="text-sm text-slate-600 mb-3">{location.description}</p>
-                <div className="flex gap-2">
-                  <Button
-                    size="sm"
-                    className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs"
-                    onClick={() => window.open(`https://www.google.com/maps/dir/?api=1&destination=${location.lat},${location.lng}`, '_blank')}
-                  >
-                    Get Directions
-                  </Button>
-                </div>
-              </div>
-            </Popup>
-          </Marker>
-        ))}
+              </Popup>
+            </Marker>
+          );
+        })}
       </MapContainer>
     </div>
   );
