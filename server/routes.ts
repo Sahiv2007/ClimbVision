@@ -37,7 +37,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       console.error("Q&A error:", error);
       
       // Provide helpful message when AI service is unavailable
-      const helpfulMessage = `I'm currently unable to connect to the AI service to answer your question: "${question}"\n\nTo enable the AI-powered Q&A feature, please provide a valid OpenAI API key. This will allow me to give you expert climbing advice on techniques, training, safety, and app usage.\n\nIn the meantime, you can:\n• Check the Library tab for saved route analyses\n• Browse Routes to discover climbing locations\n• Use the Camera to analyze new climbing routes`;
+      const helpfulMessage = `I'm currently unable to connect to the AI service to answer your question: "${req.body.question}"\n\nTo enable the AI-powered Q&A feature, please provide a valid OpenAI API key. This will allow me to give you expert climbing advice on techniques, training, safety, and app usage.\n\nIn the meantime, you can:\n• Check the Library tab for saved route analyses\n• Browse Routes to discover climbing locations\n• Use the Camera to analyze new climbing routes`;
       
       return res.json({ answer: helpfulMessage });
     }
@@ -489,7 +489,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Create a community route
   app.post("/api/community-routes", async (req, res) => {
     try {
-      const userId = req.user?.id || 1; // Default to user 1 for now
+      const token = req.header('Authorization')?.replace('Bearer ', '');
+      let userId = 1; // Default user ID
+      
+      if (token) {
+        const decoded = verifyToken(token);
+        if (decoded) {
+          userId = decoded.userId;
+        }
+      }
 
       const routeData = insertCommunityRouteSchema.parse({
         ...req.body,
