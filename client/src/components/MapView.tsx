@@ -55,8 +55,8 @@ const climbingIcon = new Icon({
 
 // Gym marker icon for indoor climbing facilities
 const gymIcon = new Icon({
-  iconUrl: "https://cdn-icons-png.flaticon.com/512/684/684262.png", 
-  iconSize: [32, 32],
+  iconUrl: "https://i.imgur.com/xwHDOtP.png", 
+  iconSize: [30, 30],
   iconAnchor: [16, 32],
   popupAnchor: [0, -32]
 });
@@ -702,168 +702,291 @@ const MapView = ({
         category: 'outdoor'
       },
 
-      // Climbing Gyms in Wisconsin
+      // Wisconsin Climbing Gyms - Comprehensive List
       {
         id: 51,
         name: "Vertical Endeavors - Madison",
-        lat: 43.0731,
+        lat: 43.0847,
         lng: -89.4012,
         type: "Indoor Climbing Gym",
         difficulty: "All Levels",
-        description: "Full-service climbing gym with bouldering, top-rope, and lead climbing. Equipment rental and classes available.",
+        description: "1702 McKee Rd - Full-service climbing gym with bouldering, top-rope, and lead climbing.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: 'gym'
+        category: "gym"
       },
       {
         id: 52,
         name: "Adventure Rock - Milwaukee",
-        lat: 43.0389,
-        lng: -87.9065,
+        lat: 43.0455,
+        lng: -87.9073,
         type: "Indoor Climbing Gym",
         difficulty: "All Levels",
-        description: "Large climbing facility with 40-foot walls, extensive bouldering area, and youth programs.",
+        description: "1910 N Humboldt Blvd - Large climbing facility with 40-foot walls and extensive bouldering.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: 'gym'
+        category: "gym"
       },
       {
         id: 53,
         name: "Boulder & Brews - Green Bay",
-        lat: 44.5133,
+        lat: 44.5188,
         lng: -88.0133,
         type: "Indoor Climbing Gym",
         difficulty: "All Levels",
-        description: "Unique climbing gym with craft brewery, bouldering walls, and social climbing environment.",
+        description: "964 Adams St - Unique climbing gym with craft brewery and social climbing environment.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: 'gym'
+        category: "gym"
       },
       {
         id: 54,
         name: "Climb Zone - Appleton",
-        lat: 44.2619,
-        lng: -88.4154,
+        lat: 44.2697,
+        lng: -88.3854,
         type: "Indoor Climbing Gym",
         difficulty: "All Levels",
-        description: "Family-friendly climbing gym with auto-belays, bouldering, and birthday party packages.",
+        description: "2768 E Evergreen Dr - Family-friendly climbing gym with auto-belays and birthday parties.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: 'gym'
+        category: "gym"
       },
       {
         id: 55,
         name: "Red Point Climbing - Eau Claire",
-        lat: 44.8113,
+        lat: 44.8278,
         lng: -91.4985,
         type: "Indoor Climbing Gym",
         difficulty: "All Levels",
-        description: "Modern climbing facility with varied terrain, training area, and competitive climbing programs.",
+        description: "2101 Valley View Rd - Modern climbing facility with varied terrain and training programs.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: 'gym'
+        category: "gym"
       },
       {
         id: 56,
         name: "The Depot Climbing - La Crosse",
-        lat: 43.8014,
+        lat: 43.8099,
         lng: -91.2396,
         type: "Indoor Climbing Gym",
         difficulty: "All Levels",
-        description: "Converted train depot with unique climbing walls, bouldering cave, and community events.",
+        description: "822 King St - Converted train depot with unique climbing walls and community events.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: 'gym'
+        category: "gym"
       },
       {
         id: 57,
         name: "Momentum Climbing - Oshkosh",
-        lat: 44.0247,
+        lat: 44.0343,
         lng: -88.5426,
         type: "Indoor Climbing Gym",
         difficulty: "All Levels",
-        description: "State-of-the-art climbing gym with speed climbing walls, extensive bouldering, and fitness area.",
+        description: "1750 Algoma Blvd - State-of-the-art facility with speed climbing and extensive bouldering.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: 'gym'
+        category: "gym"
       },
       {
         id: 58,
         name: "Vertical Limit - Kenosha",
-        lat: 42.5847,
+        lat: 42.5524,
         lng: -87.8212,
         type: "Indoor Climbing Gym",
         difficulty: "All Levels",
-        description: "Full-service climbing gym with varied routes, bouldering problems, and professional instruction.",
+        description: "6051 75th St - Full-service climbing gym with varied routes and professional instruction.",
         imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: 'gym'
+        category: "gym"
+      },
+      {
+        id: 59,
+        name: "Adventure Rock - Brookfield",
+        lat: 43.0369,
+        lng: -88.1073,
+        type: "Indoor Climbing Gym",
+        difficulty: "All Levels",
+        description: "18700 W Bluemound Rd - Second Adventure Rock location with top-rope and bouldering.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 60,
+        name: "Boulders Climbing Gym - Downtown Madison",
+        lat: 43.1253,
+        lng: -89.3612,
+        type: "Indoor Climbing Gym",
+        difficulty: "All Levels",
+        description: "2221 N Sherman Ave - Downtown Madison location with focus on bouldering.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 61,
+        name: "Boulders Climbing Gym - East Madison",
+        lat: 43.0897,
+        lng: -89.3012,
+        type: "Indoor Climbing Gym",
+        difficulty: "All Levels",
+        description: "5822 Femrite Dr - East Madison location with comprehensive climbing facilities.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 62,
+        name: "Summit Strength & Fitness - Madison",
+        lat: 43.0731,
+        lng: -89.4512,
+        type: "Indoor Climbing Gym",
+        difficulty: "All Levels",
+        description: "2940 W Beltline Hwy - Fitness center with dedicated climbing walls and training area.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 63,
+        name: "The Sett Recreation - UW‑Madison",
+        lat: 43.0712,
+        lng: -89.4012,
+        type: "University Climbing Gym",
+        difficulty: "All Levels",
+        description: "400 W Washington Ave - University of Wisconsin-Madison recreational climbing facility.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 64,
+        name: "UW‑Eau Claire Climbing Gym",
+        lat: 44.8113,
+        lng: -91.4985,
+        type: "University Climbing Gym",
+        difficulty: "All Levels",
+        description: "51 Garfield Ave - University of Wisconsin-Eau Claire climbing facility.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 65,
+        name: "Kress Events Center - UW‑Green Bay",
+        lat: 44.5133,
+        lng: -87.9933,
+        type: "University Climbing Gym",
+        difficulty: "All Levels",
+        description: "2420 Nicolet Dr - University of Wisconsin-Green Bay climbing wall facility.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 66,
+        name: "Carthage College Climbing Gym - Kenosha",
+        lat: 42.6347,
+        lng: -87.8212,
+        type: "University Climbing Gym",
+        difficulty: "All Levels",
+        description: "2001 Alford Park Dr - Carthage College recreational climbing facility.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 67,
+        name: "CLIMB @ the Loop - Burlington",
+        lat: 42.6750,
+        lng: -88.2726,
+        type: "Indoor Climbing Gym",
+        difficulty: "All Levels",
+        description: "300 N Pine St - Climbing facility in Burlington with beginner-friendly routes.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 68,
+        name: "Mt. Xtreme @ Xtreme Air - Appleton",
+        lat: 44.2697,
+        lng: -88.3754,
+        type: "Indoor Climbing Gym",
+        difficulty: "All Levels",
+        description: "3010 E Evergreen Dr - Adventure park with climbing walls and extreme sports activities.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 69,
+        name: "UW‑Oshkosh Climbing Gym",
+        lat: 44.0247,
+        lng: -88.5426,
+        type: "University Climbing Gym",
+        difficulty: "All Levels",
+        description: "800 Algoma Blvd - University of Wisconsin-Oshkosh climbing facility.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 70,
+        name: "UW‑River Falls Falcon Center",
+        lat: 44.8613,
+        lng: -92.6240,
+        type: "University Climbing Gym",
+        difficulty: "All Levels",
+        description: "410 S 3rd St - University of Wisconsin-River Falls recreational climbing wall.",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
       }
     ];
-    
-    // Set the Wisconsin locations as the primary locations
-    setLocations(wisconsinLocations);
-  }, [userCity, userCoordinates, mapCenter]);
-  
-  // Apply filters to locations
-  const filteredLocations = locations.filter(location => {
-    // Apply difficulty filter
-    if (difficultyFilter) {
-      const isMatch = 
-        (difficultyFilter === 'beginner' && location.difficulty.includes('V0')) ||
-        (difficultyFilter === 'intermediate' && location.difficulty.includes('V3')) ||
-        (difficultyFilter === 'advanced' && location.difficulty.includes('V6')) ||
-        (difficultyFilter === 'expert' && location.difficulty.includes('V9'));
-      if (!isMatch) return false;
-    }
-    
-    // Apply route type filter
-    if (routeTypeFilter && !location.type.includes(routeTypeFilter)) {
-      return false;
-    }
-    
-    return true;
-  });
-  
+
+    // Apply filters to locations
+    const filteredLocations = wisconsinLocations.filter(location => {
+      // Apply difficulty filter
+      if (difficultyFilter) {
+        if (difficultyFilter === 'beginner' && !['V0', 'V1', 'V2', '5.1', '5.2', '5.3', '5.4', '5.5'].some(grade => location.difficulty.includes(grade))) {
+          return false;
+        }
+        if (difficultyFilter === 'intermediate' && !['V3', 'V4', 'V5', '5.6', '5.7', '5.8', '5.9'].some(grade => location.difficulty.includes(grade))) {
+          return false;
+        }
+        if (difficultyFilter === 'advanced' && !['V6', 'V7', 'V8', '5.10', '5.11'].some(grade => location.difficulty.includes(grade))) {
+          return false;
+        }
+        if (difficultyFilter === 'expert' && !['V9', 'V10', '5.12', '5.13', '5.14'].some(grade => location.difficulty.includes(grade))) {
+          return false;
+        }
+      }
+
+      // Apply route type filter
+      if (routeTypeFilter && routeTypeFilter !== 'gym') {
+        return location.type.toLowerCase().includes(routeTypeFilter.toLowerCase());
+      }
+      if (routeTypeFilter === 'gym') {
+        return location.category === 'gym';
+      }
+
+      return true;
+    });
+
+    setLocations(filteredLocations);
+  }, [userCity, userCoordinates, mapCenter, difficultyFilter, routeTypeFilter]);
+
   // Update map center when user coordinates change
   useEffect(() => {
     if (userCoordinates) {
       setMapCenter(userCoordinates);
     }
   }, [userCoordinates]);
-  
-  // Create debug message to see coords
-  const debugMessage = userCoordinates 
-    ? `Map centered at: ${userCoordinates[0].toFixed(4)}, ${userCoordinates[1].toFixed(4)}` 
-    : "No coordinates set";
 
   return (
-    <div className="w-full h-[400px] rounded-lg overflow-hidden shadow-md">
-      {/* Debug message */}
-      <div className="absolute top-0 left-0 z-10 bg-black/50 text-white text-xs p-1">
-        {debugMessage}
-      </div>
-      
-      <MapContainer 
-        center={mapCenter} 
-        zoom={12} 
-        scrollWheelZoom={true} 
-        style={{ height: '100%', width: '100%' }}
-      >
+    <div className="w-full h-96 rounded-lg overflow-hidden border">
+      <MapContainer center={userCoordinates || mapCenter} zoom={userCoordinates ? 12 : 8} className="w-full h-full">
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
+        <ChangeMapView center={userCoordinates || mapCenter} />
         
-        {/* This component updates map view when coordinates change */}
-        <ChangeMapView center={mapCenter} />
-        
-        {/* User's location marker */}
+        {/* User location marker */}
         {userCoordinates && (
           <Marker position={userCoordinates} icon={customIcon}>
             <Popup>
-              <div className="p-1">
+              <div className="text-center">
                 <h3 className="font-bold">Your Location</h3>
-                <p className="text-xs">{userCity || "Home"}</p>
+                <p className="text-sm">You are here!</p>
               </div>
             </Popup>
           </Marker>
         )}
         
         {/* Climbing location markers */}
-        {filteredLocations.map((location) => (
+        {locations.map((location) => (
           <Marker 
             key={location.id}
             position={[location.lat, location.lng]} 
