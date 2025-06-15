@@ -128,6 +128,13 @@ Climb Vision is a full-stack web application that uses AI to analyze climbing ro
 - Email credentials for SMTP service
 
 ## Recent Changes
+- **June 15, 2025**: Fixed React key warnings and updated gym coordinates
+  - Resolved all duplicate ID issues causing React key warnings by renumbering all 76 location entries
+  - Updated all 20 Wisconsin climbing gym coordinates with authentic geographic data
+  - Enhanced gym descriptions with detailed facility information and accurate addresses
+  - Maintained distinct visual markers for outdoor locations vs indoor climbing gyms
+  - Ensured all map markers now display with proper unique identifiers
+  
 - **June 13, 2025**: Complete map system overhaul with 58 climbing locations
   - Removed all existing markers and rebuilt clean map infrastructure
   - Added 50 authentic Wisconsin outdoor climbing routes with exact GPS coordinates
