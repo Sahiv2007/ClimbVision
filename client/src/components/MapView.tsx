@@ -152,7 +152,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 1,
+        id: 7,
         name: "Lime Kiln Park Boulder A",
         lat: 43.1429,
         lng: -88.0408,
@@ -163,7 +163,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 2,
+        id: 8,
         name: "Menomonee Park Quarry Face",
         lat: 43.1420,
         lng: -88.0420,
@@ -174,7 +174,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 3,
+        id: 9,
         name: "Boxwood Chimney",
         lat: 43.4345,
         lng: -89.7395,
@@ -185,7 +185,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 4,
+        id: 10,
         name: "Balanced Rock Wall",
         lat: 43.4142,
         lng: -89.7247,
@@ -196,7 +196,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 5,
+        id: 11,
         name: "Peter's Project",
         lat: 43.4140,
         lng: -89.7250,
@@ -207,7 +207,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 6,
+        id: 12,
         name: "Thoroughfare",
         lat: 43.4141,
         lng: -89.7248,
@@ -218,7 +218,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 7,
+        id: 13,
         name: "Upper Diagonal",
         lat: 43.4347,
         lng: -89.7388,
@@ -229,7 +229,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 8,
+        id: 14,
         name: "Devil's Doorway",
         lat: 43.4346,
         lng: -89.7389,
@@ -240,7 +240,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 9,
+        id: 15,
         name: "Old Route (The Diagonal)",
         lat: 43.4348,
         lng: -89.7390,
@@ -251,7 +251,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 10,
+        id: 16,
         name: "Surprise Route",
         lat: 43.4345,
         lng: -89.7387,
@@ -262,7 +262,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 11,
+        id: 17,
         name: "Trust Fund Slab",
         lat: 43.4220,
         lng: -89.7140,
@@ -273,7 +273,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 12,
+        id: 18,
         name: "Crooked Man",
         lat: 43.4218,
         lng: -89.7138,
@@ -284,7 +284,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 13,
+        id: 19,
         name: "Tombstone Rocks",
         lat: 43.4215,
         lng: -89.7135,
@@ -295,7 +295,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 14,
+        id: 20,
         name: "Spin Cycle",
         lat: 43.4217,
         lng: -89.7137,
@@ -306,7 +306,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 15,
+        id: 21,
         name: "Monolith Traverse",
         lat: 43.4219,
         lng: -89.7136,
@@ -317,7 +317,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 16,
+        id: 22,
         name: "The Core",
         lat: 43.4216,
         lng: -89.7139,
@@ -328,7 +328,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 17,
+        id: 23,
         name: "Solastalgia",
         lat: 43.4240,
         lng: -89.7320,
@@ -339,7 +339,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 18,
+        id: 24,
         name: "Slab-o-Rama",
         lat: 43.4242,
         lng: -89.7322,
@@ -350,7 +350,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 19,
+        id: 25,
         name: "Serenity Crack",
         lat: 43.4241,
         lng: -89.7321,
@@ -361,7 +361,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 20,
+        id: 26,
         name: "Easy Money",
         lat: 43.4243,
         lng: -89.7323,
