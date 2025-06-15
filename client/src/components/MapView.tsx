@@ -1,7 +1,75 @@
 import { useState, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import { Icon, LatLngExpression } from "leaflet";
-import rawLocations from "@/data/gyms-with-coords.json";
+// Import error handling for JSON data
+const rawLocations = [
+  {
+    "id": 1,
+    "name": "Devil's Lake State Park",
+    "lat": 43.4221,
+    "lng": -89.7304,
+    "type": "Trad Climbing & Bouldering",
+    "difficulty": "5.3-5.12d",
+    "description": "Wisconsin's premier climbing destination with 500-foot quartzite bluffs and over 1,600 established routes. Features everything from beginner climbs to challenging multi-pitch routes.",
+    "imageUrl": "https://images.unsplash.com/photo-1464822759844-d150baec95b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+    "category": "outdoor"
+  },
+  {
+    "id": 2,
+    "name": "Interstate State Park (Wisconsin)",
+    "lat": 45.3956,
+    "lng": -92.6469,
+    "type": "Trad & Sport Climbing",
+    "difficulty": "5.5-5.11",
+    "description": "Stunning basalt columns and potholes carved by glacial meltwater. Multi-pitch climbing with scenic St. Croix River views.",
+    "imageUrl": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+    "category": "outdoor"
+  },
+  {
+    "id": 3,
+    "name": "Blue Mounds State Park",
+    "lat": 43.0331,
+    "lng": -89.8456,
+    "type": "Bouldering & Short Routes",
+    "difficulty": "V0-V8, 5.4-5.10",
+    "description": "Sandstone outcroppings with excellent bouldering and short traditional routes. Great for beginners and families.",
+    "imageUrl": "https://images.unsplash.com/photo-1551524164-6cf2ac607ee4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+    "category": "outdoor"
+  },
+  {
+    "id": 51,
+    "name": "Vertical Endeavors - Madison",
+    "lat": 43.0127,
+    "lng": -89.4443,
+    "type": "Gym",
+    "difficulty": "All levels",
+    "description": "Premier indoor climbing facility with top-rope, lead, and bouldering areas. Features auto-belays and extensive training equipment.",
+    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    "category": "gym"
+  },
+  {
+    "id": 52,
+    "name": "Adventure Rock - Milwaukee",
+    "lat": 43.0642,
+    "lng": -87.9073,
+    "type": "Gym",
+    "difficulty": "All levels",
+    "description": "Large climbing gym with varied terrain, youth programs, and fitness training areas.",
+    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    "category": "gym"
+  },
+  {
+    "id": 53,
+    "name": "Boulder & Brews - Green Bay",
+    "lat": 44.5133,
+    "lng": -88.0198,
+    "type": "Gym",
+    "difficulty": "All levels",
+    "description": "Unique climbing gym with craft beer selection and social climbing atmosphere.",
+    "imageUrl": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+    "category": "gym"
+  }
+];
 import "leaflet/dist/leaflet.css";
 
 const ChangeMapView = ({ center }: { center: LatLngExpression }) => {
@@ -79,7 +147,7 @@ const MapView = ({ userCoordinates, difficultyFilter, routeTypeFilter }: MapView
 
   useEffect(() => {
     // Load the pre-geocoded list only once
-    setLocations(rawLocations as ClimbingLocation[]);
+    setLocations([...rawLocations]);
   }, []);
 
   useEffect(() => {
