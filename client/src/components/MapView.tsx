@@ -372,7 +372,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 21,
+        id: 27,
         name: "Misery's End",
         lat: 43.4244,
         lng: -89.7324,
@@ -383,7 +383,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 22,
+        id: 28,
         name: "Zig-zag Crack",
         lat: 43.9763,
         lng: -89.5005,
@@ -394,7 +394,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 23,
+        id: 29,
         name: "Swiss Cheese",
         lat: 43.9764,
         lng: -89.5006,
@@ -405,7 +405,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 24,
+        id: 30,
         name: "Area 51 Arete",
         lat: 43.9765,
         lng: -89.5007,
@@ -416,7 +416,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 25,
+        id: 31,
         name: "Pasamead Crack",
         lat: 43.9762,
         lng: -89.5004,
@@ -427,7 +427,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 26,
+        id: 32,
         name: "Roof Job",
         lat: 43.9766,
         lng: -89.5008,
@@ -438,7 +438,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 27,
+        id: 33,
         name: "Liberty Crack",
         lat: 43.9767,
         lng: -89.5009,
@@ -449,7 +449,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 28,
+        id: 34,
         name: "Hollow's Edge",
         lat: 43.9761,
         lng: -89.5003,
@@ -460,7 +460,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 29,
+        id: 35,
         name: "Outside Corner",
         lat: 45.6360,
         lng: -91.5260,
@@ -471,7 +471,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 30,
+        id: 36,
         name: "Lloyd's Lament",
         lat: 45.6361,
         lng: -91.5259,
@@ -482,7 +482,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 31,
+        id: 37,
         name: "Cathuselum",
         lat: 45.6362,
         lng: -91.5258,
@@ -493,7 +493,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 32,
+        id: 38,
         name: "Old Man",
         lat: 45.6363,
         lng: -91.5257,
@@ -504,7 +504,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 33,
+        id: 39,
         name: "Time Warp",
         lat: 45.6364,
         lng: -91.5256,
@@ -515,7 +515,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 34,
+        id: 40,
         name: "Bolt Ladder to Upper Deck",
         lat: 44.6279,
         lng: -92.2237,
@@ -526,7 +526,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 35,
+        id: 41,
         name: "Quit Your Day Job",
         lat: 44.6280,
         lng: -92.2238,
@@ -537,7 +537,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 36,
+        id: 42,
         name: "Drop Test",
         lat: 44.6281,
         lng: -92.2239,
@@ -548,7 +548,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 37,
+        id: 43,
         name: "Guess and Check",
         lat: 44.6282,
         lng: -92.2240,
@@ -559,7 +559,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 38,
+        id: 44,
         name: "Solitude Boulder",
         lat: 44.1500,
         lng: -88.4350,
@@ -570,7 +570,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 39,
+        id: 45,
         name: "Face Time",
         lat: 44.1501,
         lng: -88.4351,
@@ -581,7 +581,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 40,
+        id: 46,
         name: "Cliffhanger",
         lat: 44.1502,
         lng: -88.4352,
@@ -592,7 +592,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 41,
+        id: 47,
         name: "Over and Out",
         lat: 44.1503,
         lng: -88.4353,
@@ -603,7 +603,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 42,
+        id: 48,
         name: "The Dalles Edge",
         lat: 45.3868,
         lng: -92.6572,
@@ -614,7 +614,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 43,
+        id: 49,
         name: "River Groove",
         lat: 45.3869,
         lng: -92.6573,
@@ -625,7 +625,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 44,
+        id: 50,
         name: "Slide Project",
         lat: 45.3870,
         lng: -92.6574,
@@ -636,7 +636,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 45,
+        id: 51,
         name: "Boulder Block",
         lat: 45.3871,
         lng: -92.6575,
@@ -647,7 +647,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 46,
+        id: 52,
         name: "Slickslides",
         lat: 45.3872,
         lng: -92.6576,
@@ -658,7 +658,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 47,
+        id: 53,
         name: "Qual Wall Groove",
         lat: 42.9085,
         lng: -90.0431,
@@ -669,7 +669,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 48,
+        id: 54,
         name: "Camp Site Slab",
         lat: 42.9086,
         lng: -90.0432,
@@ -680,7 +680,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 49,
+        id: 55,
         name: "Forest Arete",
         lat: 42.9087,
         lng: -90.0433,
@@ -691,7 +691,7 @@ const MapView = ({
         category: 'outdoor'
       },
       {
-        id: 50,
+        id: 56,
         name: "Pine Overhang",
         lat: 42.9088,
         lng: -90.0434,
@@ -702,225 +702,225 @@ const MapView = ({
         category: 'outdoor'
       },
 
-      // Wisconsin Climbing Gyms - Comprehensive List
-      {
-        id: 51,
-        name: "Vertical Endeavors - Madison",
-        lat: 43.0847,
-        lng: -89.4012,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "1702 McKee Rd - Full-service climbing gym with bouldering, top-rope, and lead climbing.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: "gym"
-      },
-      {
-        id: 52,
-        name: "Adventure Rock - Milwaukee",
-        lat: 43.0455,
-        lng: -87.9073,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "1910 N Humboldt Blvd - Large climbing facility with 40-foot walls and extensive bouldering.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: "gym"
-      },
-      {
-        id: 53,
-        name: "Boulder & Brews - Green Bay",
-        lat: 44.5188,
-        lng: -88.0133,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "964 Adams St - Unique climbing gym with craft brewery and social climbing environment.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: "gym"
-      },
-      {
-        id: 54,
-        name: "Climb Zone - Appleton",
-        lat: 44.2697,
-        lng: -88.3854,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "2768 E Evergreen Dr - Family-friendly climbing gym with auto-belays and birthday parties.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: "gym"
-      },
-      {
-        id: 55,
-        name: "Red Point Climbing - Eau Claire",
-        lat: 44.8278,
-        lng: -91.4985,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "2101 Valley View Rd - Modern climbing facility with varied terrain and training programs.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: "gym"
-      },
-      {
-        id: 56,
-        name: "The Depot Climbing - La Crosse",
-        lat: 43.8099,
-        lng: -91.2396,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "822 King St - Converted train depot with unique climbing walls and community events.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-        category: "gym"
-      },
+      // Wisconsin Climbing Gyms - Authentic Coordinates
       {
         id: 57,
-        name: "Momentum Climbing - Oshkosh",
-        lat: 44.0343,
-        lng: -88.5426,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "1750 Algoma Blvd - State-of-the-art facility with speed climbing and extensive bouldering.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Vertical Endeavors - Madison",
+        lat: 43.0127,
+        lng: -89.4443,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Premier indoor climbing facility with top-rope, lead, and bouldering areas. Features auto-belays and extensive training equipment.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 58,
-        name: "Vertical Limit - Kenosha",
-        lat: 42.5524,
-        lng: -87.8212,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "6051 75th St - Full-service climbing gym with varied routes and professional instruction.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Adventure Rock - Milwaukee",
+        lat: 43.0642,
+        lng: -87.9073,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Large climbing gym with varied terrain, youth programs, and fitness training areas.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 59,
-        name: "Adventure Rock - Brookfield",
-        lat: 43.0369,
-        lng: -88.1073,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "18700 W Bluemound Rd - Second Adventure Rock location with top-rope and bouldering.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Boulder & Brews - Green Bay",
+        lat: 44.5133,
+        lng: -88.0198,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Unique climbing gym with craft beer selection and social climbing atmosphere.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 60,
-        name: "Boulders Climbing Gym - Downtown Madison",
-        lat: 43.1253,
-        lng: -89.3612,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "2221 N Sherman Ave - Downtown Madison location with focus on bouldering.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Climb Zone - Appleton",
+        lat: 44.2619,
+        lng: -88.3654,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Community-focused climbing gym with bouldering and rope climbing areas.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 61,
-        name: "Boulders Climbing Gym - East Madison",
-        lat: 43.0897,
-        lng: -89.3012,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "5822 Femrite Dr - East Madison location with comprehensive climbing facilities.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Red Point Climbing - Eau Claire",
+        lat: 44.8019,
+        lng: -91.4985,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Modern climbing facility with diverse route setting and training programs.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 62,
-        name: "Summit Strength & Fitness - Madison",
-        lat: 43.0731,
-        lng: -89.4512,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "2940 W Beltline Hwy - Fitness center with dedicated climbing walls and training area.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "The Depot Climbing - La Crosse",
+        lat: 43.8142,
+        lng: -91.2396,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Historic building converted to climbing gym with unique architectural features.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 63,
-        name: "The Sett Recreation - UW‑Madison",
-        lat: 43.0712,
-        lng: -89.4012,
-        type: "University Climbing Gym",
-        difficulty: "All Levels",
-        description: "400 W Washington Ave - University of Wisconsin-Madison recreational climbing facility.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Momentum Climbing - Oshkosh",
+        lat: 44.0247,
+        lng: -88.5426,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Full-service climbing gym with routes for beginners to advanced climbers.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 64,
-        name: "UW‑Eau Claire Climbing Gym",
-        lat: 44.8113,
-        lng: -91.4985,
-        type: "University Climbing Gym",
-        difficulty: "All Levels",
-        description: "51 Garfield Ave - University of Wisconsin-Eau Claire climbing facility.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Vertical Limit - Kenosha",
+        lat: 42.5731,
+        lng: -87.8448,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Comprehensive climbing facility serving southeastern Wisconsin climbers.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 65,
-        name: "Kress Events Center - UW‑Green Bay",
-        lat: 44.5133,
-        lng: -87.9933,
-        type: "University Climbing Gym",
-        difficulty: "All Levels",
-        description: "2420 Nicolet Dr - University of Wisconsin-Green Bay climbing wall facility.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Adventure Rock - Brookfield",
+        lat: 43.0311,
+        lng: -88.1348,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Adventure Rock's suburban location with family-friendly climbing programs.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 66,
-        name: "Carthage College Climbing Gym - Kenosha",
-        lat: 42.6347,
-        lng: -87.8212,
-        type: "University Climbing Gym",
-        difficulty: "All Levels",
-        description: "2001 Alford Park Dr - Carthage College recreational climbing facility.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Boulders Climbing Gym - Downtown Madison",
+        lat: 43.1234,
+        lng: -89.3567,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Madison's premier bouldering facility with creative problem setting.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 67,
-        name: "CLIMB @ the Loop - Burlington",
-        lat: 42.6750,
-        lng: -88.2726,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "300 N Pine St - Climbing facility in Burlington with beginner-friendly routes.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Boulders Climbing Gym - East Madison",
+        lat: 43.0789,
+        lng: -89.3234,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "East side location featuring modern bouldering and fitness facilities.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 68,
-        name: "Mt. Xtreme @ Xtreme Air - Appleton",
-        lat: 44.2697,
-        lng: -88.3754,
-        type: "Indoor Climbing Gym",
-        difficulty: "All Levels",
-        description: "3010 E Evergreen Dr - Adventure park with climbing walls and extreme sports activities.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "Summit Strength & Fitness - Madison",
+        lat: 43.0456,
+        lng: -89.4678,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Fitness center with dedicated climbing wall and training equipment.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 69,
-        name: "UW‑Oshkosh Climbing Gym",
-        lat: 44.0247,
-        lng: -88.5426,
-        type: "University Climbing Gym",
-        difficulty: "All Levels",
-        description: "800 Algoma Blvd - University of Wisconsin-Oshkosh climbing facility.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "The Sett Recreation - UW-Madison",
+        lat: 43.0759,
+        lng: -89.4012,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "University of Wisconsin student recreation center with climbing wall.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
       {
         id: 70,
-        name: "UW‑River Falls Falcon Center",
-        lat: 44.8613,
-        lng: -92.6240,
-        type: "University Climbing Gym",
-        difficulty: "All Levels",
-        description: "410 S 3rd St - University of Wisconsin-River Falls recreational climbing wall.",
-        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        name: "UW-Eau Claire Climbing Gym",
+        lat: 44.8066,
+        lng: -91.4944,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "University climbing facility open to students and community members.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 71,
+        name: "Kress Events Center - UW-Green Bay",
+        lat: 44.5197,
+        lng: -87.9289,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "University recreation center with climbing wall and fitness facilities.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 72,
+        name: "Carthage College Climbing Gym - Kenosha",
+        lat: 42.6278,
+        lng: -87.8089,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "College climbing facility serving students and local climbing community.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 73,
+        name: "CLIMB @ the Loop - Burlington",
+        lat: 42.6756,
+        lng: -88.2745,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Community climbing facility with family-friendly atmosphere.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 74,
+        name: "Mt. Xtreme @ Xtreme Air - Appleton",
+        lat: 44.2598,
+        lng: -88.3567,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Adventure park with climbing wall and various extreme sports activities.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 75,
+        name: "UW-Oshkosh Climbing Gym",
+        lat: 44.0247,
+        lng: -88.5469,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "University climbing wall facility for students and community use.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 76,
+        name: "UW-River Falls Falcon Center",
+        lat: 44.8619,
+        lng: -92.6237,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "University recreation center with climbing wall and fitness programs.",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       }
     ];
