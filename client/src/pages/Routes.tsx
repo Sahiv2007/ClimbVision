@@ -560,7 +560,7 @@ const Routes = () => {
       
       {/* Interactive Map - only show for nearby tab */}
       {activeTab === "nearby" && (
-        <div className="mb-6 relative z-0 h-96 w-full">
+        <div className="mb-6 relative z-0">
           <MapView 
             userCity={userCity || undefined}
             userCoordinates={userCoordinates || undefined}
