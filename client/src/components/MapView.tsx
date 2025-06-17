@@ -73,10 +73,39 @@ const MapView = ({
   routeTypeFilter
 }: MapViewProps) => {
   const [locations, setLocations] = useState<ClimbingLocation[]>([]);
-  const [mapCenter, setMapCenter] = useState<[number, number]>(
-    userCoordinates || [40.7128, -74.0060] // Default to NYC
-  );
+  
+  // Smart map centering: use user location if available, otherwise default to NYC
+  const getMapCenter = (): [number, number] => {
+    if (userCoordinates) {
+      return userCoordinates;
+    }
+    return [40.7128, -74.0060]; // NYC default
+  };
+
+  // Smart zoom level: closer when user location is available
+  const getZoomLevel = (): number => {
+    if (userCoordinates) {
+      return 10; // Close zoom for user location
+    }
+    return 4; // Wide zoom for default view
+  };
+
+  const [mapCenter, setMapCenter] = useState<[number, number]>(getMapCenter());
+  const [zoomLevel, setZoomLevel] = useState<number>(getZoomLevel());
   const [, setLocation] = useLocation();
+
+  // Calculate distance between two coordinates using Haversine formula
+  const calculateDistance = (lat1: number, lon1: number, lat2: number, lon2: number): number => {
+    const R = 6371; // Earth's radius in kilometers
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = 
+      Math.sin(dLat/2) * Math.sin(dLat/2) +
+      Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
+      Math.sin(dLon/2) * Math.sin(dLon/2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+    return R * c; // Distance in kilometers
+  };
   
   // Generate climbing locations based on user location
   useEffect(() => {
@@ -926,7 +955,7 @@ const MapView = ({
     ];
 
     // Apply filters to locations
-    const filteredLocations = wisconsinLocations.filter(location => {
+    let filteredLocations = wisconsinLocations.filter(location => {
       // Apply difficulty filter
       if (difficultyFilter) {
         if (difficultyFilter === 'beginner' && !['V0', 'V1', 'V2', '5.1', '5.2', '5.3', '5.4', '5.5'].some(grade => location.difficulty.includes(grade))) {
@@ -954,24 +983,37 @@ const MapView = ({
       return true;
     });
 
+    // If user location is available, prioritize nearby locations (within 100km)
+    if (userCoordinates) {
+      const [userLat, userLng] = userCoordinates;
+      const nearbyLocations = filteredLocations.filter(location => {
+        const distance = calculateDistance(userLat, userLng, location.lat, location.lng);
+        return distance <= 100; // Show locations within 100km
+      });
+
+      // If we have nearby locations, use them; otherwise show all (user might be traveling)
+      if (nearbyLocations.length > 0) {
+        filteredLocations = nearbyLocations;
+      }
+    }
+
     setLocations(filteredLocations);
   }, [userCity, userCoordinates, mapCenter, difficultyFilter, routeTypeFilter]);
 
-  // Update map center when user coordinates change
+  // Update map center and zoom when user coordinates change
   useEffect(() => {
-    if (userCoordinates) {
-      setMapCenter(userCoordinates);
-    }
+    setMapCenter(getMapCenter());
+    setZoomLevel(getZoomLevel());
   }, [userCoordinates]);
 
   return (
     <div className="w-full h-96 rounded-lg overflow-hidden border">
-      <MapContainer center={userCoordinates || mapCenter} zoom={userCoordinates ? 12 : 8} className="w-full h-full">
+      <MapContainer center={mapCenter} zoom={zoomLevel} className="w-full h-full">
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         />
-        <ChangeMapView center={userCoordinates || mapCenter} />
+        <ChangeMapView center={mapCenter} />
         
         {/* User location marker */}
         {userCoordinates && (
@@ -979,7 +1021,10 @@ const MapView = ({
             <Popup>
               <div className="text-center">
                 <h3 className="font-bold">Your Location</h3>
-                <p className="text-sm">You are here!</p>
+                <p className="text-sm">📍 {userCity || 'Current Position'}</p>
+                <p className="text-xs text-gray-600">
+                  Showing nearby climbing areas within 100km
+                </p>
               </div>
             </Popup>
           </Marker>
