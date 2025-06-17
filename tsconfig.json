@@ -9,8 +9,7 @@
     "strict": true,
     "lib": ["esnext", "dom", "dom.iterable"],
     "jsx": "preserve",
-    "esModuleInterop": true,          // already present
-    "resolveJsonModule": true,        // <-- add this line
+    "esModuleInterop": true,
     "skipLibCheck": true,
     "allowImportingTsExtensions": true,
     "moduleResolution": "bundler",
