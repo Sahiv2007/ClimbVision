@@ -128,6 +128,13 @@ Climb Vision is a full-stack web application that uses AI to analyze climbing ro
 - Email credentials for SMTP service
 
 ## Recent Changes
+- **June 15, 2025**: Smart map centering and location filtering
+  - Implemented intelligent map centering that uses user location when available, defaults to NYC otherwise
+  - Added smart zoom levels: close zoom (10) for user location, wide zoom (4) for default view
+  - Integrated distance-based filtering showing climbing areas within 100km when user location is provided
+  - Enhanced user location marker with contextual information about nearby climbing areas
+  - Improved map responsiveness with automatic center and zoom updates when location changes
+
 - **June 15, 2025**: Fixed React key warnings and updated gym coordinates
   - Resolved all duplicate ID issues causing React key warnings by renumbering all 76 location entries
   - Updated all 20 Wisconsin climbing gym coordinates with authentic geographic data
