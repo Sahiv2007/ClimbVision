@@ -1,4 +1,4 @@
-const fs = require('fs');
+import fs from 'fs';
 
 // Read the backup file
 const content = fs.readFileSync('client/src/components/MapView_backup_duplicate.tsx', 'utf8');
