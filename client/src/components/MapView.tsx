@@ -797,7 +797,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Premier indoor climbing facility with top-rope, lead, and bouldering areas. Features auto-belays and extensive training equipment.",
-        address: "1750 Algoma Blvd, Oshkosh, WI 54901",
+        address: "1702 McKee Rd, Madison, WI 53704",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -809,7 +809,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Large climbing gym with varied terrain, youth programs, and fitness training areas.",
-        address: "6051 75th St, Kenosha, WI 53142",
+        address: "1910 N Humboldt Blvd, Milwaukee, WI 53202",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -821,7 +821,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Unique climbing gym with craft beer selection and social climbing atmosphere.",
-        address: "18700 W Bluemound Rd, Brookfield, WI 53045",
+        address: "964 Adams St, Green Bay, WI 54302",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -833,7 +833,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Community-focused climbing gym with bouldering and rope climbing areas.",
-        address: "2221 N Sherman Ave, Madison, WI 53704",
+        address: "2768 E Evergreen Dr, Appleton, WI 54913",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -845,7 +845,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Modern climbing facility with diverse route setting and training programs.",
-        address: "5822 Femrite Dr, Madison, WI 53716",
+        address: "2101 Valley View Rd, Eau Claire, WI 54701",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -857,7 +857,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Historic building converted to climbing gym with unique architectural features.",
-        address: "2940 W Beltline Hwy, Madison, WI 53713",
+        address: "822 King St, La Crosse, WI 54601",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -869,7 +869,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Full-service climbing gym with routes for beginners to advanced climbers.",
-        address: "400 W Washington Ave, Madison, WI 53703",
+        address: "1750 Algoma Blvd, Oshkosh, WI 54901",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -881,7 +881,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Comprehensive climbing facility serving southeastern Wisconsin climbers.",
-        address: "51 Garfield Ave, Eau Claire, WI 54701",
+        address: "6051 75th St, Kenosha, WI 53142",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
