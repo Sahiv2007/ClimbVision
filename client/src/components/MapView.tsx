@@ -941,7 +941,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "University of Wisconsin student recreation center with climbing wall.",
-        address: "800 Algoma Blvd, Oshkosh, WI 54901",
+        address: "400 W Washington Ave, Madison, WI 53703",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -953,7 +953,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "University climbing facility open to students and community members.",
-        address: "410 S 3rd St, River Falls, WI 54022",
+        address: "51 Garfield Ave, Eau Claire, WI 54701",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
