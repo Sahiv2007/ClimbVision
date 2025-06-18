@@ -893,7 +893,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Adventure Rock's suburban location with family-friendly climbing programs.",
-        address: "2420 Nicolet Dr, Green Bay, WI 54311",
+        address: "18700 W Bluemound Rd, Brookfield, WI 53045",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -905,7 +905,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Madison's premier bouldering facility with creative problem setting.",
-        address: "2001 Alford Park Dr, Kenosha, WI 53140",
+        address: "2221 N Sherman Ave, Madison, WI 53704",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -917,7 +917,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "East side location featuring modern bouldering and fitness facilities.",
-        address: "300 N Pine St, Burlington, WI 53105",
+        address: "5822 Femrite Dr, Madison, WI 53716",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
@@ -929,7 +929,7 @@ const MapView = ({
         type: "Gym",
         difficulty: "All levels",
         description: "Fitness center with dedicated climbing wall and training equipment.",
-        address: "3010 E Evergreen Dr, Appleton, WI 54913",
+        address: "2940 W Beltline Hwy, Madison, WI 53713",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
       },
