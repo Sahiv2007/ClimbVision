@@ -113,8 +113,8 @@ const MapView = ({
     // Use the user's coordinates if available, or default ones
     const center = userCoordinates || mapCenter;
     
-    // Real Wisconsin climbing locations based on your coordinates (43.1325184, -88.080384)
-    const wisconsinLocations: ClimbingLocation[] = [
+    // All your climbing locations including Wisconsin routes, national outdoor areas, and gyms
+    const allClimbingLocations: ClimbingLocation[] = [
       {
         id: 1,
         name: "Devil's Lake State Park",
@@ -1026,11 +1026,545 @@ const MapView = ({
         address: "410 S 3rd St, River Falls, WI 54022",
         imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         category: "gym"
+      },
+      // Major US Outdoor Climbing Areas from your uploaded data
+      {
+        id: 77,
+        name: "Shawangunks (Gunks, NY)",
+        lat: 41.6515,
+        lng: -74.2017,
+        type: "Trad, Sport",
+        difficulty: "5.4-5.14",
+        description: "The Shawangunks offer quartzite cliff climbs with many horizontal cracks. A premier trad-and-sport area across many grades.",
+        address: "Mohonk Preserve, New Paltz, NY 12561",
+        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Rock_climber_on_the_wall.jpg",
+        category: 'outdoor'
+      },
+      {
+        id: 78,
+        name: "Yosemite Valley (CA)",
+        lat: 37.7456,
+        lng: -119.5332,
+        type: "Trad, Aid",
+        difficulty: "5.4-5.15",
+        description: "Granite big walls (El Capitan, Half Dome) and slabs. Yosemite is one of the world's greatest climbing areas with endless crack and multi-pitch challenges.",
+        address: "Yosemite Valley, CA 95389",
+        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/b/bb/Rock_climber_on_the_wall.jpg",
+        category: 'outdoor'
+      },
+      {
+        id: 79,
+        name: "Red River Gorge (KY)",
+        lat: 37.8167,
+        lng: -83.6667,
+        type: "Sport, Trad",
+        difficulty: "5.7-5.14",
+        description: "Steep sandstone sport climbing with 4,000+ routes. Red River Gorge is a world-renowned sport-climbing mecca (routes up to 5.14).",
+        address: "Stanton, KY 40380",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 80,
+        name: "Joshua Tree NP (CA)",
+        lat: 33.8734,
+        lng: -115.9010,
+        type: "Trad, Bouldering",
+        difficulty: "5.0-5.14",
+        description: "High-desert monzogranite with 8,000+ routes and 2,000+ boulder problems. Joshua Tree's traditional cracks, slabs and faces are world-class.",
+        address: "Twentynine Palms, CA 92277",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 81,
+        name: "New River Gorge (WV)",
+        lat: 38.0692,
+        lng: -81.0747,
+        type: "Sport, Trad",
+        difficulty: "5.7-5.12",
+        description: "Hard sandstone cliffs (30–120 ft) with 1,400+ routes, mostly in the 5.9–5.12 range. The New is one of the most popular climbing areas in the country.",
+        address: "New River Gorge, WV 25979",
+        imageUrl: "https://images.unsplash.com/photo-1464822759844-d150baec95b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 82,
+        name: "Eldorado Canyon SP (CO)",
+        lat: 39.9306,
+        lng: -105.2917,
+        type: "Trad",
+        difficulty: "5.4-5.14",
+        description: "Over 500 multi-pitch trad routes on granite. Eldorado Canyon State Park is considered one of the world's best trad areas.",
+        address: "3600 Hwy 170, Eldorado Springs, CO 80025",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 83,
+        name: "Red Rock Canyon (NV)",
+        lat: 36.1944,
+        lng: -115.4384,
+        type: "Sport, Trad, Bouldering",
+        difficulty: "5.3-5.12",
+        description: "Aztec sandstone cliffs near Las Vegas. Routes from easy 5.3 up to sustained 5.12; classic sport and trad climbs abound.",
+        address: "Las Vegas, NV 89161",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 84,
+        name: "Smith Rock SP (OR)",
+        lat: 44.3858,
+        lng: -121.1401,
+        type: "Sport, Trad",
+        difficulty: "5.2-5.14",
+        description: "Steep volcanic tuff towers (300-ft) and slabs. Smith Rock is the birthplace of American sport climbing, with hundreds of routes up to 5.14.",
+        address: "Terrebonne, OR 97760",
+        imageUrl: "https://images.unsplash.com/photo-1464822759844-d150baec95b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 85,
+        name: "Indian Creek (UT)",
+        lat: 38.0814,
+        lng: -109.8995,
+        type: "Trad",
+        difficulty: "5.7-5.14",
+        description: "Splitter cracks on Wingate sandstone. Indian Creek is famed for its crack climbing; most routes are traditional, ranging 5.9–5.14.",
+        address: "Moab, UT 84532",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 86,
+        name: "Hueco Tanks SP (TX)",
+        lat: 31.9984,
+        lng: -106.0443,
+        type: "Bouldering",
+        difficulty: "V0-V12",
+        description: "World-famous bouldering in El Paso. Hueco Tanks has thousands of polished sandstone boulders (huecos) with problems up to V12.",
+        address: "El Paso, TX 79938",
+        imageUrl: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      // National Climbing Gyms from your uploaded data
+      {
+        id: 127,
+        name: "Movement Lincoln Park",
+        lat: 41.9068,
+        lng: -87.6330,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Movement Lincoln Park is one of the largest climbing gyms in the U.S., offering over 37,000 sq ft of roped and bouldering terrain with walls up to 56 ft high.",
+        address: "2827 N Elston Ave, Chicago, IL 60618",
+        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/5/50/Expert_Rock_Climber_%28Unsplash%29.jpg",
+        category: "gym"
+      },
+      {
+        id: 128,
+        name: "Movement Rockville",
+        lat: 39.0780,
+        lng: -77.2029,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Movement Rockville (formerly Earth Treks Rockville) is a modern gym with 38,000 sq ft of climbing surface, featuring over 400 routes and 55-ft walls.",
+        address: "13031 Wedge Pkwy, Rockville, MD 20850",
+        imageUrl: "https://upload.wikimedia.org/wikipedia/commons/5/50/Expert_Rock_Climber_%28Unsplash%29.jpg",
+        category: "gym"
+      },
+      {
+        id: 129,
+        name: "Pacific Pipe Company",
+        lat: 37.8044,
+        lng: -122.2712,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Touchstone's Pacific Pipe Company in Oakland is the largest climbing gym in the U.S. It has 47,000 sq ft of wall surface (up to 55 ft high) and extensive bouldering.",
+        address: "1737 43rd St, Oakland, CA 94608",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 130,
+        name: "Stone Summit (Atlanta, GA)",
+        lat: 33.7907,
+        lng: -84.2911,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Stone Summit in Atlanta has two locations. The newer Duluth gym includes 25,000 sq ft of roped climbing (walls up to 55 ft) and large bouldering areas for all levels.",
+        address: "865 Mount Vernon Hwy NE, Atlanta, GA 30328",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 131,
+        name: "Brooklyn Boulders (Queensbridge, NY)",
+        lat: 40.7128,
+        lng: -74.0060,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Brooklyn Boulders Queensbridge is a sprawling NYC gym with expansive bouldering terrain and some roped walls. It serves a wide range of climbers in New York City.",
+        address: "640 Meeker Ave, Brooklyn, NY 11222",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 132,
+        name: "Crux Climbing Center (Austin, TX)",
+        lat: 30.2063,
+        lng: -97.7811,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Crux in Austin, TX is a large gym with 35-ft ceilings and extensive roped and bouldering terrain. It accommodates beginners through experienced climbers.",
+        address: "13025 Hymeadow Dr, Austin, TX 78750",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 133,
+        name: "CityROCK Philadelphia",
+        lat: 39.9414,
+        lng: -75.1994,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "CityROCK in Philadelphia is a multi-story gym offering roped climbs up to 5.12 and extensive bouldering for climbers of any level.",
+        address: "1500 W Lehigh Ave, Philadelphia, PA 19132",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 134,
+        name: "Vertical Endeavors (Glendale Heights, IL)",
+        lat: 41.9055,
+        lng: -88.0611,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Vertical Endeavors in Glendale Heights offers 18,000 sq ft of climbing with 42-ft tall walls, featuring auto-belay systems and large bouldering areas for beginners to experts.",
+        address: "355 N Seymour Ave, Glendale Heights, IL 60139",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 135,
+        name: "The Spot Bouldering (Madison, WI)",
+        lat: 43.0731,
+        lng: -89.4012,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "The Spot is Madison's indoor bouldering gym, with many walls of varying steepness. It caters to kids and adults, from V0 up to double-digit problems.",
+        address: "1270 W Beltline Hwy, Madison, WI 53713",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 136,
+        name: "Mesa Rim - San Diego (Bernardo Heights)",
+        lat: 32.8600,
+        lng: -117.1467,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Mesa Rim in San Diego (Bernardo Heights) is a large facility with high lead walls and extensive bouldering. It caters to beginners and advanced climbers.",
+        address: "12125 Bernardo Place, San Diego, CA 92128",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      // Additional Major Outdoor Climbing Areas
+      {
+        id: 137,
+        name: "City of Rocks NR (ID)",
+        lat: 42.0742,
+        lng: -113.6744,
+        type: "Trad, Sport",
+        difficulty: "5.3-5.13",
+        description: "Granite spires and slab tufa climbs. City of Rocks (Idaho) has many multi-pitch trad lines and bolted sport routes in a spectacular setting.",
+        address: "Almo, ID 83312",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 138,
+        name: "Devils Tower (WY)",
+        lat: 44.5902,
+        lng: -104.7136,
+        type: "Trad, Aid",
+        difficulty: "5.6-5.12",
+        description: "Iconic volcanic neck with fluted cracks. Devils Tower offers classic multi-pitch trad and aid routes on its sheer columns.",
+        address: "Devils Tower, WY 82714",
+        imageUrl: "https://images.unsplash.com/photo-1464822759844-d150baec95b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 139,
+        name: "Rumney Rocks (NH)",
+        lat: 43.9243,
+        lng: -71.7578,
+        type: "Sport, Trad",
+        difficulty: "5.6-5.13",
+        description: "Granite cliffs in New Hampshire. Rumney's pocketed sport climbs (and some trad) offer grades up to 5.13; popular for its many moderate routes.",
+        address: "Rumney, NH 03266",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 140,
+        name: "Seneca Rocks (WV)",
+        lat: 38.8654,
+        lng: -79.3874,
+        type: "Trad",
+        difficulty: "5.7-5.11",
+        description: "Sandstone fin in West Virginia. Seneca Rocks has classic multi-pitch trad routes (some bolted anchors) up to 5.11, surrounded by forest.",
+        address: "Seneca Rocks, WV 26884",
+        imageUrl: "https://images.unsplash.com/photo-1464822759844-d150baec95b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 141,
+        name: "Wild Iris (WY)",
+        lat: 42.7555,
+        lng: -108.4251,
+        type: "Sport, Trad",
+        difficulty: "5.4-5.14",
+        description: "Wyoming dolomite sport climbing. Wild Iris has over 300 routes on pocketed limestone, grades 5.4–5.14d.",
+        address: "Lander, WY 82520",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 142,
+        name: "Boulder Canyon (CO)",
+        lat: 40.0107,
+        lng: -105.2958,
+        type: "Sport, Trad",
+        difficulty: "5.6-5.13",
+        description: "Scenic Front Range canyon near Boulder, CO. Offers dozens of single-pitch granite sport and trad climbs (e.g. Bastille Crack 5.7) for varied abilities.",
+        address: "Boulder Canyon, Boulder, CO",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      // Additional National Climbing Gyms
+      {
+        id: 143,
+        name: "Sportrock Climbing Center (Alexandria, VA)",
+        lat: 38.7684,
+        lng: -77.1469,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Sportrock Alexandria is a large facility with 24,000+ sq ft of climbing walls up to 55 ft high, offering hundreds of routes (sport and top-rope) for climbers of all abilities.",
+        address: "5303 Eisenhower Ave, Alexandria, VA 22304",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 144,
+        name: "Movement Englewood",
+        lat: 39.6900,
+        lng: -104.9903,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Movement Englewood (Denver area) features over 20,000 sq ft of climbing terrain, including steep roped walls and bouldering for all skill levels.",
+        address: "200 W Hampden Ave, Englewood, CO 80110",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 145,
+        name: "Rockreation",
+        lat: 34.1821,
+        lng: -118.1323,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Rockreation in Santa Clarita (LA area) is a dedicated climbing gym with sport and bouldering walls up to 30 ft high, catering to beginners through advanced climbers.",
+        address: "24540 Lyons Ave, Newhall, CA 91321",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 146,
+        name: "Panthera Bouldering Gym",
+        lat: 27.9420,
+        lng: -82.4756,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Panthera in St. Petersburg, FL is a large dedicated bouldering gym with over 28,000 sq ft of climbing terrain. It features walls and problems suited to all skill levels.",
+        address: "900 62nd Ave N #2, St. Petersburg, FL 33710",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 147,
+        name: "The Climb Pittsburgh",
+        lat: 40.4433,
+        lng: -79.9545,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "The Climb in Pittsburgh is a large indoor climbing gym (formerly PBP) featuring massive bouldering areas and roped walls up to 45 ft, suitable for all skill levels.",
+        address: "3906 Forbes Ave, Pittsburgh, PA 15213",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 148,
+        name: "Momentum Indoor Climbing (Katy, TX)",
+        lat: 29.7850,
+        lng: -95.8249,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Momentum in Katy, Texas features hundreds of bouldering problems and roped routes up to 5.12. It's part of the Momentum chain and suits all levels.",
+        address: "22609 Fountain Lake Dr, Katy, TX 77449",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 149,
+        name: "Planet Granite (San Francisco, CA)",
+        lat: 37.7754,
+        lng: -122.4500,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Planet Granite in SF (Folsom Street) is a big gym with multi-pitch style walls and 44-ft ceilings. It provides climbs and classes for all abilities.",
+        address: "710 Folsom St, San Francisco, CA 94107",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 150,
+        name: "Central Rock Gym (Chelsea, MA)",
+        lat: 42.3656,
+        lng: -71.0547,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Central Rock Chelsea (MA) has 30-ft walls and a large bouldering cave. The gym's wide range of climb angles serves beginners and experts alike.",
+        address: "315 Edgewater Pl, Chelsea, MA 02150",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      // Additional outdoor climbing areas from your data
+      {
+        id: 151,
+        name: "Flatirons (Boulder, CO)",
+        lat: 39.9783,
+        lng: -105.2758,
+        type: "Trad, Top-rope",
+        difficulty: "5.4-5.12",
+        description: "Iconic conglomerate sandstone near Boulder. Offers dozens of classic trad routes like the Fifth Flatiron (5.4), plus harder climbs up to 5.12.",
+        address: "Boulder, CO 80302",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 152,
+        name: "Garden of the Gods (CO)",
+        lat: 38.8409,
+        lng: -104.8694,
+        type: "Sport, Trad",
+        difficulty: "5.6-5.12",
+        description: "Public park in Colorado Springs with countless sandstone routes (mostly bolted sport). Includes climbs up to 5.12 in a scenic mesa setting.",
+        address: "Colorado Springs, CO 80904",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 153,
+        name: "Little Cottonwood Canyon (UT)",
+        lat: 40.5764,
+        lng: -111.7395,
+        type: "Sport, Trad",
+        difficulty: "5.5-5.13",
+        description: "Classic granite in the Wasatch Range (Salt Lake City area). Includes steep sport cliffs and older trad routes, up to 5.13.",
+        address: "Little Cottonwood Canyon, UT",
+        imageUrl: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      {
+        id: 154,
+        name: "Franconia Notch (NH)",
+        lat: 44.1606,
+        lng: -71.6814,
+        type: "Trad",
+        difficulty: "5.0-5.11",
+        description: "White Mountains granite. Includes Cannon Cliff with easy to moderate multi-pitch routes (e.g. Dionysos 5.8). A classic New England trad area.",
+        address: "Franconia, NH 03580",
+        imageUrl: "https://images.unsplash.com/photo-1464822759844-d150baec95b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80",
+        category: 'outdoor'
+      },
+      // Additional national gyms from your data
+      {
+        id: 155,
+        name: "Vertical Endeavors (Columbus, OH)",
+        lat: 39.9777,
+        lng: -82.9700,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Vertical Endeavors in Columbus has towering walls and bouldering areas. The gym provides climbs (sport, top-rope, boulder) across a wide difficulty range.",
+        address: "6690 N High St, Worthington, OH 43085",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 156,
+        name: "Boulder Rock Club (Austin, TX)",
+        lat: 30.2930,
+        lng: -97.7411,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Boulder Rock Club in Austin is a boutique indoor gym known for its 40 ft walls and technical climbs. It provides top-rope and lead routes up to 5.13.",
+        address: "823 W 11th St, Austin, TX 78701",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 157,
+        name: "The Front Climbing Club (Fullerton, CA)",
+        lat: 33.8721,
+        lng: -117.9940,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Front Climbing Club in Fullerton (Orange County) is a large gym with multi-level bouldering and roped walls up to 40 ft, catering to all skill levels.",
+        address: "1503 N Pomona Rd, Fullerton, CA 92831",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 158,
+        name: "Redpoint Climbing Center (Nashville, TN)",
+        lat: 36.1688,
+        lng: -86.7836,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Redpoint in Nashville is a climbing gym with both bouldering and roped walls. It offers terrain for climbers from 5.6 up to 5.14+.",
+        address: "518 Gallatin Ave, Nashville, TN 37206",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 159,
+        name: "Basecamp Rock Gym (Tampa Bay)",
+        lat: 27.9640,
+        lng: -82.4338,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Basecamp in Tampa offers roped climbing walls and bouldering areas. The gym's layout and routes cater to beginners and advanced climbers alike.",
+        address: "10805 N 30th St, Tampa, FL 33612",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
+      },
+      {
+        id: 160,
+        name: "Dogpatch Boulders (San Francisco, CA)",
+        lat: 37.7647,
+        lng: -122.3907,
+        type: "Gym",
+        difficulty: "All levels",
+        description: "Dogpatch Boulders SF is a dedicated bouldering gym with a variety of problems (V0–V12) on plywood walls. It's a favorite among Bay Area climbers.",
+        address: "1270 Indiana St, San Francisco, CA 94107",
+        imageUrl: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
+        category: "gym"
       }
     ];
 
     // Apply filters to locations
-    let filteredLocations = wisconsinLocations.filter(location => {
+    let filteredLocations = allClimbingLocations.filter(location => {
       // Apply difficulty filter
       if (difficultyFilter) {
         if (difficultyFilter === 'beginner' && !['V0', 'V1', 'V2', '5.1', '5.2', '5.3', '5.4', '5.5'].some(grade => location.difficulty.includes(grade))) {
