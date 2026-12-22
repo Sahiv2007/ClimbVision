@@ -211,3 +211,13 @@ MIT. See `LICENSE`.
 ## Contact
 
 Created by **Sahi Vadheraju** (GitHub: **@Sahiv2007**). Questions or ideas? Open an issue or reach out.
+
+## Database
+
+ClimbVision stores data in PostgreSQL. Set `DATABASE_URL` (see `.env.example`); on startup the server applies any pending migrations from `./migrations` and seeds a few starter routes on an empty database. In production the server refuses to start without `DATABASE_URL`. In development, leaving it unset falls back to in-memory storage (data is lost on restart).
+
+After changing `shared/schema.ts`, generate a migration and commit it:
+
+```bash
+DATABASE_URL=postgres://x npx drizzle-kit generate
+```

@@ -27,13 +27,6 @@ const writeLimiter = rateLimit({
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // decoded size of an analysis image
 const DATA_URL_RE = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 
-// Fields a user may change on their own profile. Anything else (password, isGuest,
-// emailVerified, tokens, id...) must never be settable from a request body.
-const PROFILE_FIELDS = [
-  "firstName", "lastName", "nickname", "name", "location", "city", "address",
-  "latitude", "longitude", "preferredGym", "experience", "favoriteClimbingType",
-] as const;
-
 const uid = (req: Request) => (req as AuthenticatedRequest).userId as number;
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -165,6 +158,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(201).json(rating);
     } catch (error) {
       if (error instanceof z.ZodError) return res.status(400).json({ error: "Invalid rating", details: error.errors });
+      if ((error as any)?.code === "23505") return res.status(409).json({ error: "You have already rated this route" });
       console.error("Error creating rating:", error);
       res.status(500).json({ error: "Failed to create rating" });
     }
@@ -225,11 +219,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.getUser(uid(req));
       if (!user) return res.status(404).json({ error: "User not found" });
 
-      const updates: Record<string, unknown> = {};
-      for (const field of PROFILE_FIELDS) {
-        if (req.body?.[field] !== undefined) updates[field] = req.body[field];
-      }
-      const updated = await storage.updateUserProfile(uid(req), updates);
+      const updated = await storage.updateUserProfile(uid(req), req.body ?? {});
       const { password, verificationToken, resetPasswordToken, resetPasswordExpires, ...safeUser } = updated as any;
       res.json({ message: "Profile updated successfully", user: safeUser });
     } catch (error) {

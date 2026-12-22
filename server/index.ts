@@ -1,5 +1,6 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
+import { initStorage } from "./storage";
 import { applySecurity } from "./security";
 import { setupVite, serveStatic, log } from "./vite";
 
@@ -22,6 +23,7 @@ app.use((req, res, next) => {
 });
 
 (async () => {
+  await initStorage(); // migrations + seed (or in-memory fallback in dev) before accepting traffic
   const server = await registerRoutes(app);
 
   // Unknown /api paths must 404 as JSON, not fall through to the SPA's index.html.
