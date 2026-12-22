@@ -1,4 +1,4 @@
-import { Check, X, Heart, Eye } from "lucide-react";
+import { Check, X, Heart, Eye, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useCallback, useState } from "react";
 import { RouteAnalysis } from "@/types/types";
@@ -111,7 +111,12 @@ const RouteAnalysisSheet = ({
           
           <div className="flex space-x-3 pb-3 border-b border-gray-200 dark:border-gray-700">
             <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-3 flex-1">
-              <p className="text-sm text-gray-500 dark:text-gray-400">Difficulty</p>
+              <p className="text-sm text-gray-500 dark:text-gray-400">
+                Est. difficulty
+                {analysis.gradeConfidence && (
+                  <span className="ml-1 text-xs" data-testid="grade-confidence">({analysis.gradeConfidence} confidence)</span>
+                )}
+              </p>
               <p className="text-xl font-bold">{analysis.difficulty}</p>
             </div>
             <div className="bg-gray-100 dark:bg-gray-700 rounded-lg p-3 flex-1">
@@ -124,6 +129,26 @@ const RouteAnalysisSheet = ({
             </div>
           </div>
           
+          {(analysis.routeDescription || (analysis.warnings && analysis.warnings.length > 0)) && (
+            <div
+              className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200"
+              data-testid="analysis-notes"
+            >
+              {analysis.routeDescription && (
+                <p className="mb-1">
+                  <span className="font-semibold">Analyzed:</span> {analysis.routeDescription}. If that isn't your route, retake the photo closer to it.
+                </p>
+              )}
+              {analysis.warnings && analysis.warnings.length > 0 && (
+                <ul className="space-y-1">
+                  {analysis.warnings.map((w, i) => (
+                    <li key={i} className="flex gap-2"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />{w}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+
           {/* Crux Section */}
           <div className="border-b border-gray-200 dark:border-gray-700 pb-4">
             <h3 className="font-semibold text-lg mb-2">

@@ -75,11 +75,15 @@ export type User = typeof users.$inferSelect;
 export const holdTypeEnum = z.enum(["start", "regular", "crux", "finish"]);
 export type HoldType = z.infer<typeof holdTypeEnum>;
 
+export const confidenceLevelEnum = z.enum(["low", "medium", "high"]);
+export type ConfidenceLevel = z.infer<typeof confidenceLevelEnum>;
+
 export const climbingHoldSchema = z.object({
   id: z.number(),
   type: holdTypeEnum,
-  x: z.number(), // percentage position X
-  y: z.number(), // percentage position Y
+  x: z.number(), // percentage position X (0 = left edge)
+  y: z.number(), // percentage position Y (0 = top edge)
+  confidence: confidenceLevelEnum.optional(), // how sure the model is that this hold exists here
 });
 export type ClimbingHold = z.infer<typeof climbingHoldSchema>;
 
@@ -132,6 +136,9 @@ export const analysisResponseSchema = z.object({
   techniques: z.array(z.string()),
   holds: z.array(climbingHoldSchema),
   betaSequence: z.array(betaMoveSchema).optional(),
+  routeDescription: z.string().optional(), // which route was analyzed, e.g. "the green holds on the left"
+  gradeConfidence: confidenceLevelEnum.optional(),
+  warnings: z.array(z.string()).optional(), // things the user should double-check
 });
 
 export type AnalysisResponse = z.infer<typeof analysisResponseSchema>;

@@ -6,6 +6,7 @@ import RouteAnalysisSheet from "@/components/RouteAnalysisSheet";
 import RouteCanvas from "@/components/RouteCanvas";
 import { AnalysisResponse } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
+import { takePendingImage } from "@/lib/pendingImage";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
@@ -70,6 +71,13 @@ const CameraView = () => {
     setCapturedImage(imageSrc);
     analyzeMutation.mutate(imageSrc);
   };
+
+  // A photo chosen on the Home page arrives here via a one-shot handoff; analyze it straight away.
+  useEffect(() => {
+    const image = takePendingImage();
+    if (image) handleCapture(image);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleOpenGallery = () => {
     // Create a file input element and trigger it

@@ -3,7 +3,8 @@ import { createServer, type Server } from "http";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import { storage } from "./storage";
-import { analyzeClimbingRoute, generateClimbingAnswer, detectImageMime } from "./openai";
+import { generateClimbingAnswer, detectImageMime } from "./openai";
+import { analyzeClimbingRoute, AnalyzerError, cleanRouteHint } from "./analyzer";
 import { authMiddleware, optionalAuth, type AuthenticatedRequest } from "./auth";
 import { aiLimiter, aiDailyCap } from "./security";
 import {
@@ -47,9 +48,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(413).json({ message: "Image is too large (max 10 MB)" });
     }
     try {
-      return res.json(await analyzeClimbingRoute(image));
+      return res.json(await analyzeClimbingRoute(image, { routeHint: cleanRouteHint(req.body?.routeHint) }));
     } catch (error) {
-      console.error("Error analyzing image:", error);
+      if (error instanceof AnalyzerError && error.kind === "unclear") {
+        // Not a server error: the photo itself can't be analyzed. Tell the climber why.
+        return res.status(422).json({ message: error.message });
+      }
+      console.error("Error analyzing image:", error instanceof AnalyzerError ? `${error.kind}: ${error.message}` : error);
       return res.status(502).json({ message: "Failed to analyze climbing route" });
     }
   });

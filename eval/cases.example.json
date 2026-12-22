@@ -1,0 +1,16 @@
+[
+  {
+    "id": "example-gym-red-v3",
+    "image": "images/example-gym-red-v3.jpg",
+    "routeHint": "the red holds",
+    "truth": {
+      "grade": "V3",
+      "holds": [
+        { "type": "start", "x": 31.5, "y": 82 },
+        { "x": 40, "y": 61 },
+        { "type": "finish", "x": 55, "y": 12 }
+      ]
+    },
+    "notes": "Replace this example with your own photos; this file's image does not exist."
+  }
+]
