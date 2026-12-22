@@ -9,6 +9,20 @@ function getClient(): OpenAI {
 }
 const MODEL = process.env.OPENAI_MODEL || "gpt-4o";
 
+export type ImageMime = "image/jpeg" | "image/png" | "image/webp";
+
+/**
+ * Identify an image from its first bytes (base64 input). We trust the bytes, not the label the
+ * browser attached, so a PNG is never sent to OpenAI as a JPEG. Returns null if unsupported.
+ */
+export function detectImageMime(base64: string): ImageMime | null {
+  const head = Buffer.from(base64.slice(0, 24), "base64"); // 24 chars decode to 18 bytes
+  if (head.length >= 3 && head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff) return "image/jpeg";
+  if (head.length >= 8 && head.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return "image/png";
+  if (head.length >= 12 && head.toString("ascii", 0, 4) === "RIFF" && head.toString("ascii", 8, 12) === "WEBP") return "image/webp";
+  return null;
+}
+
 // Analyze climbing route image using OpenAI Vision API
 export async function generateClimbingAnswer(question: string): Promise<string> {
   try {
@@ -55,6 +69,8 @@ export async function analyzeClimbingRoute(imageBase64: string): Promise<Analysi
     const base64Image = imageBase64.includes('data:image')
       ? imageBase64.split(',')[1]
       : imageBase64;
+    const mime = detectImageMime(base64Image);
+    if (!mime) throw new Error("Unsupported image format (use JPEG, PNG or WebP)");
 
     const response = await getClient().chat.completions.create({
       model: MODEL,
@@ -98,7 +114,7 @@ export async function analyzeClimbingRoute(imageBase64: string): Promise<Analysi
             {
               type: "image_url",
               image_url: {
-                url: `data:image/jpeg;base64,${base64Image}`
+                url: `data:${mime};base64,${base64Image}`
               }
             }
           ],

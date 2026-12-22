@@ -3,7 +3,7 @@ import { createServer, type Server } from "http";
 import rateLimit from "express-rate-limit";
 import { z } from "zod";
 import { storage } from "./storage";
-import { analyzeClimbingRoute, generateClimbingAnswer } from "./openai";
+import { analyzeClimbingRoute, generateClimbingAnswer, detectImageMime } from "./openai";
 import { authMiddleware, optionalAuth, type AuthenticatedRequest } from "./auth";
 import { aiLimiter, aiDailyCap } from "./security";
 import {
@@ -39,6 +39,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     if (typeof image !== "string" || !DATA_URL_RE.test(image)) {
       return res.status(400).json({ message: "A JPEG, PNG or WebP image (as a base64 data URL) is required" });
     }
+    // The label in the data URL can be wrong or spoofed; check the actual bytes.
+    if (!detectImageMime(image.slice(image.indexOf(",") + 1))) {
+      return res.status(400).json({ message: "The file is not a valid JPEG, PNG or WebP image" });
+    }
     if (Math.floor((image.length * 3) / 4) > MAX_IMAGE_BYTES) {
       return res.status(413).json({ message: "Image is too large (max 10 MB)" });
     }
@@ -71,7 +75,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.status(201).json(await storage.createRoute(routeData));
     } catch (error) {
       if (error instanceof z.ZodError) {
-        return res.status(400).json({ message: "Invalid route data", errors: error.errors });
+        return res.status(400).json({ message: "Invalid route data", errors: error.issues });
       }
       console.error("Error saving route:", error);
       return res.status(500).json({ message: "Failed to save route" });
@@ -157,7 +161,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const rating = await storage.createRating({ ...parsed, review: parsed.review?.slice(0, 2000) });
       res.status(201).json(rating);
     } catch (error) {
-      if (error instanceof z.ZodError) return res.status(400).json({ error: "Invalid rating", details: error.errors });
+      if (error instanceof z.ZodError) return res.status(400).json({ error: "Invalid rating", details: error.issues });
       if ((error as any)?.code === "23505") return res.status(409).json({ error: "You have already rated this route" });
       console.error("Error creating rating:", error);
       res.status(500).json({ error: "Failed to create rating" });
@@ -180,7 +184,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const routeData = insertCommunityRouteSchema.parse({ ...req.body, submittedBy: uid(req) });
       res.status(201).json(await storage.createCommunityRoute(routeData));
     } catch (error) {
-      if (error instanceof z.ZodError) return res.status(400).json({ error: "Invalid route data", details: error.errors });
+      if (error instanceof z.ZodError) return res.status(400).json({ error: "Invalid route data", details: error.issues });
       console.error("Error creating community route:", error);
       res.status(500).json({ error: "Failed to create community route" });
     }
