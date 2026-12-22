@@ -18,6 +18,9 @@ export interface RouteAnalysis {
   techniques: string[];
   holds: ClimbingHold[];
   betaSequence?: BetaMove[];
+  routeDescription?: string;
+  gradeConfidence?: "low" | "medium" | "high";
+  warnings?: string[];
 }
 
 export interface SavedRoute extends RouteAnalysis {
