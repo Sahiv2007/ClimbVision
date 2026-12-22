@@ -1,195 +1,197 @@
-import type { Express } from "express";
+import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
+import rateLimit from "express-rate-limit";
+import { z } from "zod";
 import { storage } from "./storage";
 import { analyzeClimbingRoute, generateClimbingAnswer } from "./openai";
-import { verifyToken } from "./auth";
-import { z } from "zod";
-import { insertRouteSchema, insertCommunityRouteSchema, insertClimbingSessionSchema, insertClimbingGoalSchema } from "@shared/schema";
+import { authMiddleware, optionalAuth, type AuthenticatedRequest } from "./auth";
+import { aiLimiter, aiDailyCap } from "./security";
+import {
+  insertRouteSchema,
+  insertCommunityRouteSchema,
+  insertClimbingSessionSchema,
+  insertClimbingGoalSchema,
+  insertRatingSchema,
+} from "@shared/schema";
 import { authRoutes } from "./authRoutes";
 
+// Anonymous/guest callers can create library routes; cap it so memory can't be filled.
+const writeLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 60,
+  standardHeaders: "draft-7",
+  legacyHeaders: false,
+  message: { error: "Too many requests. Please try again later." },
+});
+
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024; // decoded size of an analysis image
+const DATA_URL_RE = /^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+
+const uid = (req: Request) => (req as AuthenticatedRequest).userId as number;
+
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Authentication routes
-  app.use('/api/auth', authRoutes);
-  // PRIORITY: Rating endpoint FIRST to avoid middleware conflicts
-  app.post("/api/ratings/new", (req, res) => {
-    console.log("🎯 NEW RATING ENDPOINT HIT!");
-    console.log("Request body:", req.body);
-    
-    res.json({ 
-      success: true, 
-      message: "Rating submitted successfully!" 
-    });
-    console.log("🎉 Response sent!");
-  });
+  app.use("/api/auth", authRoutes);
 
-  // Q&A endpoint using OpenAI
-  app.post("/api/qa/ask", async (req, res) => {
-    try {
-      const { question } = req.body;
-      
-      if (!question) {
-        return res.status(400).json({ message: "Question is required" });
-      }
+  // ---- AI endpoints (cost money: auth-aware rate limit + global daily cap) ----
 
-      const answer = await generateClimbingAnswer(question);
-      return res.json({ answer });
-    } catch (error) {
-      console.error("Q&A error:", error);
-      
-      // Provide helpful message when AI service is unavailable
-      const helpfulMessage = `I'm currently unable to connect to the AI service to answer your question: "${req.body.question}"\n\nTo enable the AI-powered Q&A feature, please provide a valid OpenAI API key. This will allow me to give you expert climbing advice on techniques, training, safety, and app usage.\n\nIn the meantime, you can:\n• Check the Library tab for saved route analyses\n• Browse Routes to discover climbing locations\n• Use the Camera to analyze new climbing routes`;
-      
-      return res.json({ answer: helpfulMessage });
+  app.post("/api/analyze", optionalAuth, aiLimiter, aiDailyCap, async (req: Request, res: Response) => {
+    const { image } = req.body ?? {};
+    if (typeof image !== "string" || !DATA_URL_RE.test(image)) {
+      return res.status(400).json({ message: "A JPEG, PNG or WebP image (as a base64 data URL) is required" });
     }
-  });
-
-  // Climbing history endpoints
-  app.post("/api/sessions", async (req, res) => {
-    try {
-      // Convert sessionDate string to Date if provided
-      const requestData = { 
-        ...req.body,
-        sessionDate: req.body.sessionDate ? new Date(req.body.sessionDate) : new Date()
-      };
-      const validatedData = insertClimbingSessionSchema.parse(requestData);
-      const session = await storage.createClimbingSession(validatedData);
-      res.json(session);
-    } catch (error: any) {
-      console.error("Create session error:", error);
-      res.status(400).json({ error: error.message || "Failed to create session" });
+    if (Math.floor((image.length * 3) / 4) > MAX_IMAGE_BYTES) {
+      return res.status(413).json({ message: "Image is too large (max 10 MB)" });
     }
-  });
-
-  app.get("/api/sessions/:userId", async (req, res) => {
     try {
-      const userId = parseInt(req.params.userId);
-      const sessions = await storage.getUserClimbingSessions(userId);
-      res.json(sessions);
-    } catch (error: any) {
-      console.error("Get sessions error:", error);
-      res.status(500).json({ error: "Failed to retrieve sessions" });
-    }
-  });
-
-  app.get("/api/stats/:userId", async (req, res) => {
-    try {
-      const userId = parseInt(req.params.userId);
-      const stats = await storage.getUserStats(userId);
-      res.json(stats || null);
-    } catch (error: any) {
-      console.error("Get stats error:", error);
-      res.status(500).json({ error: "Failed to retrieve stats" });
-    }
-  });
-
-  app.post("/api/goals", async (req, res) => {
-    try {
-      // Convert deadline string to Date if provided
-      const requestData = { 
-        ...req.body,
-        deadline: req.body.deadline ? new Date(req.body.deadline) : null
-      };
-      const validatedData = insertClimbingGoalSchema.parse(requestData);
-      const goal = await storage.createClimbingGoal(validatedData);
-      res.json(goal);
-    } catch (error: any) {
-      console.error("Create goal error:", error);
-      res.status(400).json({ error: error.message || "Failed to create goal" });
-    }
-  });
-
-  app.get("/api/goals/:userId", async (req, res) => {
-    try {
-      const userId = parseInt(req.params.userId);
-      const goals = await storage.getUserGoals(userId);
-      res.json(goals);
-    } catch (error: any) {
-      console.error("Get goals error:", error);
-      res.status(500).json({ error: "Failed to retrieve goals" });
-    }
-  });
-
-  app.patch("/api/goals/:goalId/progress", async (req, res) => {
-    try {
-      const goalId = parseInt(req.params.goalId);
-      const { progress } = req.body;
-      const updatedGoal = await storage.updateGoalProgress(goalId, progress);
-      res.json(updatedGoal);
-    } catch (error: any) {
-      console.error("Update goal progress error:", error);
-      res.status(400).json({ error: error.message || "Failed to update goal progress" });
-    }
-  });
-
-  // Debug all POST requests
-  app.use((req, res, next) => {
-    if (req.method === 'POST') {
-      console.log(`🔍 POST request detected: ${req.url}`);
-    }
-    next();
-  });
-
-  // API route to analyze a climbing route image
-  app.post("/api/analyze", async (req, res) => {
-    try {
-      const { image } = req.body;
-      
-      if (!image) {
-        return res.status(400).json({ message: "Image data is required" });
-      }
-      
-      const analysisResult = await analyzeClimbingRoute(image);
-      return res.json(analysisResult);
+      return res.json(await analyzeClimbingRoute(image));
     } catch (error) {
       console.error("Error analyzing image:", error);
-      return res.status(500).json({ message: "Failed to analyze climbing route" });
+      return res.status(502).json({ message: "Failed to analyze climbing route" });
     }
   });
 
-  // API route to save a climbing route
-  app.post("/api/routes", async (req, res) => {
+  app.post("/api/qa/ask", optionalAuth, aiLimiter, aiDailyCap, async (req: Request, res: Response) => {
+    const { question } = req.body ?? {};
+    if (typeof question !== "string" || !question.trim() || question.length > 1000) {
+      return res.status(400).json({ message: "A question of 1-1000 characters is required" });
+    }
     try {
-      const routeData = insertRouteSchema.parse(req.body);
-      const newRoute = await storage.createRoute(routeData);
-      return res.status(201).json(newRoute);
+      return res.json({ answer: await generateClimbingAnswer(question.trim()) });
+    } catch (error) {
+      console.error("Q&A error:", error);
+      return res.status(502).json({ message: "The AI service is currently unavailable. Please try again later." });
+    }
+  });
+
+  // ---- Analyzed routes (library) ----
+
+  app.post("/api/routes", optionalAuth, writeLimiter, async (req: Request, res: Response) => {
+    try {
+      const routeData = insertRouteSchema.parse({ ...req.body, userId: (req as AuthenticatedRequest).userId ?? null });
+      return res.status(201).json(await storage.createRoute(routeData));
     } catch (error) {
       if (error instanceof z.ZodError) {
         return res.status(400).json({ message: "Invalid route data", errors: error.errors });
       }
+      console.error("Error saving route:", error);
       return res.status(500).json({ message: "Failed to save route" });
     }
   });
 
-  // API route to get all saved routes
-  app.get("/api/routes", async (req, res) => {
+  app.get("/api/routes", async (_req, res) => {
     try {
-      const routes = await storage.getAllRoutes();
-      return res.json(routes);
+      return res.json(await storage.getAllRoutes());
     } catch (error) {
       console.error("Error fetching routes:", error);
       return res.status(500).json({ message: "Failed to fetch routes" });
     }
   });
 
-  // User profile endpoints
-  app.get("/api/user/profile", async (req, res) => {
+  // Registered before "/api/routes/:id" so "popular" isn't parsed as an id.
+  app.get("/api/routes/popular", async (_req, res) => {
     try {
-      const token = req.header('Authorization')?.replace('Bearer ', '');
-      if (!token) {
-        return res.status(401).json({ error: "No token provided" });
-      }
+      return res.json(await storage.getPopularRoutes());
+    } catch (error) {
+      console.error("Error fetching popular routes:", error);
+      return res.status(500).json({ message: "Failed to fetch popular routes" });
+    }
+  });
 
-      const decoded = verifyToken(token);
-      if (!decoded) {
-        return res.status(401).json({ error: "Invalid token" });
-      }
-      
-      const user = await storage.getUser(decoded.userId);
-      
-      if (!user) {
-        return res.status(404).json({ error: "User not found" });
-      }
+  app.get("/api/routes/:id", async (req, res) => {
+    const id = parseInt(req.params.id, 10);
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid route ID" });
+    try {
+      const route = await storage.getRouteById(id);
+      if (!route) return res.status(404).json({ message: "Route not found" });
+      return res.json(route);
+    } catch (error) {
+      console.error("Error fetching route:", error);
+      return res.status(500).json({ message: "Failed to fetch route" });
+    }
+  });
 
+  app.patch("/api/routes/:id", authMiddleware, async (req, res) => {
+    const id = parseInt(req.params.id, 10);
+    const { name } = req.body ?? {};
+    if (isNaN(id)) return res.status(400).json({ message: "Invalid route ID" });
+    if (typeof name !== "string" || !name.trim() || name.length > 100) {
+      return res.status(400).json({ message: "A route name of 1-100 characters is required" });
+    }
+    try {
+      const route = await storage.getRouteById(id);
+      if (!route) return res.status(404).json({ message: "Route not found" });
+      if (route.userId !== uid(req)) return res.status(403).json({ message: "You can only rename your own routes" });
+      return res.json(await storage.updateRouteName(id, name.trim()));
+    } catch (error) {
+      console.error("Error updating route:", error);
+      return res.status(500).json({ message: "Failed to update route" });
+    }
+  });
+
+  // ---- Ratings ----
+
+  app.get("/api/routes/:id/ratings", async (req, res) => {
+    const routeId = parseInt(req.params.id, 10);
+    if (isNaN(routeId)) return res.status(400).json({ error: "Invalid route ID" });
+    try {
+      const [ratings, averages] = await Promise.all([
+        storage.getRatingsForRoute(routeId),
+        storage.getAverageRatingForRoute(routeId),
+      ]);
+      res.json({ ratings, averages });
+    } catch (error) {
+      console.error("Error fetching ratings:", error);
+      res.status(500).json({ error: "Failed to fetch ratings" });
+    }
+  });
+
+  app.post("/api/routes/:id/ratings", authMiddleware, async (req, res) => {
+    const routeId = parseInt(req.params.id, 10);
+    if (isNaN(routeId)) return res.status(400).json({ error: "Invalid route ID" });
+    try {
+      const parsed = insertRatingSchema.parse({ ...req.body, routeId, userId: uid(req) });
+      if (!(await storage.getRouteById(routeId))) return res.status(404).json({ error: "Route not found" });
+      if (await storage.getUserRatingForRoute(routeId, parsed.userId)) {
+        return res.status(409).json({ error: "You have already rated this route" });
+      }
+      const rating = await storage.createRating({ ...parsed, review: parsed.review?.slice(0, 2000) });
+      res.status(201).json(rating);
+    } catch (error) {
+      if (error instanceof z.ZodError) return res.status(400).json({ error: "Invalid rating", details: error.errors });
+      if ((error as any)?.code === "23505") return res.status(409).json({ error: "You have already rated this route" });
+      console.error("Error creating rating:", error);
+      res.status(500).json({ error: "Failed to create rating" });
+    }
+  });
+
+  // ---- Community routes ----
+
+  app.get("/api/community-routes", async (_req, res) => {
+    try {
+      res.json(await storage.getAllCommunityRoutes());
+    } catch (error) {
+      console.error("Error fetching community routes:", error);
+      res.status(500).json({ error: "Failed to fetch community routes" });
+    }
+  });
+
+  app.post("/api/community-routes", authMiddleware, writeLimiter, async (req, res) => {
+    try {
+      const routeData = insertCommunityRouteSchema.parse({ ...req.body, submittedBy: uid(req) });
+      res.status(201).json(await storage.createCommunityRoute(routeData));
+    } catch (error) {
+      if (error instanceof z.ZodError) return res.status(400).json({ error: "Invalid route data", details: error.errors });
+      console.error("Error creating community route:", error);
+      res.status(500).json({ error: "Failed to create community route" });
+    }
+  });
+
+  // ---- Current user's data (identity always comes from the token, never the URL/body) ----
+
+  app.get("/api/user/profile", authMiddleware, async (req, res) => {
+    try {
+      const user = await storage.getUser(uid(req));
+      if (!user) return res.status(404).json({ error: "User not found" });
       res.json({
         id: user.id,
         firstName: user.firstName,
@@ -212,72 +214,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/user/profile", async (req, res) => {
+  app.patch("/api/user/profile", authMiddleware, async (req, res) => {
     try {
-      const token = req.header('Authorization')?.replace('Bearer ', '');
-      if (!token) {
-        return res.status(401).json({ error: "No token provided" });
-      }
+      const user = await storage.getUser(uid(req));
+      if (!user) return res.status(404).json({ error: "User not found" });
 
-      const decoded = verifyToken(token);
-      if (!decoded) {
-        return res.status(401).json({ error: "Invalid token" });
-      }
-
-      const user = await storage.getUser(decoded.userId);
-      
-      if (!user) {
-        return res.status(404).json({ error: "User not found" });
-      }
-
-      // Update user profile fields
-      const updatedUser = await storage.updateUserProfile(decoded.userId, req.body);
-      
-      res.json({
-        message: "Profile updated successfully",
-        user: updatedUser
-      });
+      const updated = await storage.updateUserProfile(uid(req), req.body ?? {});
+      const { password, verificationToken, resetPasswordToken, resetPasswordExpires, ...safeUser } = updated as any;
+      res.json({ message: "Profile updated successfully", user: safeUser });
     } catch (error) {
       console.error("Error updating user profile:", error);
       res.status(500).json({ error: "Failed to update profile" });
     }
   });
 
-  // Sessions endpoint
-  app.get("/api/sessions", async (req, res) => {
+  app.get("/api/sessions", authMiddleware, async (req, res) => {
     try {
-      const token = req.header('Authorization')?.replace('Bearer ', '');
-      if (!token) {
-        return res.status(401).json({ error: "No token provided" });
-      }
-
-      const decoded = verifyToken(token);
-      if (!decoded) {
-        return res.status(401).json({ error: "Invalid token" });
-      }
-      
-      const sessions = await storage.getUserClimbingSessions(decoded.userId);
-      res.json(sessions);
+      res.json(await storage.getUserClimbingSessions(uid(req)));
     } catch (error) {
       console.error("Error fetching sessions:", error);
       res.status(500).json({ error: "Failed to fetch sessions" });
     }
   });
 
-  app.post("/api/sessions", async (req, res) => {
+  app.post("/api/sessions", authMiddleware, async (req, res) => {
     try {
-      const token = req.header('Authorization')?.replace('Bearer ', '');
-      if (!token) {
-        return res.status(401).json({ error: "No token provided" });
-      }
-
-      const decoded = verifyToken(token);
-      if (!decoded) {
-        return res.status(401).json({ error: "Invalid token" });
-      }
-
-      const sessionData = {
-        userId: decoded.userId,
+      const sessionData = insertClimbingSessionSchema.parse({
+        userId: uid(req),
         routeName: req.body.routeName || "",
         difficulty: req.body.difficulty || "",
         routeType: req.body.routeType || "Boulder",
@@ -288,72 +251,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
         duration: req.body.duration || null,
         routeId: req.body.routeId || null,
         sessionDate: req.body.sessionDate ? new Date(req.body.sessionDate) : new Date(),
-      };
-
-      const session = await storage.createClimbingSession(sessionData);
-      res.json(session);
+      });
+      res.json(await storage.createClimbingSession(sessionData));
     } catch (error: any) {
       console.error("Error creating session:", error);
       res.status(400).json({ error: error.message || "Failed to create session" });
     }
   });
 
-  // Stats endpoint
-  app.get("/api/stats", async (req, res) => {
+  app.get("/api/stats", authMiddleware, async (req, res) => {
     try {
-      const token = req.header('Authorization')?.replace('Bearer ', '');
-      if (!token) {
-        return res.status(401).json({ error: "No token provided" });
-      }
-
-      const decoded = verifyToken(token);
-      if (!decoded) {
-        return res.status(401).json({ error: "Invalid token" });
-      }
-      
-      const stats = await storage.getUserStats(decoded.userId);
-      res.json(stats);
+      res.json((await storage.getUserStats(uid(req))) ?? null);
     } catch (error) {
       console.error("Error fetching stats:", error);
       res.status(500).json({ error: "Failed to fetch stats" });
     }
   });
 
-  // Goals endpoints
-  app.get("/api/goals", async (req, res) => {
+  app.get("/api/goals", authMiddleware, async (req, res) => {
     try {
-      const token = req.header('Authorization')?.replace('Bearer ', '');
-      if (!token) {
-        return res.status(401).json({ error: "No token provided" });
-      }
-
-      const decoded = verifyToken(token);
-      if (!decoded) {
-        return res.status(401).json({ error: "Invalid token" });
-      }
-      
-      const goals = await storage.getUserGoals(decoded.userId);
-      res.json(goals);
+      res.json(await storage.getUserGoals(uid(req)));
     } catch (error) {
       console.error("Error fetching goals:", error);
       res.status(500).json({ error: "Failed to fetch goals" });
     }
   });
 
-  app.post("/api/goals", async (req, res) => {
+  app.post("/api/goals", authMiddleware, async (req, res) => {
     try {
-      const token = req.header('Authorization')?.replace('Bearer ', '');
-      if (!token) {
-        return res.status(401).json({ error: "No token provided" });
-      }
-
-      const decoded = verifyToken(token);
-      if (!decoded) {
-        return res.status(401).json({ error: "Invalid token" });
-      }
-
-      const goalData = {
-        userId: decoded.userId,
+      const goalData = insertClimbingGoalSchema.parse({
+        userId: uid(req),
         description: req.body.description || "",
         goalType: req.body.goalType || "Grade",
         targetGrade: req.body.targetGrade || null,
@@ -361,157 +288,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         currentProgress: req.body.currentProgress || 0,
         deadline: req.body.deadline ? new Date(req.body.deadline) : null,
         completed: req.body.completed !== undefined ? req.body.completed : false,
-      };
-
-      const goal = await storage.createClimbingGoal(goalData);
-      res.json(goal);
+      });
+      res.json(await storage.createClimbingGoal(goalData));
     } catch (error: any) {
       console.error("Error creating goal:", error);
       res.status(400).json({ error: error.message || "Failed to create goal" });
     }
   });
 
-  // API route to update route name
-  app.patch("/api/routes/:id", async (req, res) => {
-    try {
-      const routeId = parseInt(req.params.id);
-      const { name } = req.body;
-      
-      if (!name || typeof name !== 'string') {
-        return res.status(400).json({ message: "Valid route name is required" });
-      }
-      
-      const route = await storage.getRouteById(routeId);
-      if (!route) {
-        return res.status(404).json({ message: "Route not found" });
-      }
-      
-      // Update the route name (this would need to be implemented in storage)
-      const updatedRoute = { ...route, name };
-      // For now, we'll just return the updated route
-      // In a real implementation, you'd save it to the database
-      
-      return res.json(updatedRoute);
-    } catch (error) {
-      console.error("Error updating route:", error);
-      return res.status(500).json({ message: "Failed to update route" });
-    }
-  });
-
-  // API route to get popular routes nearby (mock data for now)
-  app.get("/api/routes/popular", async (req, res) => {
-    try {
-      const routes = await storage.getPopularRoutes();
-      return res.json(routes);
-    } catch (error) {
-      console.error("Error fetching popular routes:", error);
-      return res.status(500).json({ message: "Failed to fetch popular routes" });
-    }
-  });
-
-  // API route to get a specific route by ID
-  app.get("/api/routes/:id", async (req, res) => {
-    try {
-      const id = parseInt(req.params.id);
-      if (isNaN(id)) {
-        return res.status(400).json({ message: "Invalid route ID" });
-      }
-      
-      const route = await storage.getRouteById(id);
-      if (!route) {
-        return res.status(404).json({ message: "Route not found" });
-      }
-      
-      return res.json(route);
-    } catch (error) {
-      console.error("Error fetching route:", error);
-      return res.status(500).json({ message: "Failed to fetch route" });
-    }
-  });
-
-  // Brand new rating endpoint - completely fresh
-  app.post("/api/ratings/new", (req, res) => {
-    console.log("🎯 NEW RATING ENDPOINT HIT!");
-    console.log("Request body:", req.body);
-    
-    // Set proper headers and return JSON
-    res.setHeader('Content-Type', 'application/json');
-    res.status(200);
-    res.end(JSON.stringify({ 
-      success: true, 
-      message: "Rating submitted successfully!" 
-    }));
-    console.log("🎉 Response sent!");
-  });
-
-  // Create a rating for a route (keeping original for comparison)
-  app.post("/api/routes/:id/ratings", async (req, res) => {
-    console.log("🚨 OLD ENDPOINT HIT - this should not happen!");
-    console.log("Route params:", req.params);
-    console.log("Request body:", req.body);
-    
-    // Return simple success to test
-    res.json({ 
-      success: true, 
-      message: "OLD endpoint working",
-      endpoint: "old"
-    });
-  });
-
-  // Get ratings for a route
-  app.get("/api/routes/:id/ratings", async (req, res) => {
-    try {
-      const routeId = parseInt(req.params.id);
-      const ratings = await storage.getRatingsForRoute(routeId);
-      const averages = await storage.getAverageRatingForRoute(routeId);
-      
-      res.json({
-        ratings,
-        averages
-      });
-    } catch (error) {
-      console.error("Error fetching ratings:", error);
-      res.status(500).json({ error: "Failed to fetch ratings" });
-    }
-  });
-
-  // Get community routes
-  app.get("/api/community-routes", async (req, res) => {
-    try {
-      const routes = await storage.getAllCommunityRoutes();
-      res.json(routes);
-    } catch (error) {
-      console.error("Error fetching community routes:", error);
-      res.status(500).json({ error: "Failed to fetch community routes" });
-    }
-  });
-
-  // Create a community route
-  app.post("/api/community-routes", async (req, res) => {
-    try {
-      const token = req.header('Authorization')?.replace('Bearer ', '');
-      let userId = 1; // Default user ID
-      
-      if (token) {
-        const decoded = verifyToken(token);
-        if (decoded) {
-          userId = decoded.userId;
-        }
-      }
-
-      const routeData = insertCommunityRouteSchema.parse({
-        ...req.body,
-        submittedBy: userId,
-      });
-
-      const route = await storage.createCommunityRoute(routeData);
-      res.status(201).json(route);
-    } catch (error) {
-      console.error("Error creating community route:", error);
-      res.status(500).json({ error: "Failed to create community route" });
-    }
-  });
-
-  const httpServer = createServer(app);
-  return httpServer;
+  return createServer(app);
 }

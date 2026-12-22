@@ -4,7 +4,18 @@ import crypto from 'crypto';
 import nodemailer from 'nodemailer';
 import { Request, Response, NextFunction } from 'express';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'climbing-app-secret-key-change-in-production';
+// Never fall back to a known string: a guessable secret lets anyone forge tokens.
+// In production a missing secret is fatal; in dev we use a random per-process one
+// (tokens simply stop working across restarts).
+const JWT_SECRET: string = (() => {
+  const secret = process.env.JWT_SECRET;
+  if (secret && secret.length >= 32) return secret;
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET must be set to a random string of at least 32 characters in production.');
+  }
+  console.warn('[auth] JWT_SECRET missing or shorter than 32 chars; using a random ephemeral secret for this process.');
+  return crypto.randomBytes(48).toString('hex');
+})();
 const JWT_EXPIRES_IN = '7d';
 
 // Email configuration
@@ -20,12 +31,12 @@ const emailTransporter = nodemailer.createTransport({
 
 // JWT token utilities
 export const generateToken = (userId: number) => {
-  return jwt.sign({ userId }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+  return jwt.sign({ userId }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN, algorithm: 'HS256' });
 };
 
 export const verifyToken = (token: string) => {
   try {
-    return jwt.verify(token, JWT_SECRET) as { userId: number };
+    return jwt.verify(token, JWT_SECRET, { algorithms: ['HS256'] }) as { userId: number };
   } catch (error) {
     return null;
   }
@@ -120,50 +131,34 @@ export const sendPasswordResetEmail = async (email: string, token: string) => {
 
 // Auth middleware
 export interface AuthenticatedRequest extends Request {
-  user?: {
-    id: number;
-    email: string;
-    name: string;
-    isGuest: boolean;
-  };
+  userId?: number;
 }
 
-export const authMiddleware = async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
-  try {
-    const token = req.header('Authorization')?.replace('Bearer ', '') || req.cookies?.token;
-    
-    if (!token) {
-      return res.status(401).json({ message: 'Access denied. No token provided.' });
-    }
-
-    const decoded = verifyToken(token);
-    if (!decoded) {
-      return res.status(401).json({ message: 'Invalid token.' });
-    }
-
-    // Here you would fetch user from database using decoded.userId
-    // For now, we'll add this in the routes where storage is available
-    next();
-  } catch (error) {
-    res.status(401).json({ message: 'Invalid token.' });
-  }
+const readBearer = (req: Request): string | undefined => {
+  const header = req.header('Authorization');
+  return header?.startsWith('Bearer ') ? header.slice(7) : undefined;
 };
 
-export const optionalAuth = async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
-  try {
-    const token = req.header('Authorization')?.replace('Bearer ', '') || req.cookies?.token;
-    
-    if (token) {
-      const decoded = verifyToken(token);
-      if (decoded) {
-        // Set user info if token is valid
-        // Will be populated in routes with storage access
-      }
-    }
-    
-    next();
-  } catch (error) {
-    // Continue without authentication
-    next();
+/** Requires a valid token for a real (non-guest) account; sets req.userId. */
+export const authMiddleware = (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+  const token = readBearer(req);
+  if (!token) return res.status(401).json({ error: 'Authentication required' });
+
+  const decoded = verifyToken(token);
+  // userId 0 is the guest sentinel and must never reach per-user data.
+  if (!decoded || !Number.isInteger(decoded.userId) || decoded.userId <= 0) {
+    return res.status(401).json({ error: 'Invalid token' });
   }
+  req.userId = decoded.userId;
+  next();
+};
+
+/** Sets req.userId when a valid real-user token is present; never rejects. */
+export const optionalAuth = (req: AuthenticatedRequest, _res: Response, next: NextFunction) => {
+  const token = readBearer(req);
+  const decoded = token ? verifyToken(token) : null;
+  if (decoded && Number.isInteger(decoded.userId) && decoded.userId > 0) {
+    req.userId = decoded.userId;
+  }
+  next();
 };

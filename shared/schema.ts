@@ -1,4 +1,4 @@
-import { pgTable, text, serial, integer, boolean, jsonb, timestamp, real } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, integer, boolean, jsonb, timestamp, real, unique, index } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -147,7 +147,10 @@ export const routeRatings = pgTable("route_ratings", {
   review: text("review"), // Optional text review
   wouldRecommend: boolean("would_recommend").notNull(),
   createdAt: text("created_at").notNull(), // ISO string
-});
+}, (t) => [
+  // One rating per user per route, enforced by the database (the route's pre-check alone is racy).
+  unique("route_ratings_route_user_unique").on(t.routeId, t.userId),
+]);
 
 export const insertRatingSchema = z.object({
   routeId: z.number(),
@@ -199,7 +202,7 @@ export const climbingSessions = pgTable("climbing_sessions", {
   sessionDate: timestamp("session_date").notNull().defaultNow(),
   duration: integer("duration"), // Session duration in minutes
   createdAt: timestamp("created_at").notNull().defaultNow(),
-});
+}, (t) => [index("climbing_sessions_user_idx").on(t.userId)]);
 
 export const insertClimbingSessionSchema = createInsertSchema(climbingSessions).omit({
   id: true,
@@ -243,7 +246,7 @@ export const climbingGoals = pgTable("climbing_goals", {
   completed: boolean("completed").notNull().default(false),
   description: text("description").notNull(),
   createdAt: timestamp("created_at").notNull().defaultNow(),
-});
+}, (t) => [index("climbing_goals_user_idx").on(t.userId)]);
 
 export const insertClimbingGoalSchema = createInsertSchema(climbingGoals).omit({
   id: true,

@@ -40,7 +40,7 @@ After four years of climbing, progress can feel slow without access to expert fe
 
 ```
 climbvision/
-├─ attached_assets/                 # Static assets (e.g., icons, images)
+
 ├─ client/                          # Frontend app (Vite + React + TS)
 │  ├─ src/
 │  │  ├─ components/
@@ -59,7 +59,6 @@ climbvision/
 ├─ postcss.config.js
 ├─ replit.md
 ├─ components.json
-└─ (route data files: all_routes_*.txt, wisconsin_routes_*.txt, etc.)
 ```
 
 > Note: `client/src/components/InteractiveMap.tsx` was removed in a past commit; the map logic may exist under a new path/component.
@@ -212,3 +211,13 @@ MIT. See `LICENSE`.
 ## Contact
 
 Created by **Sahi Vadheraju** (GitHub: **@Sahiv2007**). Questions or ideas? Open an issue or reach out.
+
+## Database
+
+ClimbVision stores data in PostgreSQL. Set `DATABASE_URL` (see `.env.example`); on startup the server applies any pending migrations from `./migrations` and seeds a few starter routes on an empty database. In production the server refuses to start without `DATABASE_URL`. In development, leaving it unset falls back to in-memory storage (data is lost on restart).
+
+After changing `shared/schema.ts`, generate a migration and commit it:
+
+```bash
+DATABASE_URL=postgres://x npx drizzle-kit generate
+```

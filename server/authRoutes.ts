@@ -12,9 +12,13 @@ import {
   authMiddleware,
   type AuthenticatedRequest
 } from "./auth";
+import { verifyFirebaseIdToken, authLimiter } from "./security";
 import { registerSchema, loginSchema, resetPasswordSchema, confirmResetSchema } from "@shared/schema";
 
 export const authRoutes = Router();
+
+// Throttle every auth endpoint (login, register, reset, firebase-login) per IP.
+authRoutes.use(authLimiter);
 
 // Register endpoint
 authRoutes.post("/register", async (req, res) => {
@@ -198,31 +202,40 @@ authRoutes.post("/verify-email", async (req, res) => {
   }
 });
 
-// Firebase Google login endpoint
+// Firebase Google login endpoint.
+// The client sends the Firebase ID token; identity comes ONLY from the verified token,
+// never from the request body (otherwise anyone could claim any email).
 authRoutes.post("/firebase-login", async (req, res) => {
   try {
-    const { uid, email, name, photoURL, firebaseToken } = req.body;
-
-    if (!uid || !email || !firebaseToken) {
-      return res.status(400).json({ error: "Missing required Firebase data" });
+    const { firebaseToken } = req.body ?? {};
+    if (typeof firebaseToken !== "string" || !firebaseToken) {
+      return res.status(400).json({ error: "Missing Firebase token" });
     }
 
-    // Check if user exists, create if not
-    let user = await storage.getUserByEmail(email);
-    
+    let claims;
+    try {
+      claims = await verifyFirebaseIdToken(firebaseToken);
+    } catch (verifyError) {
+      console.warn("Firebase token rejected:", (verifyError as Error).message);
+      return res.status(401).json({ error: "Invalid Firebase token" });
+    }
+
+    if (!claims.email || !claims.emailVerified) {
+      return res.status(401).json({ error: "A verified email is required" });
+    }
+
+    let user = await storage.getUserByEmail(claims.email);
     if (!user) {
-      // Create new user from Firebase data
       user = await storage.createUser({
-        email,
-        name: name || "Firebase User",
-        password: "", // No password needed for Firebase users
+        email: claims.email,
+        name: claims.name || "Firebase User",
+        password: "", // Firebase users have no local password (login() rejects empty hashes)
         isGuest: false,
-        emailVerified: true, // Firebase handles email verification
+        emailVerified: true,
         verificationToken: null,
       });
     }
 
-    // Generate JWT token for our app
     const token = generateToken(user.id);
 
     res.json({
@@ -232,7 +245,7 @@ authRoutes.post("/firebase-login", async (req, res) => {
         id: user.id,
         email: user.email,
         name: user.name,
-        profileImageUrl: photoURL,
+        profileImageUrl: claims.picture,
         isGuest: false,
         emailVerified: true,
       },

@@ -1,14 +1,19 @@
 import OpenAI from "openai";
 import { AnalysisResponse, ClimbingHold } from "@shared/schema";
 
-// the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY! });
+// Created lazily so a missing key only disables the AI features instead of crashing the whole server at startup.
+let client: OpenAI | null = null;
+function getClient(): OpenAI {
+  if (!process.env.OPENAI_API_KEY) throw new Error("OPENAI_API_KEY is not configured");
+  return (client ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY }));
+}
+const MODEL = process.env.OPENAI_MODEL || "gpt-4o";
 
 // Analyze climbing route image using OpenAI Vision API
 export async function generateClimbingAnswer(question: string): Promise<string> {
   try {
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o", // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
+    const response = await getClient().chat.completions.create({
+      model: MODEL,
       messages: [
         {
           role: "system",
@@ -51,8 +56,8 @@ export async function analyzeClimbingRoute(imageBase64: string): Promise<Analysi
       ? imageBase64.split(',')[1]
       : imageBase64;
 
-    const response = await openai.chat.completions.create({
-      model: "gpt-4o",
+    const response = await getClient().chat.completions.create({
+      model: MODEL,
       messages: [
         {
           role: "system",
@@ -103,7 +108,7 @@ export async function analyzeClimbingRoute(imageBase64: string): Promise<Analysi
       max_tokens: 1000,
     });
 
-    const result = JSON.parse(response.choices[0].message.content) as AnalysisResponse;
+    const result = JSON.parse(response.choices[0].message.content ?? "{}") as AnalysisResponse;
     
     return {
       difficulty: result.difficulty,

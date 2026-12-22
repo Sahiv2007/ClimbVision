@@ -113,35 +113,8 @@ export const RouteRatingDialog = ({ routeId, routeName, onClose }: RouteRatingDi
   // Create rating mutation using new endpoint
   const createRatingMutation = useMutation({
     mutationFn: async (data: any) => {
-      console.log("🚀 Frontend: Starting rating submission", data);
-      const response = await fetch("/api/ratings/new", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          ...data,
-          routeId: routeId
-        }),
-      });
-      
-      console.log("📡 Frontend: Response received", response.status, response.ok);
-      
-      if (!response.ok) {
-        console.error("❌ Frontend: Request failed");
-        throw new Error("Failed to create rating");
-      }
-      
-      try {
-        const result = await response.json();
-        console.log("✅ Frontend: Success result", result);
-        return result;
-      } catch (jsonError) {
-        console.error("❌ JSON parsing failed:", jsonError);
-        const responseText = await response.text();
-        console.error("Raw response:", responseText);
-        throw new Error("Invalid JSON response");
-      }
+      // Requires a signed-in (non-guest) account; the server takes the user id from the token.
+      return apiRequest("POST", `/api/routes/${routeId}/ratings`, data);
     },
     onSuccess: (data) => {
       console.log("🎉 Frontend: onSuccess called", data);

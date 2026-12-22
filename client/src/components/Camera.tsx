@@ -34,10 +34,10 @@ const CameraComponent = ({ onCapture, onOpenGallery }: CameraComponentProps) => 
     if (hasFlash) {
       setFlash(!flash);
       try {
-        const track = webcamRef.current?.video?.srcObject?.getVideoTracks()[0];
-        if (track?.getCapabilities().torch) {
+        const track = (webcamRef.current?.video?.srcObject as MediaStream | null)?.getVideoTracks()[0] as (MediaStreamTrack & { getCapabilities(): any }) | undefined;
+        if (track && (track.getCapabilities() as any).torch) {
           track.applyConstraints({
-            advanced: [{ torch: !flash }],
+            advanced: [{ torch: !flash } as any],
           });
         }
       } catch (e) {
