@@ -1,54 +1,49 @@
-import { initializeApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from 'firebase/auth';
+// Firebase is only used for "Continue with Google". It is loaded lazily and only when configured,
+// so a missing/placeholder config can never break app startup (previously `getAuth()` threw
+// `auth/invalid-api-key` at import time and left a blank page).
 
-// Firebase configuration using Replit Secrets
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
   authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
   projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
   storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
   messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID
+  appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-// Check if Firebase is properly configured
-if (!firebaseConfig.apiKey) {
-  console.error('Firebase configuration missing. Please add your Firebase keys to Replit Secrets.');
+/** True when the three values Google sign-in needs are present. The UI hides the button otherwise. */
+export const firebaseEnabled = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.authDomain && firebaseConfig.projectId,
+);
+
+if (!firebaseEnabled) {
+  console.warn("Firebase is not configured (set VITE_FIREBASE_* in your environment); Google sign-in is disabled.");
 }
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+let authPromise: Promise<import("firebase/auth").Auth> | null = null;
 
-// Initialize Firebase Authentication and get a reference to the service
-export const auth = getAuth(app);
+function getFirebaseAuth() {
+  if (!firebaseEnabled) {
+    return Promise.reject(new Error("Google sign-in is not configured."));
+  }
+  // Dynamic import keeps the Firebase SDK out of the main bundle until someone actually signs in.
+  authPromise ??= Promise.all([import("firebase/app"), import("firebase/auth")]).then(
+    ([{ initializeApp }, { getAuth }]) => getAuth(initializeApp(firebaseConfig)),
+  );
+  return authPromise;
+}
 
-// Google Auth Provider
-export const googleProvider = new GoogleAuthProvider();
-
-// Sign in with Google popup
+/** Opens the Google popup and returns the Firebase user (call `user.getIdToken()` for the server). */
 export const signInWithGoogle = async () => {
-  try {
-    const result = await signInWithPopup(auth, googleProvider);
-    return result.user;
-  } catch (error) {
-    console.error('Google sign-in error:', error);
-    throw error;
-  }
+  const [auth, { GoogleAuthProvider, signInWithPopup }] = await Promise.all([
+    getFirebaseAuth(),
+    import("firebase/auth"),
+  ]);
+  const result = await signInWithPopup(auth, new GoogleAuthProvider());
+  return result.user;
 };
 
-// Sign out
 export const firebaseSignOut = async () => {
-  try {
-    await signOut(auth);
-  } catch (error) {
-    console.error('Sign-out error:', error);
-    throw error;
-  }
+  const [auth, { signOut }] = await Promise.all([getFirebaseAuth(), import("firebase/auth")]);
+  await signOut(auth);
 };
-
-// Auth state observer
-export const onAuthStateChange = (callback: (user: any) => void) => {
-  return onAuthStateChanged(auth, callback);
-};
-
-export default app;
