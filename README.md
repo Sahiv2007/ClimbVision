@@ -40,7 +40,7 @@ After four years of climbing, progress can feel slow without access to expert fe
 
 ```
 climbvision/
-├─ attached_assets/                 # Static assets (e.g., icons, images)
+
 ├─ client/                          # Frontend app (Vite + React + TS)
 │  ├─ src/
 │  │  ├─ components/
@@ -59,7 +59,6 @@ climbvision/
 ├─ postcss.config.js
 ├─ replit.md
 ├─ components.json
-└─ (route data files: all_routes_*.txt, wisconsin_routes_*.txt, etc.)
 ```
 
 > Note: `client/src/components/InteractiveMap.tsx` was removed in a past commit; the map logic may exist under a new path/component.

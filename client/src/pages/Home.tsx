@@ -23,7 +23,7 @@ const Home = () => {
   const { user, isAuthenticated } = useAuth();
 
   // Load user profile data
-  const { data: userProfile } = useQuery({
+  const { data: userProfile } = useQuery<{ nickname?: string | null; firstName?: string | null }>({
     queryKey: ['/api/user/profile'],
     enabled: isAuthenticated && !!user,
   });

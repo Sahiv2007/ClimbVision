@@ -45,6 +45,7 @@ export interface IStorage {
   getAllRoutes(): Promise<ClimbingRoute[]>;
   getPopularRoutes(): Promise<ClimbingRoute[]>;
   deleteRoute(id: number): Promise<boolean>;
+  updateRouteName(id: number, name: string): Promise<ClimbingRoute>;
   
   // Rating-related methods
   createRating(rating: InsertRating): Promise<RouteRating>;
@@ -143,6 +144,9 @@ export class MemStorage implements IStorage {
       username: userData.username || null,
       password: userData.password || null,
       name: userData.name || null,
+      firstName: userData.firstName || null,
+      lastName: userData.lastName || null,
+      nickname: userData.nickname || null,
       profileImageUrl: userData.profileImageUrl || null,
       location: userData.location || null,
       city: userData.city || null,
@@ -215,7 +219,12 @@ export class MemStorage implements IStorage {
   
   async createRoute(insertRoute: InsertRoute): Promise<ClimbingRoute> {
     const id = this.currentRouteId++;
-    const route: ClimbingRoute = { ...insertRoute, id };
+    const route: ClimbingRoute = {
+      ...insertRoute,
+      id,
+      userId: insertRoute.userId ?? null,
+      cruxDescription: insertRoute.cruxDescription ?? null,
+    } as ClimbingRoute;
     this.routes.set(id, route);
     return route;
   }
@@ -241,6 +250,14 @@ export class MemStorage implements IStorage {
   
   async deleteRoute(id: number): Promise<boolean> {
     return this.routes.delete(id);
+  }
+
+  async updateRouteName(id: number, name: string): Promise<ClimbingRoute> {
+    const route = this.routes.get(id);
+    if (!route) throw new Error("Route not found");
+    const updated = { ...route, name };
+    this.routes.set(id, updated);
+    return updated;
   }
   
   // Initialize with some sample routes
@@ -298,6 +315,7 @@ export class MemStorage implements IStorage {
     const route: CommunityRoute = { 
       ...insertRoute, 
       id,
+      submittedBy: insertRoute.submittedBy ?? null,
       averageRating: null,
       totalRatings: 0,
       createdAt: new Date().toISOString()
@@ -320,6 +338,12 @@ export class MemStorage implements IStorage {
     const session: ClimbingSession = { 
       ...sessionData, 
       id,
+      location: sessionData.location ?? null,
+      routeId: sessionData.routeId ?? null,
+      completed: sessionData.completed ?? false,
+      attempts: sessionData.attempts ?? 1,
+      notes: sessionData.notes ?? null,
+      duration: sessionData.duration ?? null,
       createdAt: new Date(),
       sessionDate: sessionData.sessionDate || new Date()
     };
@@ -365,6 +389,11 @@ export class MemStorage implements IStorage {
     const goal: ClimbingGoal = { 
       ...goalData, 
       id,
+      completed: goalData.completed ?? false,
+      targetGrade: goalData.targetGrade ?? null,
+      targetCount: goalData.targetCount ?? null,
+      currentProgress: goalData.currentProgress ?? 0,
+      deadline: goalData.deadline ?? null,
       createdAt: new Date()
     };
     this.climbingGoals.set(id, goal);
@@ -401,7 +430,7 @@ export class MemStorage implements IStorage {
       totalRoutes: session.completed ? (currentStats?.totalRoutes || 0) + 1 : currentStats?.totalRoutes,
       totalClimbingTime: (currentStats?.totalClimbingTime || 0) + (session.duration || 0),
       favoriteRouteType: session.routeType,
-      highestGrade: this.isHigherGrade(session.difficulty, currentStats?.highestGrade) ? session.difficulty : currentStats?.highestGrade
+      highestGrade: this.isHigherGrade(session.difficulty, currentStats?.highestGrade ?? null) ? session.difficulty : currentStats?.highestGrade
     });
   }
 
@@ -414,7 +443,7 @@ export class MemStorage implements IStorage {
   private initSampleRoutes(): void {
     const sampleRoutes: Omit<ClimbingRoute, 'id'>[] = [
       {
-        userId: 1,
+        userId: null, // seed data: owned by no one
         name: "Devil's Lake - Balanced Rock",
         image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "5.7",
@@ -434,7 +463,7 @@ export class MemStorage implements IStorage {
         createdAt: new Date().toISOString()
       },
       {
-        userId: 1,
+        userId: null, // seed data: owned by no one
         name: "Holy Hill Boulders",
         image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "V3",
@@ -455,7 +484,7 @@ export class MemStorage implements IStorage {
         createdAt: new Date().toISOString()
       },
       {
-        userId: 1,
+        userId: null, // seed data: owned by no one
         name: "Blue Mounds - East Face",
         image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "V4",
@@ -475,7 +504,7 @@ export class MemStorage implements IStorage {
         createdAt: new Date().toISOString()
       },
       {
-        userId: 1,
+        userId: null, // seed data: owned by no one
         name: "Sunset Crack",
         image: "https://images.unsplash.com/photo-1522163182402-834f871fd851?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
         difficulty: "5.11a",
@@ -505,113 +534,4 @@ export class MemStorage implements IStorage {
 }
 
 // DatabaseStorage implementation
-export class DatabaseStorage implements IStorage {
-  async getUser(id: number): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.id, id));
-    return user || undefined;
-  }
-
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    const [user] = await db.select().from(users).where(eq(users.username, username));
-    return user || undefined;
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const [user] = await db
-      .insert(users)
-      .values(insertUser)
-      .returning();
-    return user;
-  }
-
-  async createRoute(insertRoute: InsertRoute): Promise<ClimbingRoute> {
-    const [route] = await db
-      .insert(climbingRoutes)
-      .values(insertRoute)
-      .returning();
-    return route;
-  }
-
-  async getRouteById(id: number): Promise<ClimbingRoute | undefined> {
-    const [route] = await db.select().from(climbingRoutes).where(eq(climbingRoutes.id, id));
-    return route || undefined;
-  }
-
-  async getAllRoutes(): Promise<ClimbingRoute[]> {
-    return await db.select().from(climbingRoutes).orderBy(desc(climbingRoutes.id));
-  }
-
-  async getPopularRoutes(): Promise<ClimbingRoute[]> {
-    return await db.select().from(climbingRoutes).orderBy(desc(climbingRoutes.id));
-  }
-
-  async deleteRoute(id: number): Promise<boolean> {
-    const result = await db.delete(climbingRoutes).where(eq(climbingRoutes.id, id));
-    return result.rowCount > 0;
-  }
-
-  async createRating(rating: any): Promise<RouteRating> {
-    const [newRating] = await db
-      .insert(routeRatings)
-      .values({
-        routeId: rating.routeId,
-        userId: rating.userId,
-        qualityRating: rating.qualityRating,
-        difficultyRating: rating.difficultyRating,
-        safetyRating: rating.safetyRating,
-        review: rating.review || "",
-        wouldRecommend: rating.wouldRecommend,
-        createdAt: rating.createdAt,
-      })
-      .returning();
-    return newRating;
-  }
-
-  async getRatingsForRoute(routeId: number): Promise<RouteRating[]> {
-    return await db.select().from(routeRatings).where(eq(routeRatings.routeId, routeId));
-  }
-
-  async getUserRatingForRoute(routeId: number, userId: number): Promise<RouteRating | undefined> {
-    const [rating] = await db.select().from(routeRatings)
-      .where(eq(routeRatings.routeId, routeId))
-      .where(eq(routeRatings.userId, userId));
-    return rating || undefined;
-  }
-
-  async getAverageRatingForRoute(routeId: number): Promise<{ averageQuality: number; averageDifficulty: number; averageSafety: number; totalRatings: number }> {
-    const ratings = await this.getRatingsForRoute(routeId);
-    if (ratings.length === 0) {
-      return { averageQuality: 0, averageDifficulty: 0, averageSafety: 0, totalRatings: 0 };
-    }
-
-    const totalQuality = ratings.reduce((sum, r) => sum + r.qualityRating, 0);
-    const totalDifficulty = ratings.reduce((sum, r) => sum + r.difficultyRating, 0);
-    const totalSafety = ratings.reduce((sum, r) => sum + r.safetyRating, 0);
-
-    return {
-      averageQuality: totalQuality / ratings.length,
-      averageDifficulty: totalDifficulty / ratings.length,
-      averageSafety: totalSafety / ratings.length,
-      totalRatings: ratings.length,
-    };
-  }
-
-  async createCommunityRoute(insertRoute: InsertCommunityRoute): Promise<CommunityRoute> {
-    const [route] = await db
-      .insert(communityRoutes)
-      .values(insertRoute)
-      .returning();
-    return route;
-  }
-
-  async getAllCommunityRoutes(): Promise<CommunityRoute[]> {
-    return await db.select().from(communityRoutes).orderBy(desc(communityRoutes.id));
-  }
-
-  async getCommunityRouteById(id: number): Promise<CommunityRoute | undefined> {
-    const [route] = await db.select().from(communityRoutes).where(eq(communityRoutes.id, id));
-    return route || undefined;
-  }
-}
-
 export const storage = new MemStorage();
