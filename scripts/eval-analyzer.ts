@@ -62,7 +62,9 @@ async function main() {
   const agg = aggregate(results);
   console.log("\n==== SUMMARY ====");
   console.log(`runs: ${agg.runs} | ok ${pct(agg.okRate)} | photo unclear ${pct(agg.unclearRate)} | errors ${pct(agg.errorRate)} | needed a retry ${pct(agg.retryRate)}`);
-  console.log(`grade: exact ${pct(agg.gradeExact)} | within 1 step ${pct(agg.gradeWithinOne)} | mean |error| ${num(agg.gradeMeanAbsStepError)} steps`);
+  if (agg.refusalRecall !== null) console.log(`deliberately bad photos correctly refused: ${pct(agg.refusalRecall)} | good photos wrongly refused: ${pct(agg.falseRefusalRate)}`);
+  else console.log(`good photos wrongly refused as unclear: ${pct(agg.falseRefusalRate)} (add bad photos with "expectUnclear": true to test refusals)`);
+  console.log(`grade: exact ${pct(agg.gradeExact)} | within 1 step ${pct(agg.gradeWithinOne)} | mean |error| ${num(agg.gradeMeanAbsStepError)} steps (on right-scale answers)${agg.gradeWrongScaleRate > 0 ? ` | answered in the WRONG grading system ${pct(agg.gradeWrongScaleRate)}` : ""}`);
   for (const [lvl, v] of Object.entries(agg.gradeWithinOneByConfidence)) console.log(`  when model says "${lvl}" confidence: n=${v.n}, within 1 step ${pct(v.withinOne)}`);
   console.log(`holds (only cases with ground-truth holds): precision ${pct(agg.holdPrecision)} | recall ${pct(agg.holdRecall)} | F1 ${num(agg.holdF1, 2)} | mean position error ${num(agg.holdMeanErrorPct)}% of image`);
   console.log(`consistency across repeats (same grade): ${pct(agg.gradeConsistency)}`);
