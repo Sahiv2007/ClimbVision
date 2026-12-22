@@ -93,6 +93,8 @@ export function scoreHolds(pred: { type: string; x: number; y: number }[], truth
 // ---- per-case and aggregate ----------------------------------------------------------------
 
 export interface CaseTruth {
+  /** The photo is deliberately unusable (blurry, dark, not a wall): the right answer is "unclear". */
+  expectUnclear?: boolean;
   grade?: string;
   routeType?: string;
   holds?: TruthHold[];
@@ -117,11 +119,23 @@ export interface CaseScore {
 
 export function scoreRun(outcome: RunOutcome, truth: CaseTruth): CaseScore {
   const r = outcome.result;
-  const err = r && truth.grade ? gradeStepError(r.difficulty, truth.grade) : null;
+  let exact: boolean | null = null, withinOne: boolean | null = null, stepError: number | null = null;
+  if (r && truth.grade && gradeIndex(truth.grade)) {
+    stepError = gradeStepError(r.difficulty, truth.grade);
+    if (stepError === null) {
+      // Answered on a different scale (V-grade for a 5.10 route) or with an unparseable grade: that is
+      // simply wrong. It must count against accuracy, not silently drop out of it.
+      exact = false;
+      withinOne = false;
+    } else {
+      exact = stepError === 0;
+      withinOne = Math.abs(stepError) <= 1;
+    }
+  }
   return {
-    gradeExact: err === null ? null : err === 0,
-    gradeWithinOne: err === null ? null : Math.abs(err) <= 1,
-    gradeStepError: err,
+    gradeExact: exact,
+    gradeWithinOne: withinOne,
+    gradeStepError: stepError,
     holds: r && truth.holds?.length ? scoreHolds(r.holds, truth.holds) : null,
   };
 }
@@ -148,6 +162,8 @@ export function aggregate(cases: CaseResult[]) {
     const sub = ok.filter((r) => r.outcome.result?.gradeConfidence === lvl);
     byConf[lvl] = { n: sub.length, withinOne: rate(sub.map((r) => r.score.gradeWithinOne)) };
   }
+  const expectUnclearRuns = cases.filter((c) => c.truth.expectUnclear).flatMap((c) => c.runs);
+  const normalRuns = cases.filter((c) => !c.truth.expectUnclear).flatMap((c) => c.runs);
   const holdScores = ok.map((r) => r.score.holds).filter((h): h is HoldScore => !!h);
   return {
     cases: cases.length,
@@ -155,9 +171,14 @@ export function aggregate(cases: CaseResult[]) {
     okRate: runs.length ? ok.length / runs.length : 0,
     unclearRate: runs.length ? runs.filter((r) => r.outcome.status === "unclear").length / runs.length : 0,
     errorRate: runs.length ? runs.filter((r) => r.outcome.status === "error").length / runs.length : 0,
+    // Of deliberately bad photos, how often the model correctly said "unclear"; and of good photos, how often it wrongly did.
+    refusalRecall: expectUnclearRuns.length ? expectUnclearRuns.filter((r) => r.outcome.status === "unclear").length / expectUnclearRuns.length : null,
+    falseRefusalRate: normalRuns.length ? normalRuns.filter((r) => r.outcome.status === "unclear").length / normalRuns.length : null,
     retryRate: ok.length ? ok.filter((r) => (r.outcome.attempts ?? 1) > 1).length / ok.length : 0,
     gradeExact: rate(ok.map((r) => r.score.gradeExact)),
     gradeWithinOne: rate(ok.map((r) => r.score.gradeWithinOne)),
+    // answers that were graded but not on a comparable scale; counted as wrong above
+    gradeWrongScaleRate: ok.filter((r) => r.score.gradeExact === false && r.score.gradeStepError === null).length / Math.max(1, ok.filter((r) => r.score.gradeExact !== null).length),
     gradeMeanAbsStepError: mean(ok.map((r) => r.score.gradeStepError).filter((x): x is number => x !== null).map(Math.abs)),
     gradeWithinOneByConfidence: byConf,
     holdPrecision: mean(holdScores.map((h) => h.precision)),

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClimbVision: label evaluation photos</title>
+<style>
+  :root { --bg:#14181f; --panel:#1d232d; --line:#2e3744; --text:#e6e9ee; --dim:#9aa4b2; --accent:#22b573; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui,sans-serif; background:var(--bg); color:var(--text); height:100vh; display:flex; flex-direction:column; }
+  header { display:flex; gap:10px; align-items:center; padding:8px 12px; background:var(--panel); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0 8px 0 0; }
+  button, .btn { background:#2a3340; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 10px; cursor:pointer; font:inherit; }
+  button:hover, .btn:hover { background:#344052; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#06140d; font-weight:600; }
+  button.on { outline:2px solid var(--accent); }
+  input[type=text], textarea { width:100%; background:#11151b; color:var(--text); border:1px solid var(--line); border-radius:6px; padding:6px 8px; font:inherit; }
+  input[type=file] { display:none; }
+  #progress { color:var(--dim); margin-left:auto; }
+  main { flex:1; display:flex; min-height:0; }
+  #list { width:210px; overflow:auto; border-right:1px solid var(--line); background:var(--panel); }
+  .item { padding:6px 10px; border-bottom:1px solid var(--line); cursor:pointer; display:flex; gap:8px; align-items:center; font-size:12px; word-break:break-all; }
+  .item.sel { background:#2a3340; }
+  .dot { width:9px; height:9px; border-radius:50%; background:#4a5463; flex:none; }
+  .dot.done { background:var(--accent); } .dot.partial { background:#e0a43a; }
+  #stage { flex:1; display:flex; align-items:center; justify-content:center; padding:10px; min-width:0; background:#0e1116; overflow:auto; }
+  #wrap { position:relative; display:inline-block; line-height:0; cursor:crosshair; user-select:none; }
+  #img { max-width:100%; max-height:calc(100vh - 70px); display:block; }
+  .mk { position:absolute; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; border:2px solid #fff; color:#fff; font:bold 11px/18px system-ui; text-align:center; cursor:pointer; box-shadow:0 0 0 1px #000a; }
+  .mk.start{background:#22b573} .mk.regular{background:#3b82f6} .mk.crux{background:#f59e0b} .mk.finish{background:#ef4444}
+  #side { width:290px; padding:12px; overflow:auto; border-left:1px solid var(--line); background:var(--panel); display:flex; flex-direction:column; gap:10px; }
+  label { display:block; color:var(--dim); font-size:12px; margin-bottom:3px; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; }
+  .hint { color:var(--dim); font-size:12px; } .good { color:var(--accent); } .bad { color:#ff7b7b; }
+  #empty { color:var(--dim); text-align:center; line-height:1.6; padding:30px; }
+  kbd { background:#2a3340; border:1px solid var(--line); border-radius:4px; padding:0 5px; font-size:11px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ClimbVision: label photos</h1>
+  <label class="btn" for="photos">1. Choose photos</label><input id="photos" type="file" accept="image/*" multiple>
+  <label class="btn" for="existing" title="Continue from a cases.json you saved earlier">Load cases.json</label><input id="existing" type="file" accept=".json,application/json">
+  <button id="export" class="primary">2. Download cases.json</button>
+  <span id="progress"></span>
+</header>
+<main>
+  <div id="list"></div>
+  <div id="stage"><div id="empty">Choose the photos from <code>eval/images</code> (the ones made by <code>npm run eval:prep</code>).<br>Everything stays in your browser; nothing is uploaded.<br>Your work is saved automatically in this browser, so you can close the tab and come back (re-choose the same photos).</div></div>
+  <div id="side" hidden>
+    <div><strong id="name"></strong></div>
+    <div>
+      <label>Setter's grade (from the gym tag / app)</label>
+      <input id="grade" type="text" placeholder="V3, 5.10a, 6b+ ..." autocomplete="off">
+      <div id="gradeMsg" class="hint"></div>
+    </div>
+    <div>
+      <label>Which route? (hint, optional)</label>
+      <input id="hint" type="text" placeholder="the red holds, the route starting on the left">
+    </div>
+    <label style="display:flex;gap:8px;align-items:flex-start;color:var(--text)">
+      <input id="bad" type="checkbox" style="margin-top:3px">
+      <span>Deliberately bad photo (blurry, dark, not a wall). The right answer is "unclear".</span>
+    </label>
+    <div>
+      <label>Hold positions (optional but valuable). Pick a type, then click the photo.</label>
+      <div class="row" id="types">
+        <button data-t="start"><kbd>1</kbd> Start</button>
+        <button data-t="regular"><kbd>2</kbd> Hold</button>
+        <button data-t="finish"><kbd>3</kbd> Finish</button>
+        <button data-t="crux"><kbd>4</kbd> Crux</button>
+      </div>
+      <div class="hint" style="margin-top:6px"><span id="holdCount">0</span> holds. Click a marker to remove it, or <kbd>Backspace</kbd> for the last one. Mark only the holds of the ONE route you named.</div>
+    </div>
+    <div>
+      <label>Notes (optional)</label>
+      <textarea id="notes" rows="2"></textarea>
+    </div>
+    <div class="row">
+      <button id="prev">← Prev</button>
+      <button id="done" class="primary">Done ✓ next</button>
+      <button id="skip">Skip</button>
+    </div>
+    <div class="hint">Keys: <kbd>←</kbd><kbd>→</kbd> move between photos, <kbd>1</kbd>-<kbd>4</kbd> hold type (when not typing).</div>
+  </div>
+</main>
+
+<script>
+"use strict";
+const KEY = "climbvision-eval-labels-v1";
+const $ = (id) => document.getElementById(id);
+const photos = [];        // { name, url }
+let labels = {};          // name -> { grade, routeHint, notes, expectUnclear, holds:[{type,x,y}], done }
+let cur = -1, holdType = "regular";
+
+try { labels = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { labels = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(labels)); } catch (e) { console.warn("could not autosave", e); } };
+const L = (name) => (labels[name] ??= { grade: "", routeHint: "", notes: "", expectUnclear: false, holds: [], done: false });
+
+// Same patterns the analyzer uses (server/analyzer/normalize.ts)
+function parseGrade(raw) {
+  const g = raw.trim().replace(/\s+/g, "");
+  if (/^V(B|\d{1,2})\+?$/i.test(g)) return "V" + g.slice(1).toUpperCase();
+  if (/^5\.\d{1,2}[abcd]?([+-])?(\/\d{1,2}[abcd]?)?$/i.test(g)) return g.toLowerCase();
+  if (/^[1-9][abc]\+?$/i.test(g)) return g.toLowerCase();
+  return null;
+}
+
+function status(name) {
+  const l = labels[name];
+  if (!l) return "";
+  if (l.done) return "done";
+  return l.grade || l.holds.length || l.expectUnclear ? "partial" : "";
+}
+
+function renderList() {
+  $("list").innerHTML = "";
+  photos.forEach((p, i) => {
+    const d = document.createElement("div");
+    d.className = "item" + (i === cur ? " sel" : "");
+    d.innerHTML = `<span class="dot ${status(p.name)}"></span><span></span>`;
+    d.lastChild.textContent = p.name;
+    d.onclick = () => select(i);
+    $("list").appendChild(d);
+  });
+  const done = photos.filter((p) => labels[p.name]?.done).length;
+  $("progress").textContent = photos.length ? `${done} / ${photos.length} done` : "";
+}
+
+function select(i) {
+  if (i < 0 || i >= photos.length) return;
+  cur = i;
+  const p = photos[i], l = L(p.name);
+  $("side").hidden = false;
+  $("name").textContent = p.name;
+  $("grade").value = l.grade; $("hint").value = l.routeHint; $("notes").value = l.notes; $("bad").checked = l.expectUnclear;
+  $("stage").innerHTML = `<div id="wrap"><img id="img" alt=""></div>`;
+  $("img").src = p.url;
+  $("wrap").addEventListener("click", onImageClick);
+  $("img").onload = drawMarkers;
+  gradeMsg(); drawMarkers(); renderList(); syncTypeButtons();
+}
+
+function gradeMsg() {
+  const v = $("grade").value.trim(), m = $("gradeMsg");
+  if (!v) { m.textContent = $("bad").checked ? "" : "Required unless this is a deliberately bad photo."; m.className = "hint"; return; }
+  const g = parseGrade(v);
+  m.textContent = g ? `✓ ${g}` : "✗ not recognized. Examples: V3, 5.10a, 6b+";
+  m.className = "hint " + (g ? "good" : "bad");
+}
+
+function drawMarkers() {
+  const wrap = $("wrap"); if (!wrap) return;
+  wrap.querySelectorAll(".mk").forEach((n) => n.remove());
+  const l = L(photos[cur].name);
+  l.holds.forEach((h, idx) => {
+    const m = document.createElement("div");
+    m.className = "mk " + h.type; m.textContent = idx + 1; m.title = `${h.type} (${h.x}, ${h.y}): click to remove`;
+    m.style.left = h.x + "%"; m.style.top = h.y + "%";
+    m.onclick = (e) => { e.stopPropagation(); l.holds.splice(idx, 1); save(); drawMarkers(); renderList(); };
+    wrap.appendChild(m);
+  });
+  $("holdCount").textContent = l.holds.length;
+}
+
+function onImageClick(e) {
+  const r = $("img").getBoundingClientRect();
+  const x = Math.round(((e.clientX - r.left) / r.width) * 1000) / 10;
+  const y = Math.round(((e.clientY - r.top) / r.height) * 1000) / 10;
+  if (x < 0 || x > 100 || y < 0 || y > 100) return;
+  L(photos[cur].name).holds.push({ type: holdType, x, y });
+  save(); drawMarkers(); renderList();
+}
+
+function syncTypeButtons() { document.querySelectorAll("#types button").forEach((b) => b.classList.toggle("on", b.dataset.t === holdType)); }
+document.querySelectorAll("#types button").forEach((b) => (b.onclick = () => { holdType = b.dataset.t; syncTypeButtons(); }));
+
+function field(id, key, transform = (v) => v) {
+  $(id).addEventListener("input", () => { if (cur < 0) return; L(photos[cur].name)[key] = transform($(id).value); save(); renderList(); if (id === "grade") gradeMsg(); });
+}
+field("grade", "grade"); field("hint", "routeHint"); field("notes", "notes");
+$("bad").addEventListener("change", () => { L(photos[cur].name).expectUnclear = $("bad").checked; save(); gradeMsg(); renderList(); });
+
+$("done").onclick = () => {
+  const l = L(photos[cur].name), g = l.grade.trim();
+  if (!l.expectUnclear && !g) { alert("Enter the setter's grade, or tick 'Deliberately bad photo'."); return; }
+  if (g && !parseGrade(g)) { alert(`"${g}" isn't a recognized grade (examples: V3, 5.10a, 6b+).`); return; }
+  l.done = true; save(); renderList(); select(Math.min(cur + 1, photos.length - 1));
+};
+$("skip").onclick = () => select(Math.min(cur + 1, photos.length - 1));
+$("prev").onclick = () => select(Math.max(cur - 1, 0));
+
+document.addEventListener("keydown", (e) => {
+  const typing = /INPUT|TEXTAREA/.test(document.activeElement.tagName) && document.activeElement.type !== "checkbox";
+  if (typing || cur < 0) return;
+  if (e.key === "ArrowRight") select(Math.min(cur + 1, photos.length - 1));
+  else if (e.key === "ArrowLeft") select(Math.max(cur - 1, 0));
+  else if ("1234".includes(e.key) && e.key) { holdType = ["start", "regular", "finish", "crux"][Number(e.key) - 1]; syncTypeButtons(); }
+  else if (e.key === "Backspace" || ((e.ctrlKey || e.metaKey) && e.key === "z")) { e.preventDefault(); L(photos[cur].name).holds.pop(); save(); drawMarkers(); renderList(); }
+});
+
+$("photos").onchange = (e) => {
+  photos.forEach((p) => URL.revokeObjectURL(p.url));
+  photos.length = 0;
+  Array.from(e.target.files).sort((a, b) => a.name.localeCompare(b.name))
+    .forEach((f) => photos.push({ name: f.name, url: URL.createObjectURL(f) }));
+  renderList(); if (photos.length) select(0);
+};
+
+$("existing").onchange = async (e) => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const cases = JSON.parse(await f.text());
+    for (const c of cases) {
+      const name = String(c.image || "").split(/[\\/]/).pop(); if (!name) continue;
+      const t = c.truth || {};
+      labels[name] = { grade: t.grade || "", routeHint: c.routeHint || "", notes: c.notes || "", expectUnclear: !!t.expectUnclear, holds: (t.holds || []).map((h) => ({ type: h.type || "regular", x: h.x, y: h.y })), done: true };
+    }
+    save(); renderList(); if (cur >= 0) select(cur);
+    alert(`Loaded ${cases.length} labeled photo(s). Now choose the photos so you can keep going.`);
+  } catch (err) { alert("That doesn't look like a cases.json file: " + err.message); }
+};
+
+$("export").onclick = () => {
+  const names = new Set(photos.map((p) => p.name));
+  const done = Object.entries(labels).filter(([name, l]) => l.done && (names.size === 0 || names.has(name)));
+  if (!done.length) { alert("Nothing to export yet: click 'Done ✓' on at least one photo."); return; }
+  const cases = done.sort(([a], [b]) => a.localeCompare(b)).map(([name, l]) => {
+    const truth = {};
+    if (l.expectUnclear) truth.expectUnclear = true;
+    else if (l.grade.trim()) truth.grade = parseGrade(l.grade) || l.grade.trim();
+    if (!l.expectUnclear && l.holds.length) truth.holds = l.holds.map((h) => (h.type === "regular" ? { x: h.x, y: h.y } : { type: h.type, x: h.x, y: h.y }));
+    const c = { id: name.replace(/\.[^.]+$/, ""), image: "images/" + name };
+    if (l.routeHint.trim()) c.routeHint = l.routeHint.trim();
+    c.truth = truth;
+    if (l.notes.trim()) c.notes = l.notes.trim();
+    return c;
+  });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(cases, null, 2) + "\n"], { type: "application/json" }));
+  a.download = "cases.json"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
+renderList();
+</script>
+</body>
+</html>

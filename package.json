@@ -13,7 +13,9 @@
     "check": "tsc",
     "db:push": "drizzle-kit push",
     "test": "tsx --test \"server/**/*.test.ts\"",
-    "eval:analyzer": "tsx scripts/eval-analyzer.ts"
+    "eval:analyzer": "tsx scripts/eval-analyzer.ts",
+    "eval:prep": "tsx scripts/eval-prep-images.ts",
+    "eval:check": "tsx scripts/eval-check.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -118,6 +120,7 @@
     "drizzle-kit": "^0.31.11",
     "esbuild": "^0.28.2",
     "postcss": "^8.4.47",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.17",
     "tsx": "^4.19.1",
     "typescript": "5.6.3",

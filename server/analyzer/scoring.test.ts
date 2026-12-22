@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { gradeStepError, scoreHolds, aggregate, gradeConsistency, type CaseResult, type RunOutcome } from "./scoring";
+import { gradeStepError, scoreHolds, aggregate, gradeConsistency, scoreRun, type CaseResult, type RunOutcome } from "./scoring";
 
 test("V grade step error", () => {
   assert.equal(gradeStepError("V4", "V4"), 0);
@@ -59,4 +59,26 @@ test("consistency and aggregate", () => {
   assert.equal(agg.gradeExact, 0.5);
   assert.equal(agg.gradeWithinOneByConfidence.high.withinOne, 1);
   assert.equal(agg.gradeWithinOneByConfidence.low.withinOne, 0);
+});
+
+test("refusal metrics: bad photos should be refused, good photos should not", () => {
+  const run = (outcome: RunOutcome) => ({ outcome, score: { gradeExact: null, gradeWithinOne: null, gradeStepError: null, holds: null } });
+  const agg = aggregate([
+    { id: "blurry", truth: { expectUnclear: true }, runs: [run({ status: "unclear" }), run(okRun("V3"))] },
+    { id: "good", truth: { grade: "V3" }, runs: [run(okRun("V3")), run({ status: "unclear" })] },
+  ]);
+  assert.equal(agg.refusalRecall, 0.5);
+  assert.equal(agg.falseRefusalRate, 0.5);
+  assert.equal(aggregate([{ id: "g", truth: {}, runs: [run(okRun("V1"))] }]).refusalRecall, null);
+});
+
+test("an answer on the wrong grading scale counts as wrong, not as missing", () => {
+  const outcome = okRun("V4");
+  const s = scoreRun(outcome, { grade: "5.10a" });
+  assert.deepEqual([s.gradeExact, s.gradeWithinOne, s.gradeStepError], [false, false, null]);
+  // an unscorable TRUTH grade is still excluded rather than counted against the model
+  assert.deepEqual([scoreRun(outcome, { grade: "banana" }).gradeExact, scoreRun(outcome, {}).gradeExact], [null, null]);
+  const agg = aggregate([{ id: "x", truth: { grade: "5.10a" }, runs: [{ outcome, score: s }] }]);
+  assert.equal(agg.gradeExact, 0);
+  assert.equal(agg.gradeWrongScaleRate, 1);
 });
