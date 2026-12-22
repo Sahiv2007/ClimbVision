@@ -11,6 +11,7 @@ import { Camera, Upload, User, MapPin, Target } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/hooks/useAuth";
 import { useQuery } from "@tanstack/react-query";
+import { setPendingImage } from "@/lib/pendingImage";
 import CameraComponent from "@/components/Camera";
 import ProfileCompletionPrompt from "@/components/ProfileCompletionPrompt";
 
@@ -34,8 +35,9 @@ const Home = () => {
   };
   
   const handleCameraCapture = (imageSrc: string) => {
-    // Navigate to camera view with the captured image
-    setLocation(`/camera?image=${encodeURIComponent(imageSrc)}`);
+    // Hand the captured image to the camera view, which analyzes it on arrival
+    setPendingImage(imageSrc);
+    setLocation("/camera");
   };
 
   const handleOpenGallery = () => {
@@ -49,7 +51,8 @@ const Home = () => {
         const reader = new FileReader();
         reader.onload = (event) => {
           const imageSrc = event.target?.result as string;
-          setLocation(`/camera?image=${encodeURIComponent(imageSrc)}`);
+          setPendingImage(imageSrc);
+          setLocation("/camera");
         };
         reader.readAsDataURL(file);
       }
