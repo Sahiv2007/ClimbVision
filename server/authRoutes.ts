@@ -69,7 +69,7 @@ authRoutes.post("/register", async (req, res) => {
   } catch (error) {
     console.error("Registration error:", error);
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ error: "Invalid input data", details: error.errors });
+      return res.status(400).json({ error: "Invalid input data", details: error.issues });
     }
     res.status(500).json({ error: "Internal server error" });
   }
@@ -113,7 +113,7 @@ authRoutes.post("/login", async (req, res) => {
   } catch (error) {
     console.error("Login error:", error);
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ error: "Invalid input data", details: error.errors });
+      return res.status(400).json({ error: "Invalid input data", details: error.issues });
     }
     res.status(500).json({ error: "Internal server error" });
   }
@@ -286,7 +286,7 @@ authRoutes.post("/forgot-password", async (req, res) => {
   } catch (error) {
     console.error("Forgot password error:", error);
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ error: "Invalid email address", details: error.errors });
+      return res.status(400).json({ error: "Invalid email address", details: error.issues });
     }
     res.status(500).json({ error: "Internal server error" });
   }
@@ -317,7 +317,7 @@ authRoutes.post("/reset-password", async (req, res) => {
   } catch (error) {
     console.error("Reset password error:", error);
     if (error instanceof z.ZodError) {
-      return res.status(400).json({ error: "Invalid input data", details: error.errors });
+      return res.status(400).json({ error: "Invalid input data", details: error.issues });
     }
     res.status(500).json({ error: "Internal server error" });
   }
